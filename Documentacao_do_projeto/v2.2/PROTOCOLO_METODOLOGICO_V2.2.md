@@ -28,13 +28,29 @@ PubMed, Semantic Scholar e CORE tiveram tentativas sem resultado utilizável. Bu
 | --- | ---: | --- |
 | Ocorrências recuperadas na rodada documentada | 1.342 | Soma conferida no log |
 | Registros únicos dentro dessa rodada | 1.074 | 1.342 menos 268 duplicatas internas, conforme relatório de busca |
-| Registros adicionais encaminhados à triagem assistida | 992 | Total documentado no relatório. A relação entre este total, a deduplicação e as 139 ocorrências de sobreposição com registros já conhecidos ainda precisa ser fechada por identificador |
+| Registros adicionais encaminhados à triagem assistida | 992 | Total documentado no relatório. 57 ocorrências pertencem às duas categorias. Portanto, 1.342 − 268 − 139 + 57 = 992 |
 | Total global identificado, triado e excluído antes do texto completo | A apurar | Faltam contabilização e vínculo por identificador entre as entradas e as decisões |
 | Registros com decisão de elegibilidade documentada | 383 | IDs distintos no registro de decisões |
 | Fora do corpus | 25 | 24 exclusões contextuais e 1 versão redundante vinculada |
 | **Corpus analítico único documentado** | **358** | 30 contribuições centrais e 328 de apoio |
 
-O [registro de decisões](../v2.1/triagem_texto_completo/REGISTRO_DECISOES_CORPUS_V2.1.csv) é a fonte do fechamento. A adjudicação dos 206 registros produziu 182 inclusões (7 centrais e 175 de apoio) e 24 exclusões contextuais, já refletidas no fechamento. Os 206 não são somados ao corpus. Para fechar o PRISMA, ligar cada ocorrência à publicação e ao estudo, registrar a passagem de cada ID pelas etapas e apurar relatórios procurados, não recuperados e excluídos por motivo. A passagem de 1.342 ocorrências da rodada para 383 decisões globais permanece aberta.
+O [registro de decisões](../v2.1/triagem_texto_completo/REGISTRO_DECISOES_CORPUS_V2.1.csv) é a fonte do fechamento. A adjudicação dos 206 registros produziu 182 inclusões (7 centrais e 175 de apoio) e 24 exclusões contextuais, já refletidas no fechamento. Os 206 não são somados ao corpus. Para fechar o PRISMA, ligar cada ocorrência à publicação e ao estudo, registrar a passagem de cada ID pelas etapas e apurar relatórios procurados, não recuperados e excluídos por motivo. ### Reconciliação por registro
+
+A [matriz de vínculos](VINCULOS_BUSCA_SELECAO.csv) contém as 1.342 ocorrências. A triagem foi ligada por fonte, família, posição e identificador da fonte. A elegibilidade foi ligada por DOI normalizado ou, na falta de coincidência por DOI, por título normalizado e ano, sem aceitar DOIs conflitantes nem candidatos múltiplos.
+
+Das 1.342 ocorrências, 370 foram vinculadas a 262 IDs distintos com decisão de elegibilidade. São 366 ocorrências ligadas por DOI e quatro por título e ano. As outras 121 decisões globais ficam sem vínculo demonstrado com esta rodada. Entre os 992 registros da triagem assistida, 207 têm vínculo com decisão.
+
+| Resultado da triagem assistida | Registros |
+| --- | ---: |
+| Marcados para texto completo | 575 |
+| Com decisão localizada entre os marcados para texto completo | 206 |
+| Sem decisão localizada entre os marcados para texto completo | 369 |
+| Propostas de exclusão por título e resumo | 338 |
+| Referências contextuais | 35 |
+| Duplicatas adicionais sinalizadas | 35 |
+| Duplicatas prováveis com o cadastro anterior | 9 |
+
+Os 338 são propostas de exclusão. O campo de decisão final do autor está vazio nas 992 linhas dessa planilha. Os 575 foram sinalizados para leitura integral. Para apurar quantos relatórios foram efetivamente procurados e quantos ficaram sem recuperação, é necessário um registro de tentativas ou evidência equivalente. Os 369 sem decisão localizada permanecem com situação de recuperação indeterminada. O funil global permanece aberto até reconciliar as outras entradas e suas decisões.
 
 ## Elegibilidade e decisão
 
