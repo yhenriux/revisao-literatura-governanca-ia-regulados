@@ -34,6 +34,45 @@ class LoteSciELO(BaseModel):
     registros: list[dict]
 
 
+@mcp.tool()
+async def listar_pagina_scielo(
+    processamento_de: date, processamento_ate: date, limite: int = 50,
+    deslocamento: int = 0, somente_identificadores: bool = False,
+) -> LoteSciELO:
+    """Enumera SciELO Brasil sem filtro de periódico e avalia os metadados em lote."""
+    if not 1 <= limite <= 1000 or deslocamento < 0 or processamento_de > processamento_ate:
+        raise ValueError("Paginação ou intervalo inválido.")
+    parametros = {
+        "collection": COLECAO, "from": processamento_de.isoformat(),
+        "until": processamento_ate.isoformat(), "limit": str(limite),
+        "offset": str(deslocamento),
+    }
+    endpoint = ARTICLEMETA + "identifiers/"
+    if not somente_identificadores:
+        endpoint = ARTICLEMETA.removesuffix("article/") + "articles/"
+        parametros["body"] = "false"
+    async with httpx.AsyncClient(timeout=90.0, follow_redirects=True) as cliente:
+        dados, url = await ler_articlemeta(cliente, "Página SciELO Brasil", endpoint, parametros)
+    registros = []
+    for artigo in dados["objects"]:
+        if not artigo.get("code") or artigo.get("collection") != COLECAO:
+            raise RuntimeError("Página retornou identificador ausente ou de outra coleção.")
+        registro = {
+            "identificador_scielo": artigo["code"], "doi": artigo.get("doi") or "",
+            "data_processamento": artigo.get("processing_date") or "",
+        }
+        if not somente_identificadores:
+            fontes = (artigo.get("title") or {}).get("v100") or (artigo.get("article") or {}).get("v100") or [{}]
+            registro.update(avaliar_metadados(artigo))
+            registro["periodico"] = unescape(fontes[0].get("_") or "")
+            registro["tipo"] = artigo.get("document_type") or ""
+        registros.append(registro)
+    return LoteSciELO(
+        metodo="articlemeta_identificadores" if somente_identificadores else "articlemeta_lote_filtro_local",
+        url_lote=url, meta_listagem=dados["meta"], registros=registros,
+    )
+
+
 async def ler_articlemeta(
     cliente: httpx.AsyncClient, etapa: str, url: str, params: dict[str, str]
 ) -> tuple[dict, str]:
