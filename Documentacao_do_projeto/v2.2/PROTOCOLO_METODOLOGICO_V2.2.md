@@ -1,5 +1,5 @@
 # Protocolo metodológico da revisão sistemática
-## Versão 2.2 | 2 de dezembro de 2026
+## Versão 2.2 | 1 de dezembro de 2026
 
 **Título da revisão:** Governança conversacional de sistemas baseados em grandes modelos de linguagem em ambientes regulados  
 **Responsável pela revisão:** Yago Henrique Andrade Almeida  
