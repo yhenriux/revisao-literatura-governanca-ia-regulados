@@ -1,0 +1,20 @@
+{
+  "data_teste_utc": "2026-12-02T03:45:04.215522+00:00",
+  "protocolo_mcp": "2025-11-25",
+  "servidor": "busca-bibliografica",
+  "ferramentas": [
+    "verificar_acesso_scielo"
+  ],
+  "chamada": "verificar_acesso_scielo",
+  "isError": false,
+  "resultado": {
+    "colecao": "scl",
+    "identificador_scielo": "S0100-15742023000100520",
+    "titulo": "USO DE DISPOSITIVOS MÓVILES ENTRE LOS JÓVENES: HACIA UNA REGULACIÓN MULTINIVEL",
+    "doi": "10.1590/1980531410319",
+    "data_publicacao": "2023",
+    "data_processamento": "2024-01-02",
+    "url_fonte": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0100-15742023000100520&tlng=es",
+    "url_metadados": "https://articlemeta.scielo.org/api/v1/article/?collection=scl&code=S0100-15742023000100520&format=xylose&body=false"
+  }
+}
