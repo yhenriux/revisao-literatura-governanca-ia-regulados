@@ -25,5 +25,7 @@ Chave de junção com VINCULOS_BUSCA_SELECAO.csv: DOI. Em cada tentativa foi usa
 | --- | --- | --- |
 | [10.1186/s41239-023-00408-3](https://doi.org/10.1186/s41239-023-00408-3) | Texto aberto no editor, com acesso integral indicado | Pendente |
 | [10.3390/healthcare11202776](https://doi.org/10.3390/healthcare11202776) | Página HTML do editor aberta | Pendente |
-| [10.1093/polsoc/puaf001](https://doi.org/10.1093/polsoc/puaf001) | Página HTML do editor aberta | Pendente |
+| [10.1093/polsoc/puaf001](https://doi.org/10.1093/polsoc/puaf001) | DOI e referência localizados. Acesso integral não confirmado nesta tentativa | Pendente |
 | [10.1016/j.inffus.2023.101896](https://doi.org/10.1016/j.inffus.2023.101896) | Referência localizada. Acesso integral não confirmado nesta tentativa | Pendente |
+
+As tentativas de acesso direto a Europe PMC, Crossref, OpenAlex e PubMed E-utilities neste ambiente terminaram em erro HTTP ou tempo limite. Elas não produziram exportações desta rodada.
