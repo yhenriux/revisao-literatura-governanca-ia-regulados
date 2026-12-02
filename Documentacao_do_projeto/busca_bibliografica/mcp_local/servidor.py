@@ -1,10 +1,14 @@
 """Servidor MCP local para diagnósticos de acesso às bases."""
 
+import asyncio
+from datetime import date
 from html import unescape
 
 import httpx
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel
+
+from filtro_scielo import avaliar_metadados
 
 ARTICLEMETA = "https://articlemeta.scielo.org/api/v1/article/"
 COLECAO = "scl"
@@ -21,6 +25,13 @@ class ArtigoSciELO(BaseModel):
     data_processamento: str | None
     url_fonte: str
     url_metadados: str
+
+
+class LoteSciELO(BaseModel):
+    metodo: str
+    url_lote: str
+    meta_listagem: dict
+    registros: list[dict]
 
 
 async def ler_articlemeta(
@@ -87,6 +98,53 @@ async def verificar_acesso_scielo() -> ArtigoSciELO:
         data_processamento=artigo.get("processing_date") or amostra.get("processing_date") or None,
         url_fonte=url_fonte or (f"https://doi.org/{doi}" if doi else url_metadados),
         url_metadados=url_metadados,
+    )
+
+
+@mcp.tool()
+async def buscar_tema_scielo(
+    issn: str, processamento_de: date, processamento_ate: date, limite: int = 30,
+    deslocamento: int = 0,
+) -> LoteSciELO:
+    """Percorre uma página de um periódico da SciELO Brasil e aplica a estratégia v2.2."""
+    if not 1 <= limite <= 50 or deslocamento < 0 or processamento_de > processamento_ate:
+        raise ValueError("Informe limite de 1 a 50, deslocamento não negativo e datas em ordem.")
+
+    parametros = {
+        "collection": COLECAO, "issn": issn, "from": processamento_de.isoformat(),
+        "until": processamento_ate.isoformat(), "limit": str(limite),
+        "offset": str(deslocamento),
+    }
+    registros = []
+    vistos = set()
+    async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as cliente:
+        dados, url_lote = await ler_articlemeta(
+            cliente, "Listagem de identificadores", ARTICLEMETA + "identifiers/", parametros,
+        )
+        objetos = dados.get("objects")
+        if not isinstance(objetos, list):
+            raise RuntimeError("Listagem sem a lista de identificadores.")
+        for item in objetos:
+            codigo = item.get("code")
+            if not codigo or item.get("collection") != COLECAO or codigo in vistos:
+                raise RuntimeError(f"Identificador ausente, duplicado ou de outra coleção: {codigo}")
+            vistos.add(codigo)
+            await asyncio.sleep(0.35)
+            artigo, url = await ler_articlemeta(
+                cliente, f"Recuperação de {codigo}", ARTICLEMETA,
+                {"collection": COLECAO, "code": codigo, "format": "xylose", "body": "false"},
+            )
+            if artigo.get("code") != codigo or artigo.get("collection") != COLECAO:
+                raise RuntimeError(f"Metadados divergentes da listagem: {codigo}")
+            registros.append({
+                "colecao": COLECAO, "identificador_scielo": codigo,
+                "doi": artigo.get("doi") or item.get("doi"),
+                "data_processamento": artigo.get("processing_date") or item.get("processing_date"),
+                "url_metadados": url, **avaliar_metadados(artigo),
+            })
+    return LoteSciELO(
+        metodo="articlemeta_filtro_local", url_lote=url_lote,
+        meta_listagem=dados["meta"], registros=registros,
     )
 
 
