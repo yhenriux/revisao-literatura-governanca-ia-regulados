@@ -29,3 +29,9 @@ Chave de junção com VINCULOS_BUSCA_SELECAO.csv: DOI. Em cada tentativa foi usa
 | [10.1016/j.inffus.2023.101896](https://doi.org/10.1016/j.inffus.2023.101896) | Referência localizada. Acesso integral não confirmado nesta tentativa | Pendente |
 
 As tentativas de acesso direto a Europe PMC, Crossref, OpenAlex e PubMed E-utilities neste ambiente terminaram em erro HTTP ou tempo limite. Elas não produziram exportações desta rodada.
+
+## Primeira passagem pela fila de 369 registros
+
+Os quatro primeiros DOIs constam acima. Os outros 362 foram consultados pelo resolvedor e registrados na [planilha de tentativas](TENTATIVAS_RECUPERACAO_DOI.csv). Foram 42 indicações de acesso aberto, 42 páginas localizadas com acesso integral ainda indeterminado, 85 falhas nessa rota e 193 retornos inconclusivos. Esses resultados descrevem tentativas de acesso. Nenhuma falha nessa etapa é exclusão científica ou indisponibilidade definitiva.
+
+Nos três registros sem DOI utilizável, foi executada busca pelo título exato. Para *Prompt injection of OpenAI custom GPTs leaks informatics secrets*, foi localizado o [texto no PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13274269/). Para *Evaluating LLM Safety Under Repeated Inference via Accelerated Prompt Stress Testing* e *Logit Fingerprinting: A Novel, Accuracy-Independent Method for Validating Large Language Model Stability in High-Stakes Clinical Applications*, nenhuma correspondência foi exibida nessa consulta. A elegibilidade dos três segue aberta.
