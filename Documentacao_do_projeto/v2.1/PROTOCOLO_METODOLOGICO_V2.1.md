@@ -6,6 +6,8 @@ Responder aos seis pontos do terceiro parecer sem reestruturar o artigo: abrang�
 
 ## Definição do problema e delimitação do estudo
 
+Documento completo de definição e fundamentação, incluindo comparação com sínteses relacionadas, justificativa, escopo, objetivos, questões e critérios de aceite: [DEFINICAO_E_FUNDAMENTACAO_DA_PESQUISA.md](DEFINICAO_E_FUNDAMENTACAO_DA_PESQUISA.md).
+
 **Tema.** Governança conversacional de sistemas baseados em grandes modelos de linguagem (LLMs) em ambientes regulados.
 
 **Problema de pesquisa.** Sistemas conversacionais baseados em LLMs vêm sendo considerados em setores como saúde, finanças, governo, serviços jurídicos, seguros e educação regulada. Nesses contextos, respostas podem afetar orientação clínica, decisões financeiras, acesso a serviços e exercício de direitos. A literatura relevante está distribuída entre governança de IA e Responsible AI, accountability algorítmica, riscos de modelos fundacionais, interação humano-IA e estudos setoriais. Essa dispersão dificulta compreender como os mecanismos de controle do sistema se conectam à governança da interação, à atribuição de responsabilidades, à demonstração de conformidade e à aprendizagem com o uso.
