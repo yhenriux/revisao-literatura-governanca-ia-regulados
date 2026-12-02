@@ -4,6 +4,22 @@
 
 Responder aos seis pontos do terceiro parecer sem reestruturar o artigo: abrangência da recuperação, origem das cinco camadas, regra de evidência central, validação da adjudicação assistida por LLM, papel de JBI/CERQual e rastreabilidade do corpus.
 
+## Questões de pesquisa
+
+O estudo é guiado pelas seguintes questões, em alinhamento com a versão v2.2 do manuscrito:
+
+1. **RQ1.** Quais mecanismos de governança conversacional são relatados na literatura sobre sistemas baseados em LLM em ambientes regulados?
+2. **RQ2.** Como esses mecanismos abordam riscos, accountability, supervisão humana, auditoria, explicabilidade e conformidade?
+3. **RQ3.** Quais capacidades técnicas, interacionais, organizacionais, regulatórias e evolutivas estão associadas à governança conversacional?
+4. **RQ4.** Quais lacunas metodológicas, setoriais e operacionais persistem na literatura?
+5. **RQ5.** Como a literatura articula explicabilidade, contestabilidade, reparação e aprendizagem operacional em sistemas baseados em LLM?
+
+### Regra de vínculo na matriz dos 206 registros
+
+A coluna `alinhamento_questoes_pesquisa_proposto` registra um vínculo preliminar baseado somente nos campos existentes da matriz: decisão final do autor, mecanismos e camadas assistidos, setor, desenho do estudo, título e trecho de evidência já extraído. RQ1 é atribuída aos registros incluídos; RQ2 acompanha mecanismos de risco, accountability, supervisão, auditoria, conformidade ou observabilidade; RQ3 acompanha as camadas registradas; RQ4 acompanha registros com setor e desenho identificados; RQ5 acompanha mecanismos de feedback/ciclo de vida ou menções explícitas nos campos textuais disponíveis. Registros com decisão `excluir_contextual` recebem `FORA_DA_SINTESE`.
+
+Os vínculos são propostas de organização para a matriz e não constituem codificação temática validada por leitura integral para cada RQ. A síntese final deve confirmar a pertinência do vínculo na evidência primária e distinguir ausência de menção de evidência de ausência.
+
 ## Governança da revisão
 
 - Revisor humano: Yago Henrique.
