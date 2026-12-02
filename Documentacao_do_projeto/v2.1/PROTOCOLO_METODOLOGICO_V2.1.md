@@ -1,8 +1,28 @@
 # Protocolo metodológico da v2.1
 
-## Objetivo
+## Objetivo deste protocolo
 
 Responder aos seis pontos do terceiro parecer sem reestruturar o artigo: abrangência da recuperação, origem das cinco camadas, regra de evidência central, validação da adjudicação assistida por LLM, papel de JBI/CERQual e rastreabilidade do corpus.
+
+## Definição do problema e delimitação do estudo
+
+**Tema.** Governança conversacional de sistemas baseados em grandes modelos de linguagem (LLMs) em ambientes regulados.
+
+**Problema de pesquisa.** Sistemas conversacionais baseados em LLMs vêm sendo considerados em setores como saúde, finanças, governo, serviços jurídicos, seguros e educação regulada. Nesses contextos, respostas podem afetar orientação clínica, decisões financeiras, acesso a serviços e exercício de direitos. A literatura relevante está distribuída entre governança de IA e Responsible AI, accountability algorítmica, riscos de modelos fundacionais, interação humano-IA e estudos setoriais. Essa dispersão dificulta compreender como os mecanismos de controle do sistema se conectam à governança da interação, à atribuição de responsabilidades, à demonstração de conformidade e à aprendizagem com o uso.
+
+**Lacuna científica delimitada.** A lacuna adotada pelo estudo é a falta de uma síntese integrada que explique como esses mecanismos se articulam especificamente na interação conversacional ao longo do ciclo de vida de sistemas baseados em LLM em ambientes regulados. A lacuna envolve a conexão entre controles técnicos, interação com usuários, responsabilidades organizacionais, exigências regulatórias e correção/aprendizagem operacional. Essa formulação corresponde ao enquadramento da introdução da versão v2.2 do manuscrito; não afirma que inexistam princípios, controles ou estudos individuais.
+
+**Objetivo geral.** Identificar e organizar os mecanismos técnicos, interacionais, organizacionais, regulatórios e evolutivos que orientam, controlam, monitoram, justificam e corrigem sistemas conversacionais baseados em LLM em ambientes regulados, sintetizando-os em um modelo conceitual de governança conversacional.
+
+**Objetivos específicos.**
+
+1. Identificar os mecanismos de governança conversacional relatados na literatura elegível.
+2. Examinar como os mecanismos tratam riscos, accountability, supervisão humana, auditoria, explicabilidade e conformidade.
+3. Caracterizar as capacidades associadas às dimensões técnica, interacional, organizacional, regulatória e evolutiva.
+4. Identificar lacunas metodológicas, setoriais e operacionais na literatura.
+5. Analisar como explicabilidade, contestabilidade, reparação e aprendizagem operacional são articuladas.
+
+**Delimitação.** O enquadramento refere-se a sistemas conversacionais baseados em LLM em ambientes regulados, conforme o manuscrito v2.2. A matriz de 206 decisões tem uma coluna de alinhamento proposto às questões; esse vínculo organiza registros já decididos e não comprova, por si só, elegibilidade final, cobertura do corpus ou codificação temática validada por leitura integral. As contagens de universos de versões distintas devem permanecer separadas até sua reconciliação documental.
 
 ## Questões de pesquisa
 
@@ -90,4 +110,4 @@ A abrangência foi examinada por análise de sensibilidade, explicitamente datad
 
 ## Critério de encerramento
 
-A v2.1 possui 358 estudos incluídos, 30 evidências centrais e 328 de apoio. Não há campos científicos pendentes; as contagens são reproduzíveis pela matriz longa. A publicação depende apenas do fechamento operacional de hashes, commit, tag e sincronização.
+A definição do problema está formalizada neste protocolo e alinhada às cinco questões de pesquisa da versão v2.2 do manuscrito: tema, problema, lacuna delimitada, objetivo geral e objetivos específicos estão explicitados. Para esta etapa de planejamento, o enquadramento está documentado. O alinhamento dos 206 registros na matriz permanece proposto e sujeito à confirmação por evidência primária; a reconciliação entre universos e versões do corpus, o fluxo PRISMA e as etapas de busca, seleção e síntese são verificações metodológicas separadas. Não se devem combinar contagens de versões diferentes sem cadeia documental que demonstre sua relação.
