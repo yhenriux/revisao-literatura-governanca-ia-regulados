@@ -1,5 +1,11 @@
 # Busca bibliográfica nas bases do protocolo v2.2
 
+## Retomada das cinco bases pendentes
+
+A partir do commit `e515496`, foram testados o portal legado, o ArticleMeta e o OAI-PMH da SciELO e repetidos os testes de acesso às outras quatro bases. O ArticleMeta listou identificadores da coleção brasileira por data de processamento. O OAI-PMH do PePSIC identificou apenas seu próprio repositório. A busca integrada SciELO retornou HTTP 403. A ACM DL retornou HTTP 403. O IEEE Xplore retornou HTTP 418 na interface e HTTP 403 na API. Scopus e Web of Science retornaram HTTP 401 nas APIs. A interface do Scopus retornou HTTP 403 e a do Web of Science entregou apenas o HTML inicial do aplicativo.
+
+Nenhuma dessas tentativas produziu uma exportação bibliográfica. O [log](log_busca.csv) registra as novas respostas e conserva os totais dessas bases em branco. O CSV de ocorrências permanece com os 7.464 registros conferidos do PubMed. As [consultas completas e instruções de exportação](CONSULTAS_PARA_IMPORTACAO.md) indicam os campos, os filtros e a pasta de importação para cada base.
+
 O protocolo e a estratégia foram consultados na revisão `2356ba7b5671de2cb9689ff9001fbf5593e298ee` de `main`, conferida no GitHub. Os registros de referência são a [tabela de origens](../v2.2/ORIGEM_DOS_ESTUDOS_INCLUIDOS.csv), o [cadastro de decisões](../v2.1/triagem_texto_completo/REGISTRO_DECISOES_CORPUS_V2.1.csv) e os logs [da rodada anterior](../v2.1/busca_de_sensibilidade/Log_de_execucao_das_consultas_v2.1.csv) e [de recuperação externa](../v2.2/LOG_BUSCA_E_RECUPERACAO_EXTERNA.md).
 
 ## Arquivos
