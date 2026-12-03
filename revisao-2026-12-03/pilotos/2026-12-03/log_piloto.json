@@ -1,0 +1,52 @@
+[
+  {
+    "query_id": "OA1",
+    "url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22generative+AI%22%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+agent%22+OR+%22conversational+AI%22+OR+%22conversational+system%22+OR+%22dialogue+system%22%29+AND+%28governance+OR+accountability+OR+auditability+OR+auditing+OR+%22human+oversight%22+OR+compliance+OR+%22incident+response%22+OR+guardrails%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_location",
+    "executed_utc": "2026-12-03T23:37:17.473454+00:00",
+    "purpose": "pilot",
+    "status": 200,
+    "total_reported": 2153,
+    "retrieved": 25,
+    "error": null
+  },
+  {
+    "query_id": "OA2",
+    "url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22generative+AI%22%29+AND+%28governance+OR+accountability+OR+auditability+OR+auditing+OR+%22human+oversight%22+OR+compliance+OR+%22incident+response%22+OR+guardrails%29+AND+%28banking+OR+finance+OR+healthcare+OR+insurance+OR+government+OR+%22public+administration%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_location",
+    "executed_utc": "2026-12-03T23:37:23.652924+00:00",
+    "purpose": "pilot",
+    "status": 200,
+    "total_reported": 6133,
+    "retrieved": 25,
+    "error": null
+  },
+  {
+    "query_id": "PM1",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=25&term=%28%22large+language+model%22%5Btiab%5D+OR+%22large+language+models%22%5Btiab%5D+OR+LLM%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+chatbots%5Btiab%5D+OR+%22conversational+agent%22%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+accountability%5Btiab%5D+OR+audit%5Btiab%5D+OR+%22human+oversight%22%5Btiab%5D+OR+guardrails%5Btiab%5D%29+AND+%282020%2F01%2F01%3A2026%2F12%2F03%5Bdp%5D%29",
+    "executed_utc": "2026-12-03T23:37:29.711702+00:00",
+    "purpose": "pilot",
+    "status": 200,
+    "total_reported": 164,
+    "retrieved": 25,
+    "error": null
+  },
+  {
+    "query_id": "CR1",
+    "url": "https://api.crossref.org/works/10.2196/69006",
+    "executed_utc": "2026-12-03T23:37:36.219323+00:00",
+    "purpose": "pilot",
+    "status": 200,
+    "total_reported": null,
+    "retrieved": 1,
+    "error": null
+  },
+  {
+    "query_id": "SS1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=large+language+models+conversational+chatbot+governance+human+oversight&limit=15&fields=title%2Cyear%2CexternalIds%2Curl",
+    "executed_utc": "2026-12-03T23:37:40.939943+00:00",
+    "purpose": "pilot",
+    "status": 429,
+    "total_reported": null,
+    "retrieved": 0,
+    "error": "{\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+  }
+]

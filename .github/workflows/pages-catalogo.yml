@@ -1,3 +1,4 @@
+# Roteamento de compatibilidade: o workflow original permanece no snapshot legado.
 name: Publicar catálogo bibliográfico no GitHub Pages
 
 on:
@@ -33,7 +34,7 @@ jobs:
       - name: Empacotar catálogo estático
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./catalogo_virtual
+          path: ./legado/catalogo_virtual
       - name: Publicar catálogo
         id: deployment
         uses: actions/deploy-pages@v4
