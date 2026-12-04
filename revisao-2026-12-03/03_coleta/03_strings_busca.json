@@ -1,0 +1,172 @@
+{
+  "estado": "Consultas fixadas para execução; nenhuma execução formal neste registro.",
+  "commit_referenciado_no_OSF": "070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169",
+  "corte_inclusivo": "2026-12-03",
+  "inicio_inclusivo": "2020-01-01",
+  "rotas": [
+    {
+      "id": "pubmed_nucleo",
+      "fonte": "PubMed",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "consulta": "((LLM[tiab] OR \"large language model\"[tiab] OR \"large language models\"[tiab] OR \"generative AI\"[tiab] OR ChatGPT[tiab] OR GPT-4[tiab]) AND (chatbot[tiab] OR chatbots[tiab] OR \"conversational AI\"[tiab] OR \"conversational agent\"[tiab] OR \"conversational agents\"[tiab] OR \"virtual assistant\"[tiab] OR \"virtual assistants\"[tiab]) AND (governance[tiab] OR oversight[tiab] OR audit[tiab] OR auditing[tiab] OR accountability[tiab] OR monitoring[tiab] OR escalation[tiab] OR guardrails[tiab] OR \"safety evaluation\"[tiab] OR \"red teaming\"[tiab] OR \"human review\"[tiab] OR \"human-in-the-loop\"[tiab])) AND (\"2020/01/01\"[dp] : \"2026/12/03\"[dp])",
+      "parametros_literal_do_piloto": {
+        "db": "pubmed",
+        "term": "((LLM[tiab] OR \"large language model\"[tiab] OR \"large language models\"[tiab] OR \"generative AI\"[tiab] OR ChatGPT[tiab] OR GPT-4[tiab]) AND (chatbot[tiab] OR chatbots[tiab] OR \"conversational AI\"[tiab] OR \"conversational agent\"[tiab] OR \"conversational agents\"[tiab] OR \"virtual assistant\"[tiab] OR \"virtual assistants\"[tiab]) AND (governance[tiab] OR oversight[tiab] OR audit[tiab] OR auditing[tiab] OR accountability[tiab] OR monitoring[tiab] OR escalation[tiab] OR guardrails[tiab] OR \"safety evaluation\"[tiab] OR \"red teaming\"[tiab] OR \"human review\"[tiab] OR \"human-in-the-loop\"[tiab])) AND (\"2020/01/01\"[dp] : \"2026/12/03\"[dp])",
+        "retmode": "json",
+        "retmax": "3",
+        "retstart": "0"
+      },
+      "url_literal_exploratoria": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28LLM%5Btiab%5D+OR+%22large+language+model%22%5Btiab%5D+OR+%22large+language+models%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D+OR+ChatGPT%5Btiab%5D+OR+GPT-4%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+chatbots%5Btiab%5D+OR+%22conversational+AI%22%5Btiab%5D+OR+%22conversational+agent%22%5Btiab%5D+OR+%22conversational+agents%22%5Btiab%5D+OR+%22virtual+assistant%22%5Btiab%5D+OR+%22virtual+assistants%22%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D+OR+auditing%5Btiab%5D+OR+accountability%5Btiab%5D+OR+monitoring%5Btiab%5D+OR+escalation%5Btiab%5D+OR+guardrails%5Btiab%5D+OR+%22safety+evaluation%22%5Btiab%5D+OR+%22red+teaming%22%5Btiab%5D+OR+%22human+review%22%5Btiab%5D+OR+%22human-in-the-loop%22%5Btiab%5D%29%29+AND+%28%222020%2F01%2F01%22%5Bdp%5D+%3A+%222026%2F12%2F03%22%5Bdp%5D%29&retmode=json&retmax=3&retstart=0",
+      "parametros_formais_primeira_pagina": {
+        "db": "pubmed",
+        "term": "((LLM[tiab] OR \"large language model\"[tiab] OR \"large language models\"[tiab] OR \"generative AI\"[tiab] OR ChatGPT[tiab] OR GPT-4[tiab]) AND (chatbot[tiab] OR chatbots[tiab] OR \"conversational AI\"[tiab] OR \"conversational agent\"[tiab] OR \"conversational agents\"[tiab] OR \"virtual assistant\"[tiab] OR \"virtual assistants\"[tiab]) AND (governance[tiab] OR oversight[tiab] OR audit[tiab] OR auditing[tiab] OR accountability[tiab] OR monitoring[tiab] OR escalation[tiab] OR guardrails[tiab] OR \"safety evaluation\"[tiab] OR \"red teaming\"[tiab] OR \"human review\"[tiab] OR \"human-in-the-loop\"[tiab])) AND (\"2020/01/01\"[dp] : \"2026/12/03\"[dp])",
+        "retmode": "json",
+        "retmax": "200",
+        "retstart": "0"
+      },
+      "paginacao": "Incrementar retstart de 200 em 200; cruzar a lista com EFetch.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "europe_pmc_nucleo",
+      "fonte": "Europe PMC",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "consulta": "((TITLE_ABS:LLM OR TITLE_ABS:\"large language model\" OR TITLE_ABS:\"large language models\" OR TITLE_ABS:\"generative AI\" OR TITLE_ABS:ChatGPT OR TITLE_ABS:GPT-4) AND (TITLE_ABS:chatbot OR TITLE_ABS:chatbots OR TITLE_ABS:\"conversational AI\" OR TITLE_ABS:\"conversational agent\" OR TITLE_ABS:\"conversational agents\" OR TITLE_ABS:\"virtual assistant\" OR TITLE_ABS:\"virtual assistants\") AND (TITLE_ABS:governance OR TITLE_ABS:oversight OR TITLE_ABS:audit OR TITLE_ABS:auditing OR TITLE_ABS:accountability OR TITLE_ABS:monitoring OR TITLE_ABS:escalation OR TITLE_ABS:guardrails OR TITLE_ABS:\"safety evaluation\" OR TITLE_ABS:\"red teaming\" OR TITLE_ABS:\"human review\" OR TITLE_ABS:\"human-in-the-loop\")) AND FIRST_PDATE:[2020-01-01 TO 2026-12-03]",
+      "parametros_literal_do_piloto": {
+        "query": "((TITLE_ABS:LLM OR TITLE_ABS:\"large language model\" OR TITLE_ABS:\"large language models\" OR TITLE_ABS:\"generative AI\" OR TITLE_ABS:ChatGPT OR TITLE_ABS:GPT-4) AND (TITLE_ABS:chatbot OR TITLE_ABS:chatbots OR TITLE_ABS:\"conversational AI\" OR TITLE_ABS:\"conversational agent\" OR TITLE_ABS:\"conversational agents\" OR TITLE_ABS:\"virtual assistant\" OR TITLE_ABS:\"virtual assistants\") AND (TITLE_ABS:governance OR TITLE_ABS:oversight OR TITLE_ABS:audit OR TITLE_ABS:auditing OR TITLE_ABS:accountability OR TITLE_ABS:monitoring OR TITLE_ABS:escalation OR TITLE_ABS:guardrails OR TITLE_ABS:\"safety evaluation\" OR TITLE_ABS:\"red teaming\" OR TITLE_ABS:\"human review\" OR TITLE_ABS:\"human-in-the-loop\")) AND FIRST_PDATE:[2020-01-01 TO 2026-12-03]",
+        "pageSize": "3",
+        "resultType": "lite",
+        "format": "json",
+        "cursorMark": "*"
+      },
+      "url_literal_exploratoria": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE_ABS%3ALLM+OR+TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22large+language+models%22+OR+TITLE_ABS%3A%22generative+AI%22+OR+TITLE_ABS%3AChatGPT+OR+TITLE_ABS%3AGPT-4%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Achatbots+OR+TITLE_ABS%3A%22conversational+AI%22+OR+TITLE_ABS%3A%22conversational+agent%22+OR+TITLE_ABS%3A%22conversational+agents%22+OR+TITLE_ABS%3A%22virtual+assistant%22+OR+TITLE_ABS%3A%22virtual+assistants%22%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit+OR+TITLE_ABS%3Aauditing+OR+TITLE_ABS%3Aaccountability+OR+TITLE_ABS%3Amonitoring+OR+TITLE_ABS%3Aescalation+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22human+review%22+OR+TITLE_ABS%3A%22human-in-the-loop%22%29%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+      "parametros_formais_primeira_pagina": {
+        "query": "((TITLE_ABS:LLM OR TITLE_ABS:\"large language model\" OR TITLE_ABS:\"large language models\" OR TITLE_ABS:\"generative AI\" OR TITLE_ABS:ChatGPT OR TITLE_ABS:GPT-4) AND (TITLE_ABS:chatbot OR TITLE_ABS:chatbots OR TITLE_ABS:\"conversational AI\" OR TITLE_ABS:\"conversational agent\" OR TITLE_ABS:\"conversational agents\" OR TITLE_ABS:\"virtual assistant\" OR TITLE_ABS:\"virtual assistants\") AND (TITLE_ABS:governance OR TITLE_ABS:oversight OR TITLE_ABS:audit OR TITLE_ABS:auditing OR TITLE_ABS:accountability OR TITLE_ABS:monitoring OR TITLE_ABS:escalation OR TITLE_ABS:guardrails OR TITLE_ABS:\"safety evaluation\" OR TITLE_ABS:\"red teaming\" OR TITLE_ABS:\"human review\" OR TITLE_ABS:\"human-in-the-loop\")) AND FIRST_PDATE:[2020-01-01 TO 2026-12-03]",
+        "pageSize": "100",
+        "resultType": "core",
+        "format": "json",
+        "cursorMark": "*"
+      },
+      "paginacao": "Avançar com nextCursorMark devolvido.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "openalex_nucleo",
+      "fonte": "OpenAlex",
+      "endpoint": "https://api.openalex.org/works",
+      "consulta": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (governance OR oversight OR audit OR auditing OR accountability OR monitoring OR escalation OR guardrails OR \"safety evaluation\" OR \"red teaming\" OR \"human review\" OR \"human-in-the-loop\")",
+      "parametros_literal_do_piloto": {
+        "search.title_and_abstract": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (governance OR oversight OR audit OR auditing OR accountability OR monitoring OR escalation OR guardrails OR \"safety evaluation\" OR \"red teaming\" OR \"human review\" OR \"human-in-the-loop\")",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "per_page": "3",
+        "page": "1"
+      },
+      "url_literal_exploratoria": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28governance+OR+oversight+OR+audit+OR+auditing+OR+accountability+OR+monitoring+OR+escalation+OR+guardrails+OR+%22safety+evaluation%22+OR+%22red+teaming%22+OR+%22human+review%22+OR+%22human-in-the-loop%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+      "parametros_formais_primeira_pagina": {
+        "search.title_and_abstract": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (governance OR oversight OR audit OR auditing OR accountability OR monitoring OR escalation OR guardrails OR \"safety evaluation\" OR \"red teaming\" OR \"human review\" OR \"human-in-the-loop\")",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "per_page": "100",
+        "page": "1"
+      },
+      "paginacao": "Incrementar page; partição documentada ou cursor autorizado se ultrapassar o limite.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "doaj_nucleo",
+      "fonte": "DOAJ",
+      "endpoint": "https://doaj.org/api/search/articles/%28LLM%20OR%20%22large%20language%20model%22%20OR%20%22large%20language%20models%22%20OR%20%22generative%20AI%22%20OR%20ChatGPT%20OR%20GPT-4%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22conversational%20AI%22%20OR%20%22conversational%20agent%22%20OR%20%22conversational%20agents%22%20OR%20%22virtual%20assistant%22%20OR%20%22virtual%20assistants%22%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%20OR%20auditing%20OR%20accountability%20OR%20monitoring%20OR%20escalation%20OR%20guardrails%20OR%20%22safety%20evaluation%22%20OR%20%22red%20teaming%22%20OR%20%22human%20review%22%20OR%20%22human-in-the-loop%22%29",
+      "consulta": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (governance OR oversight OR audit OR auditing OR accountability OR monitoring OR escalation OR guardrails OR \"safety evaluation\" OR \"red teaming\" OR \"human review\" OR \"human-in-the-loop\")",
+      "parametros_literal_do_piloto": {
+        "page": "1",
+        "pageSize": "3"
+      },
+      "url_literal_exploratoria": "https://doaj.org/api/search/articles/%28LLM%20OR%20%22large%20language%20model%22%20OR%20%22large%20language%20models%22%20OR%20%22generative%20AI%22%20OR%20ChatGPT%20OR%20GPT-4%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22conversational%20AI%22%20OR%20%22conversational%20agent%22%20OR%20%22conversational%20agents%22%20OR%20%22virtual%20assistant%22%20OR%20%22virtual%20assistants%22%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%20OR%20auditing%20OR%20accountability%20OR%20monitoring%20OR%20escalation%20OR%20guardrails%20OR%20%22safety%20evaluation%22%20OR%20%22red%20teaming%22%20OR%20%22human%20review%22%20OR%20%22human-in-the-loop%22%29?page=1&pageSize=3",
+      "parametros_formais_primeira_pagina": {
+        "page": "1",
+        "pageSize": "100"
+      },
+      "paginacao": "Incrementar page; verificar a data no relato.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "openalex_setorial",
+      "fonte": "OpenAlex",
+      "endpoint": "https://api.openalex.org/works",
+      "consulta": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (banking OR financial OR insurance OR \"public administration\" OR \"public sector\" OR government OR \"public service\" OR bancário OR bancario OR seguros OR \"serviço público\" OR \"servicio público\")",
+      "parametros_literal_do_piloto": {
+        "search.title_and_abstract": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (banking OR financial OR insurance OR \"public administration\" OR \"public sector\" OR government OR \"public service\" OR bancário OR bancario OR seguros OR \"serviço público\" OR \"servicio público\")",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "per_page": "3",
+        "page": "1"
+      },
+      "url_literal_exploratoria": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28banking+OR+financial+OR+insurance+OR+%22public+administration%22+OR+%22public+sector%22+OR+government+OR+%22public+service%22+OR+banc%C3%A1rio+OR+bancario+OR+seguros+OR+%22servi%C3%A7o+p%C3%BAblico%22+OR+%22servicio+p%C3%BAblico%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+      "parametros_formais_primeira_pagina": {
+        "search.title_and_abstract": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (banking OR financial OR insurance OR \"public administration\" OR \"public sector\" OR government OR \"public service\" OR bancário OR bancario OR seguros OR \"serviço público\" OR \"servicio público\")",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "per_page": "100",
+        "page": "1"
+      },
+      "paginacao": "Incrementar page; partição documentada ou cursor autorizado se ultrapassar o limite.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "openalex_pt_es",
+      "fonte": "OpenAlex",
+      "endpoint": "https://api.openalex.org/works",
+      "consulta": "(\"modelo de linguagem\" OR \"modelos de linguagem\" OR \"modelo de lenguaje\" OR \"modelos de lenguaje\" OR \"IA generativa\") AND (chatbot OR chatbots OR \"IA conversacional\" OR \"agente conversacional\" OR \"assistente virtual\" OR \"asistente virtual\") AND (governança OR gobernanza OR auditoria OR auditoría OR supervisão OR supervisión OR monitoramento OR monitoreo OR escalonamento OR escalamiento)",
+      "parametros_literal_do_piloto": {
+        "search.title_and_abstract": "(\"modelo de linguagem\" OR \"modelos de linguagem\" OR \"modelo de lenguaje\" OR \"modelos de lenguaje\" OR \"IA generativa\") AND (chatbot OR chatbots OR \"IA conversacional\" OR \"agente conversacional\" OR \"assistente virtual\" OR \"asistente virtual\") AND (governança OR gobernanza OR auditoria OR auditoría OR supervisão OR supervisión OR monitoramento OR monitoreo OR escalonamento OR escalamiento)",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "per_page": "3",
+        "page": "1"
+      },
+      "url_literal_exploratoria": "https://api.openalex.org/works?search.title_and_abstract=%28%22modelo+de+linguagem%22+OR+%22modelos+de+linguagem%22+OR+%22modelo+de+lenguaje%22+OR+%22modelos+de+lenguaje%22+OR+%22IA+generativa%22%29+AND+%28chatbot+OR+chatbots+OR+%22IA+conversacional%22+OR+%22agente+conversacional%22+OR+%22assistente+virtual%22+OR+%22asistente+virtual%22%29+AND+%28governan%C3%A7a+OR+gobernanza+OR+auditoria+OR+auditor%C3%ADa+OR+supervis%C3%A3o+OR+supervisi%C3%B3n+OR+monitoramento+OR+monitoreo+OR+escalonamento+OR+escalamiento%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+      "parametros_formais_primeira_pagina": {
+        "search.title_and_abstract": "(\"modelo de linguagem\" OR \"modelos de linguagem\" OR \"modelo de lenguaje\" OR \"modelos de lenguaje\" OR \"IA generativa\") AND (chatbot OR chatbots OR \"IA conversacional\" OR \"agente conversacional\" OR \"assistente virtual\" OR \"asistente virtual\") AND (governança OR gobernanza OR auditoria OR auditoría OR supervisão OR supervisión OR monitoramento OR monitoreo OR escalonamento OR escalamiento)",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "per_page": "100",
+        "page": "1"
+      },
+      "paginacao": "Incrementar page; partição documentada ou cursor autorizado se ultrapassar o limite.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "doaj_setorial",
+      "fonte": "DOAJ",
+      "endpoint": "https://doaj.org/api/search/articles/%28LLM%20OR%20%22large%20language%20model%22%20OR%20%22large%20language%20models%22%20OR%20%22generative%20AI%22%20OR%20ChatGPT%20OR%20GPT-4%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22conversational%20AI%22%20OR%20%22conversational%20agent%22%20OR%20%22conversational%20agents%22%20OR%20%22virtual%20assistant%22%20OR%20%22virtual%20assistants%22%29%20AND%20%28banking%20OR%20financial%20OR%20insurance%20OR%20%22public%20administration%22%20OR%20%22public%20sector%22%20OR%20government%20OR%20%22public%20service%22%20OR%20banc%C3%A1rio%20OR%20bancario%20OR%20seguros%20OR%20%22servi%C3%A7o%20p%C3%BAblico%22%20OR%20%22servicio%20p%C3%BAblico%22%29",
+      "consulta": "(LLM OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR ChatGPT OR GPT-4) AND (chatbot OR chatbots OR \"conversational AI\" OR \"conversational agent\" OR \"conversational agents\" OR \"virtual assistant\" OR \"virtual assistants\") AND (banking OR financial OR insurance OR \"public administration\" OR \"public sector\" OR government OR \"public service\" OR bancário OR bancario OR seguros OR \"serviço público\" OR \"servicio público\")",
+      "parametros_literal_do_piloto": {
+        "page": "1",
+        "pageSize": "3"
+      },
+      "url_literal_exploratoria": "https://doaj.org/api/search/articles/%28LLM%20OR%20%22large%20language%20model%22%20OR%20%22large%20language%20models%22%20OR%20%22generative%20AI%22%20OR%20ChatGPT%20OR%20GPT-4%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22conversational%20AI%22%20OR%20%22conversational%20agent%22%20OR%20%22conversational%20agents%22%20OR%20%22virtual%20assistant%22%20OR%20%22virtual%20assistants%22%29%20AND%20%28banking%20OR%20financial%20OR%20insurance%20OR%20%22public%20administration%22%20OR%20%22public%20sector%22%20OR%20government%20OR%20%22public%20service%22%20OR%20banc%C3%A1rio%20OR%20bancario%20OR%20seguros%20OR%20%22servi%C3%A7o%20p%C3%BAblico%22%20OR%20%22servicio%20p%C3%BAblico%22%29?page=1&pageSize=3",
+      "parametros_formais_primeira_pagina": {
+        "page": "1",
+        "pageSize": "100"
+      },
+      "paginacao": "Incrementar page; verificar a data no relato.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "doaj_pt_es",
+      "fonte": "DOAJ",
+      "endpoint": "https://doaj.org/api/search/articles/%28%22modelo%20de%20linguagem%22%20OR%20%22modelos%20de%20linguagem%22%20OR%20%22modelo%20de%20lenguaje%22%20OR%20%22modelos%20de%20lenguaje%22%20OR%20%22IA%20generativa%22%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22IA%20conversacional%22%20OR%20%22agente%20conversacional%22%20OR%20%22assistente%20virtual%22%20OR%20%22asistente%20virtual%22%29%20AND%20%28governan%C3%A7a%20OR%20gobernanza%20OR%20auditoria%20OR%20auditor%C3%ADa%20OR%20supervis%C3%A3o%20OR%20supervisi%C3%B3n%20OR%20monitoramento%20OR%20monitoreo%20OR%20escalonamento%20OR%20escalamiento%29",
+      "consulta": "(\"modelo de linguagem\" OR \"modelos de linguagem\" OR \"modelo de lenguaje\" OR \"modelos de lenguaje\" OR \"IA generativa\") AND (chatbot OR chatbots OR \"IA conversacional\" OR \"agente conversacional\" OR \"assistente virtual\" OR \"asistente virtual\") AND (governança OR gobernanza OR auditoria OR auditoría OR supervisão OR supervisión OR monitoramento OR monitoreo OR escalonamento OR escalamiento)",
+      "parametros_literal_do_piloto": {
+        "page": "1",
+        "pageSize": "3"
+      },
+      "url_literal_exploratoria": "https://doaj.org/api/search/articles/%28%22modelo%20de%20linguagem%22%20OR%20%22modelos%20de%20linguagem%22%20OR%20%22modelo%20de%20lenguaje%22%20OR%20%22modelos%20de%20lenguaje%22%20OR%20%22IA%20generativa%22%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22IA%20conversacional%22%20OR%20%22agente%20conversacional%22%20OR%20%22assistente%20virtual%22%20OR%20%22asistente%20virtual%22%29%20AND%20%28governan%C3%A7a%20OR%20gobernanza%20OR%20auditoria%20OR%20auditor%C3%ADa%20OR%20supervis%C3%A3o%20OR%20supervisi%C3%B3n%20OR%20monitoramento%20OR%20monitoreo%20OR%20escalonamento%20OR%20escalamiento%29?page=1&pageSize=3",
+      "parametros_formais_primeira_pagina": {
+        "page": "1",
+        "pageSize": "100"
+      },
+      "paginacao": "Incrementar page; verificar a data no relato.",
+      "executada_formalmente": false
+    }
+  ],
+  "busca_citacoes": {
+    "estado": "planejada e separada das buscas de base",
+    "regra": "Uma geração retrospectiva e prospectiva a partir de estudos elegíveis confirmados e de revisões diretamente pertinentes; guardar ID da semente, fonte, direção, data e identificadores. Sem expansão recursiva."
+  }
+}

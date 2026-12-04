@@ -14,3 +14,16 @@ Cada rota guarda os retornos originais, suas URLs sem credenciais, hashes e um m
 A fila une registros por DOI ou PMID somente quando os identificadores não entram em conflito. As ocorrências e suas origens permanecem rastreáveis. Títulos iguais ou conflitos de identidade geram pares para conferência, não exclusões. Campos de triagem, leitura integral e sugestão começam vazios. A fila de bases não é o PRISMA final: a busca por citações precisa ser executada e vinculada separadamente, e só o pesquisador decide elegibilidade.
 
 Ver [verificação técnica](QA_etapa_03.md) para o escopo e os limites do ensaio de integração.
+
+## Entregáveis da Etapa 03: construção e validação da busca
+
+| Artefato | Uso |
+|---|---|
+| [Dicionário de termos](03_dicionario_termos.csv) | Blocos, variações e descritores controlados |
+| [Fontes bibliográficas](03_fontes_bibliograficas.csv) | Bases, interfaces e limitações |
+| [Consultas literais](03_strings_busca.json) | Oito rotas, campos, limites e paginação |
+| [Referências de teste](03_estudos_referencia.csv) | Controles de recuperação e casos de fronteira |
+| [Resultados do piloto](03_resultados_piloto.csv) | Requisições exploratórias e retornos observados |
+| [Validação das buscas](03_validacao_buscas.md) | Evidência, lacunas conhecidas e checklist dos 31 itens |
+| [PRISMA-S](03_prisma_s_checklist.csv) | Relato dos 16 itens e pendências da execução |
+| [Estratégia final](03_estrategia_final.md) | Índice para o anexo único do protocolo e seu commit de referência |
