@@ -4,33 +4,27 @@ import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
-from coletar import collect, page, pin, validate_registration, validate_amendment
+from coletar import collect, page, pin, validate_git_snapshot, SNAPSHOT_FILES
 from preparar_fila import consolidate, safe
 
 def fake(x):
     return json.dumps(x).encode()
 
 class CollectorTests(unittest.TestCase):
-    def test_gate(self):
-        make=lambda p:fake({"data":{"id":"zv3ar","attributes":{"public":True,"pending_registration_approval":p,"withdrawn":False}}})
-        self.assertEqual(validate_registration(lambda _:make(False))["id"],"zv3ar")
-        with self.assertRaises(RuntimeError):
-            validate_registration(lambda _:make(True))
-        with self.assertRaises(RuntimeError):
-            validate_registration(lambda _:fake({"data":{"id":"zv3ar","attributes":{"public":True}}}))
-    def test_amendment_gate(self):
-        import hashlib
+    def test_public_protocol_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
-            f=Path(tmp)/"strings.json"; f.write_text('{"emenda_exige_registro_publico":true,"emenda":"A03"}')
-            marker=Path(tmp)/"marker.json"
+            root=Path(tmp)
+            for k in SNAPSHOT_FILES:
+                p=root/k;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(k.encode())
+            def fetch(url):
+                return url.split("/revisao-2026-12-03/",1)[1].encode()
+            result=validate_git_snapshot("a"*40,fetch,root)
+            self.assertEqual(result["commit"],"a"*40)
+            self.assertEqual(len(result["artifacts"]),len(SNAPSHOT_FILES))
             with self.assertRaises(RuntimeError):
-                validate_amendment({"id":"zv3ar"},marker,f)
-            valid={"registro":"zv3ar","emenda":"A03","sha256_strings":hashlib.sha256(f.read_bytes()).hexdigest(),"estado_osf":"publicada","evidencia_publica":"https://osf.io/zv3ar/overview","verificado_em_utc":"2026-12-04T04:00:00Z"}
-            marker.write_text(json.dumps(valid))
-            self.assertEqual(validate_amendment({"id":"zv3ar"},marker,f)["emenda"],"A03")
-            f.write_text('{"emenda_exige_registro_publico":true,"emenda":"A03","outra":"consulta"}')
+                validate_git_snapshot("main",fetch,root)
             with self.assertRaises(RuntimeError):
-                validate_amendment({"id":"zv3ar"},marker,f)
+                validate_git_snapshot("a"*40,lambda _:b"diferente",root)
     def test_pin_and_paging(self):
         routes=pin()
         self.assertEqual(len(routes),12)

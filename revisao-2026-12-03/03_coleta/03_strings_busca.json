@@ -1,5 +1,5 @@
 {
-  "estado": "Oito rotas originais preservadas; quatro rotas adicionais verificadas e documentadas na emenda A03. Execução formal bloqueada até verificar a publicação da emenda no OSF.",
+  "estado": "Doze rotas congeladas para busca formal. O início requer a verificação do commit público com protocolo e emendas. A publicação OSF tem cronologia própria.",
   "commit_referenciado_no_OSF": "070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169",
   "corte_inclusivo": "2026-12-03",
   "inicio_inclusivo": "2020-01-01",
@@ -271,5 +271,5 @@
     "regra": "Uma geração retrospectiva e prospectiva a partir de estudos elegíveis confirmados e de revisões diretamente pertinentes; guardar ID da semente, fonte, direção, data e identificadores. Sem expansão recursiva."
   },
   "emenda": "A03",
-  "emenda_exige_registro_publico": true
+  "regra_de_inicio": "commit público verificável, antes da coleta; decisão A04-01"
 }

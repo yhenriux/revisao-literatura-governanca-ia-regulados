@@ -21,7 +21,7 @@ As requisições, data UTC quando preservada, retornos e erros estão em [03_res
 
 ## Melhoria aplicada após o diagnóstico
 
-A [emenda A03](03_melhoria_cobertura.md) acrescenta quatro consultas testadas nas mesmas bases abertas. O diagnóstico original acima foi preservado. O novo plano, o coletor e os resultados de teste são reproduzíveis; a busca formal está bloqueada até publicação da emenda no OSF. A validação técnica não equivale a revisão independente ou cobertura exaustiva.
+A [emenda A03](03_melhoria_cobertura.md) acrescenta quatro consultas testadas nas mesmas bases abertas. O diagnóstico original acima foi preservado. O novo plano, o coletor e os resultados de teste são reproduzíveis; a busca formal exige confirmação de um commit público antes da execução; a atualização do OSF é registrada separadamente. A validação técnica não equivale a revisão independente ou cobertura exaustiva.
 
 ## Checklist da Etapa 03
 

@@ -13,7 +13,8 @@
 | Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview); visibilidade pública solicitada, ainda não confirmada |
 | Licença no OSF | CC BY 4.0 |
 | Commit de referência do depósito | [`070d1e9`](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169) |
-| Emenda A03 | Preparada antes da coleta formal; ainda não publicada no OSF. Ver [validação](../03_coleta/03_melhoria_cobertura.md). |
+| Emenda A03 | Preparada antes da coleta formal; publicada no GitHub e ainda não publicada no OSF. Ver [validação](../03_coleta/03_melhoria_cobertura.md). |
+| Regra de início da busca | Commit público anterior à execução contém protocolo, emenda e consultas; a publicação OSF é relatada separadamente. |
 | Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
 
 ## R2. Preparação para registro prospectivo
@@ -32,7 +33,7 @@ Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.
 
 | # | Verificação | Estado | Onde |
 |---|---|---|---|
-| 01 | Definir e fixar o protocolo de execução | Parcial: documento único definido, ainda não fixado para busca formal | Protocolo, cabeçalho |
+| 01 | Definir e fixar o protocolo de execução | Parcial: protocolo e consultas definidos; registrar o SHA conferido na primeira execução | Protocolo, cabeçalho |
 | 02 | Identificar autores, instituições e responsabilidades | Documentado como proposta | Protocolo §1 |
 | 03 | Registrar histórico | Documentado | Protocolo §2 |
 | 04 | Declarar reconstrução metodológica | Documentado | Protocolo §2 |

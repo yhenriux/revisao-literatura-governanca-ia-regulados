@@ -12,7 +12,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "https://api.osf.io/v2/registrations/zv3ar/"
+PUBLIC_ROOT = "https://raw.githubusercontent.com/yhenriux/revisao-literatura-governanca-ia-regulados"
+SNAPSHOT_FILES = ("03_coleta/03_strings_busca.json","02_protocolo/02_protocolo_rsl.md","02_protocolo/03_estrategia_busca.md","02_protocolo/02_registro_alteracoes.csv","03_coleta/coletar.py")
 ROUTES = {"OpenAlex":"openalex", "PubMed":"pubmed", "Europe PMC":"europe_pmc", "DOAJ":"doaj"}
 
 def route_config():
@@ -21,24 +22,6 @@ def route_config():
 def pin():
     config = json.loads(route_config().read_text(encoding="utf-8"))
     return [(x["id"], x["fonte"], x["url_literal_exploratoria"]) for x in config["rotas"]]
-
-def validate_amendment(public_record, marker_path=None, config_path=None):
-    """An independently verified public OSF update unlocks the amended plan."""
-    config_path = config_path or route_config()
-    marker_path = marker_path or Path(__file__).with_name("03_confirmacao_emenda_osf.json")
-    config_bytes = config_path.read_bytes()
-    cfg = json.loads(config_bytes)
-    if not cfg.get("emenda_exige_registro_publico"):
-        return
-    try:
-        m=json.loads(marker_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        raise RuntimeError("A busca ampliada ainda aguarda a publicação da emenda no OSF.") from e
-    addr=urllib.parse.urlsplit(m.get("evidencia_publica",""))
-    expected=hashlib.sha256(config_bytes).hexdigest()
-    if m.get("registro")!=public_record["id"] or m.get("emenda")!=cfg["emenda"] or m.get("sha256_strings")!=expected or m.get("estado_osf")!="publicada" or addr.scheme!="https" or addr.netloc!="osf.io" or not addr.path.startswith("/zv3ar/") or not m.get("verificado_em_utc"):
-        raise RuntimeError("A confirmação da emenda no OSF não corresponde ao conjunto exato de consultas.")
-    return m
 
 def utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -61,15 +44,20 @@ def raw(url, attempts=3):
                 raise
             time.sleep(3 * (i+1))
 
-def validate_registration(fetch=raw):
-    try:
-        a = json.loads(fetch(REGISTER))["data"]
-    except (ValueError, KeyError, urllib.error.URLError, TimeoutError) as e:
-        raise RuntimeError("Não foi possível confirmar o registro público do OSF; nenhuma base consultada.") from e
-    attrs = a["attributes"]
-    if a["id"] != "zv3ar" or attrs.get("public") is not True or attrs.get("pending_registration_approval") is not False or attrs.get("withdrawn") is not False:
-        raise RuntimeError("Registro OSF não confirmado como público, aprovado e ativo; coleta formal bloqueada.")
-    return {"id": a["id"], "url": REGISTER, "date_registered": attrs.get("date_registered")}
+def validate_git_snapshot(commit, fetch=raw, project=ROOT):
+    """Valida artefatos do protocolo no commit público antes de consultar as bases."""
+    if not re.fullmatch(r"[0-9a-f]{40}",commit or ""):
+        raise RuntimeError("A coleta formal exige o SHA completo do commit público do protocolo.")
+    evidence={}
+    for rel in SNAPSHOT_FILES:
+        local=(project/rel).read_bytes()
+        url=f"{PUBLIC_ROOT}/{commit}/revisao-2026-12-03/{rel}"
+        if fetch(url)!=local:
+            raise RuntimeError("Artefato local diferente do commit público: "+rel)
+        evidence[rel]={"url":url,"sha256":hashlib.sha256(local).hexdigest()}
+    return dict(commit=commit,verified_at_utc=utc(),artifacts=evidence,
+                sha256_strings=evidence[SNAPSHOT_FILES[0]]["sha256"],
+                osf_not_required_at_collection_start=True)
 
 def page(url, source, step, cursor=None, size=None):
     parts = urllib.parse.urlsplit(url)
@@ -142,7 +130,7 @@ def get_pubmed(ids, directory, fetch, log, step):
         names=[txt(n.find("CollectiveName")) or " ".join(v for v in [txt(n.find("ForeName")),txt(n.find("LastName"))] if v) for n in art.findall(".//AuthorList/Author")]
         year=next((m.group() for e in art.findall(".//PubDate") if (m:=re.search(r"\b\d{4}\b",txt(e)))),"")
         abst=" ".join(("[" + e.get("Label") + "] " if e.get("Label") else "")+txt(e) for e in art.findall(".//Abstract/AbstractText"))
-        out[pmid]={"doi":doi,"pmid":pmid,"title":txt(art.find("ArticleTitle")),"authors":"; ".join(names),"year":year,"abstract":abst,"url":f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/","publication_type":"; ".join(txt(e) for e in art.findall(".//PublicationType"))}
+        out[pmid]={"journal":txt(art.find("Journal/Title")) or txt(art.find("BookTitle")),"keywords":"; ".join(txt(k) for k in cite.findall(".//KeywordList/Keyword")),"doi":doi,"pmid":pmid,"title":txt(art.find("ArticleTitle")),"authors":"; ".join(names),"year":year,"abstract":abst,"url":f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/","publication_type":"; ".join(txt(e) for e in art.findall(".//PublicationType"))}
     if set(ids)!=set(out):
         raise RuntimeError("Metadados PubMed não reconciliados com ESearch.")
     return out
@@ -152,17 +140,17 @@ def normalize(source, x, pm):
         return x, pm[x]
     if source=="Europe PMC":
         key=x["source"]+":"+x["id"]
-        return key,dict(doi=x.get("doi"),pmid=x.get("pmid"),title=x.get("title"),abstract=x.get("abstractText"),year=x.get("pubYear"),authors=x.get("authorString"),url=f"https://europepmc.org/article/{x['source']}/{x['id']}",publication_type=x.get("pubType"))
+        return key,dict(journal=(((x.get("journalInfo") or {}).get("journal") or {}).get("title") or x.get("journalTitle")),keywords="; ".join((x.get("keywordList") or {}).get("keyword",[])),doi=x.get("doi"),pmid=x.get("pmid"),title=x.get("title"),abstract=x.get("abstractText"),year=x.get("pubYear"),authors=x.get("authorString"),url=f"https://europepmc.org/article/{x['source']}/{x['id']}",publication_type=x.get("pubType"))
     if source=="OpenAlex":
         p=x.get("primary_location") or {}
         pmid=((x.get("ids") or {}).get("pmid") or "").rstrip("/").split("/")[-1]
-        return x["id"],dict(doi=x.get("doi"),pmid=pmid,title=x.get("title"),abstract=abstract_oa(x),year=x.get("publication_year"),authors="; ".join(y.get("author",{}).get("display_name","") for y in (x.get("authorships") or [])),publication_type=x.get("type"),url=p.get("landing_page_url") or x.get("doi") or x["id"])
+        return x["id"],dict(journal=(p.get("source") or {}).get("display_name"),keywords="; ".join(y.get("display_name","") for y in (x.get("keywords") or [])),doi=x.get("doi"),pmid=pmid,title=x.get("title"),abstract=abstract_oa(x),year=x.get("publication_year"),authors="; ".join(y.get("author",{}).get("display_name","") for y in (x.get("authorships") or [])),publication_type=x.get("type"),url=p.get("landing_page_url") or x.get("doi") or x["id"])
     d=x.get("bibjson") or {}
     doi=next((e.get("id") for e in d.get("identifier",[]) if e.get("type")=="doi"), None)
     link=next((e.get("url") for e in d.get("link",[]) if e.get("url")), None)
-    return x["id"],dict(doi=doi,pmid="",title=d.get("title"),abstract=d.get("abstract"),year=d.get("year"),authors="; ".join(e.get("name","") for e in d.get("author",[])),publication_type="DOAJ article",url=link or f"https://doaj.org/article/{x['id']}")
+    return x["id"],dict(journal=(d.get("journal") or {}).get("title"),keywords="; ".join(d.get("keywords") or []),doi=doi,pmid="",title=d.get("title"),abstract=d.get("abstract"),year=d.get("year"),authors="; ".join(e.get("name","") for e in d.get("author",[])),publication_type="DOAJ article",url=link or f"https://doaj.org/article/{x['id']}")
 
-FIELDS=["occurrence_id","route","source","source_id","page","source_order","doi","pmid","title","abstract","year","authors","publication_type","url"]
+FIELDS=["occurrence_id","route","source","source_id","page","source_order","doi","pmid","title","abstract","year","authors","publication_type","url","journal","keywords","search_date"]
 
 def collect(route, source, frozen, directory, cap=None, fetch=raw, pace=1.0, size=None):
     directory.mkdir()
@@ -171,6 +159,7 @@ def collect(route, source, frozen, directory, cap=None, fetch=raw, pace=1.0, siz
         for step in range(cap if cap is not None else 10000):
             url=page(frozen,source,step,cursor,size)
             data=json.loads(fetch_file(fetch,url,directory/f"pagina_{step:05d}.json",log))
+            page_received_at=log[-1]["utc"]
             total, xs, nxt=split_page(source,data)
             if expected is None:
                 expected=total
@@ -184,7 +173,7 @@ def collect(route, source, frozen, directory, cap=None, fetch=raw, pace=1.0, siz
                 if k in seen:
                     raise RuntimeError(f"Identificador repetido entre páginas da mesma rota: {k}")
                 seen.add(k)
-                result.append(dict(row,occurrence_id=f"{route}:{len(result)+1:07d}",route=route,source=source,source_id=k,page=step+1,source_order=len(result)+1))
+                result.append(dict(row,occurrence_id=f"{route}:{len(result)+1:07d}",route=route,source=source,source_id=k,page=step+1,source_order=len(result)+1,search_date=page_received_at))
             if len(result)==expected:
                 completed=True
                 break
@@ -209,23 +198,30 @@ def main():
     ap.add_argument("mode",choices=("piloto","formal"))
     ap.add_argument("--out",required=True,type=Path)
     ap.add_argument("--pages",type=int,default=2)
+    ap.add_argument("--protocolo-commit")
     args=ap.parse_args()
     if args.mode=="piloto" and not 1<=args.pages<=3:
         ap.error("Piloto admite uma a três páginas por rota.")
-    osf=validate_registration() if args.mode=="formal" else None
-    if osf:
-        osf["emenda"]=validate_amendment(osf)
+    snapshot=validate_git_snapshot(args.protocolo_commit) if args.mode=="formal" else None
     args.out.mkdir(parents=True,exist_ok=False)
     routes=pin()
-    run=dict(mode=args.mode,osf=osf,started=utc(),routes=[p[0] for p in routes])
+    run=dict(mode=args.mode,protocol=snapshot,started=utc(),routes=[p[0] for p in routes])
     save_json(args.out/"execucao.json",run)
+    from concurrent.futures import ThreadPoolExecutor
+    grouped={s:[r for r in routes if r[1]==s] for _,s,_ in routes}
+    def retrieve(group):
+        errors={}
+        for key,source,url in group:
+            try:
+                collect(key,source,url,args.out/key,cap=(args.pages if args.mode=="piloto" else None), size=(3 if args.mode=="piloto" else None))
+            except (RuntimeError, ValueError, KeyError, urllib.error.URLError, TimeoutError) as e:
+                errors[key]=str(e)
+            time.sleep(1.5)
+        return errors
     failures={}
-    for key, source, url in routes:
-        try:
-            collect(key,source,url,args.out/key,cap=(args.pages if args.mode=="piloto" else None), size=(3 if args.mode=="piloto" else None))
-        except (RuntimeError, ValueError, KeyError, urllib.error.URLError, TimeoutError) as e:
-            failures[key]=str(e)
-        time.sleep(1)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for e in pool.map(retrieve,grouped.values()):
+            failures.update(e)
     save_json(args.out/"execucao.json",dict(run,finished=utc(),failures=failures))
     if failures:
         ap.exit(1, f"Rotas com erro, preservadas no manifesto: {list(failures)}\n")

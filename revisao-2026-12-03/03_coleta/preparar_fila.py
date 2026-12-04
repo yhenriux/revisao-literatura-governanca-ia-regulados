@@ -91,8 +91,8 @@ def read_run(indir, allow_pilot=False):
     if mode!="formal" and not allow_pilot:
         raise RuntimeError("Piloto não pode alimentar a fila formal.")
     required={p[0] for p in pin()}
-    if set(run["routes"])!=required or (mode=="formal" and not run.get("osf")):
-        raise RuntimeError("Execução não corresponde às rotas fixadas ou não tem registro confirmado.")
+    if set(run["routes"])!=required or (mode=="formal" and not run.get("protocol")):
+        raise RuntimeError("Execução não corresponde às rotas fixadas ou não tem protocolo público conferido.")
     data=[]
     for route in sorted(required):
         d=indir/route

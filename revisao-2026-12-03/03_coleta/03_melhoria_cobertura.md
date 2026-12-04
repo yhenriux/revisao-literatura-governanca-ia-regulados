@@ -1,6 +1,6 @@
 # Etapa 03. Ampliação e teste de cobertura
 
-**Emenda A03, antes da coleta formal.** As oito rotas inicialmente enviadas ao OSF e os critérios de elegibilidade foram preservados. Quatro rotas complementares nas mesmas quatro bases abertas entraram no plano e no coletor. Não foram executadas formalmente: a execução depende da publicação da emenda no OSF.
+**Emenda A03, antes da coleta formal.** As oito rotas inicialmente enviadas ao OSF e os critérios de elegibilidade foram preservados. Quatro rotas complementares nas mesmas quatro bases abertas entraram no plano e no coletor. Os testes não constituem execução formal. Conforme decisão A04-01, a execução depende do commit público verificável; a publicação da emenda no OSF é relatada separadamente.
 
 | Rota acrescentada | Retorno no teste amplo → refinado | Resultado diagnóstico |
 |---|---:|---|

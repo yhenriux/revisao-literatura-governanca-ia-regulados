@@ -1,0 +1,5 @@
+# Relatório de preparação e aceite da identificação
+
+**Distinção:** este arquivo descreve o procedimento e o ensaio; o auditor gera o relatório da execução na pasta privada a partir das ocorrências efetivas. Não usar este documento para preencher números formais. Na preparação, foram exercitadas as 12 rotas simuladas, com um caso de duplicação controlado (12 ocorrências simuladas = 11 relatos provisórios + 1 duplicação). O código recusou alteração de arquivo bruto, troca de ID na tabela com bruto intacto, e alvo de citação não solicitado. Um ensaio bibliográfico independente verificou dois DOIs pelo Crossref e não se converteu em inclusão.
+
+O pacote permite conferir o total de cada consulta e a identidade de cada ocorrência. Casos ambíguos de identidade, DOI inconsistente e relatos complementares não são deduzidos pela necessidade de fechar o diagrama. Uma rodada de citações depende de sementes verificadas. Quando não realizada, seu ramo é explicitamente pendente, não zero. Antes de triagem, publicar apenas o subtotal verificável e separar alertas de metadados de exclusões motivadas.

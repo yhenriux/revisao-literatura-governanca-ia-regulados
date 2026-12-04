@@ -26,4 +26,4 @@ SciELO e DBLP não são bases formais nesta estratégia: as rotas testadas não 
 
 ## Emenda A03. Resgate terminológico em setores regulados
 
-Depois de confirmada a publicação no OSF, executar três braços OpenAlex (finanças e governança; seguros; serviços públicos) e um Europe PMC (segurança clínica) além das oito rotas iniciais. Ver [expressões e parâmetros](../03_coleta/03_strings_busca.json) e [ensaio comparativo](../03_coleta/03_melhoria_cobertura.md). Registrar totais por rota e deduplicar preservando origem. A inclusão ainda exige LLM, função conversacional e nexo regulatório; janela, bases e síntese não mudaram.
+Depois de conferir o commit público do protocolo e da emenda, executar três braços OpenAlex (finanças e governança; seguros; serviços públicos) e um Europe PMC (segurança clínica) além das oito rotas iniciais. Ver [expressões e parâmetros](../03_coleta/03_strings_busca.json) e [ensaio comparativo](../03_coleta/03_melhoria_cobertura.md). Registrar totais por rota e deduplicar preservando origem. A inclusão ainda exige LLM, função conversacional e nexo regulatório; janela, bases e síntese não mudaram.

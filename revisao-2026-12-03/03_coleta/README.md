@@ -6,7 +6,7 @@ A estratégia vive no [anexo do protocolo](../02_protocolo/03_estrategia_busca.m
 
 - Testes locais: python -m unittest -v test_coleta.py
 - Amostra técnica isolada: python coletar.py piloto --pages 2 --out /caminho/privado/piloto
-- Coleta formal: python coletar.py formal --out /caminho/privado/busca. Requer o registro público e ativo OSF zv3ar e comprovação pública da emenda A03 com o SHA-256 do JSON de consultas. Sem isso, a busca para antes de consultar as bases. Não criar o comprovante com base em mera aprovação do registro inicial.
+- Coleta formal: python coletar.py formal --protocolo-commit SHA_COMPLETO --out /caminho/privado/busca. A Etapa 04 documenta a confirmação pública dos artefatos e a auditoria da coleta. O OSF é relatado com sua cronologia real.
 - Fila: python preparar_fila.py --in /caminho/privado/busca --out /caminho/privado/fila. O script recusa rotas faltantes ou parciais e resultados exploratórios. A opção --somente-teste é exclusiva para exercitar a preparação sobre uma amostra.
 
 Cada rota guarda os retornos originais, suas URLs sem credenciais, hashes e um manifesto com total informado e efetivamente recuperado. IDs repetidos dentro de uma rota, alteração do total no meio da coleta, respostas inválidas e exportação truncada são erros, não totais reconciliados. Se uma consulta do PubMed ou OpenAlex ultrapassar 10.000 registros, a execução trava para particionamento documentado, em vez de aceitar um recorte. Manter dados brutos e resumos cuja redistribuição não esteja autorizada fora do GitHub público.
