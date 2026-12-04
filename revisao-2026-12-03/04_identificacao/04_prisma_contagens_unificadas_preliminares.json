@@ -1,0 +1,51 @@
+{
+  "estado": "identificação preliminar",
+  "formal": true,
+  "identificados_bases": 7209,
+  "identificados_citacoes": 228,
+  "ocorrencias_consolidadas": 7437,
+  "duplicatas_removidas": 1674,
+  "registros_unicos_provisorios": 5763,
+  "pares_pendentes": 1174,
+  "por_rota": {
+    "pubmed_nucleo": 496,
+    "europe_pmc_nucleo": 536,
+    "openalex_nucleo": 3468,
+    "doaj_nucleo": 376,
+    "openalex_setorial": 1218,
+    "openalex_pt_es": 66,
+    "doaj_setorial": 108,
+    "doaj_pt_es": 3,
+    "openalex_financas_governanca": 275,
+    "openalex_seguros_avaliacao": 114,
+    "openalex_servicos_publicos": 491,
+    "europe_pmc_seguranca": 58,
+    "cit_W4413242629_ref": 33,
+    "cit_W4413242629_cite": 57,
+    "cit_W7167885674_ref": 54,
+    "cit_W7167885674_cite": 0,
+    "cit_W4416122040_ref": 40,
+    "cit_W4416122040_cite": 44
+  },
+  "ocorrencias_sem_doi": 524,
+  "triados": null,
+  "excluidos_titulo_resumo": null,
+  "textos_procurados": null,
+  "textos_nao_obtidos": null,
+  "textos_avaliados": null,
+  "incluidos": null,
+  "controles": {
+    "raw_files": 92,
+    "unique_from_citation_only": 200,
+    "citation_unique_overlapping": 28,
+    "citation_unique": 228,
+    "distinct_doi": 4857,
+    "doi_queries": 61,
+    "attempts": {
+      "sem correspondência segura na busca delimitada": 18,
+      "DOI candidato por outro relato da base": 9,
+      "DOI confirmado por título, autor e ano": 3,
+      "não pesquisável com identidade segura": 25
+    }
+  }
+}
