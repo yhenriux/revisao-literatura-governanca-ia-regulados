@@ -4,9 +4,9 @@
   "identificados_bases": 7209,
   "identificados_citacoes": null,
   "ocorrencias_consolidadas": 7209,
-  "duplicatas_removidas": 1640,
-  "registros_unicos_provisorios": 5569,
-  "pares_pendentes": 1177,
+  "duplicatas_removidas": 1644,
+  "registros_unicos_provisorios": 5565,
+  "pares_pendentes": 1168,
   "por_rota": {
     "pubmed_nucleo": 496,
     "europe_pmc_nucleo": 536,
@@ -27,5 +27,11 @@
   "textos_procurados": null,
   "textos_nao_obtidos": null,
   "textos_avaliados": null,
-  "incluidos": null
+  "incluidos": null,
+  "auditoria_doi_parcial": {
+    "dois_distintos": 4668,
+    "consultados_na_reconciliacao": 35,
+    "retornaram_metadados": 35,
+    "sha256_do_recorte": "91d4f47b339004b6cdebf30f67de0ef2499172d138c9bd975178066370481d61"
+  }
 }

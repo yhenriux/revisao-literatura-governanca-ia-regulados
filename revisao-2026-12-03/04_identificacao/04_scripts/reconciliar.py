@@ -98,9 +98,15 @@ def ingest(root, allow_test=False, citation_dir=None):
                 if test or s!="Europe PMC" or k!="europe_pmc_nucleo" or mode.get("method")!="europe_pmc_single_page" or mode.get("page_size")!=1000 or not mode.get("records_same_query") or len(listing)!=1 or m["expected"]>1000:
                     raise ValueError("Ajuste de transporte não autorizado: "+k)
                 override=1000
-            pp=urlsplit(listing[0]["url"]); expected=urlsplit(page(u,s,0,size=3 if test else override))
-            if (pp.scheme,pp.netloc,pp.path,sorted(parse_qsl(pp.query)))!=(expected.scheme,expected.netloc,expected.path,sorted(parse_qsl(expected.query))):
-                raise ValueError("Primeira consulta diverge da configurada: "+k)
+            cursor=None
+            for step, req in enumerate(listing):
+                if req["arquivo"]!=f"pagina_{step:05d}.json" or (s=="Europe PMC" and step and not cursor):
+                    raise ValueError("Sequência de páginas ou cursor inválido: "+k)
+                pp=urlsplit(req["url"]); expected=urlsplit(page(u,s,step,cursor=cursor,size=3 if test else override))
+                if (pp.scheme,pp.netloc,pp.path,sorted(parse_qsl(pp.query)))!=(expected.scheme,expected.netloc,expected.path,sorted(parse_qsl(expected.query))):
+                    raise ValueError("Consulta diverge da configurada: "+k+"/"+req["arquivo"])
+                if s=="Europe PMC":
+                    cursor=load(d/req["arquivo"]).get("nextCursorMark")
         pages=defaultdict(list)
         for a in rows:
             key=a["occurrence_id"]
@@ -113,8 +119,9 @@ def ingest(root, allow_test=False, citation_dir=None):
             rel,dig,date=ledger[n]
             if a.get("search_date") and a["search_date"]!=date:
                 raise ValueError("Data de ocorrência não coincide com o bruto: "+key)
-            pages[n].append(a)
-            allrows.append(dict(a,source_kind=kind,search_date=date,raw_file=rel,raw_sha256=dig))
+            augmented=dict(a,source_kind=kind,search_date=date,raw_file=rel,raw_sha256=dig)
+            pages[n].append(augmented)
+            allrows.append(augmented)
         from coletar import split_page
         for req in listing:
             n=req["arquivo"]
@@ -128,6 +135,11 @@ def ingest(root, allow_test=False, citation_dir=None):
             ids=[r if s=="PubMed" else (r["source"]+":"+r["id"] if s=="Europe PMC" else r["id"]) for r in ritems]
             if ids!=[x["source_id"] for x in pages[n]]:
                 raise ValueError("IDs normalizados divergem da ordem ou conteúdo bruto: "+k+"/"+n)
+            if s=="Europe PMC":
+                for row, raw_item in zip(pages[n],ritems):
+                    types=(raw_item.get("pubTypeList") or {}).get("pubType",[])
+                    if not row.get("publication_type") and types:
+                        row["publication_type"]="; ".join(t for t in types if isinstance(t,str))
         params=dict(parse_qsl(urlsplit(listing[0]["url"]).query))
         endpoint=urlsplit(listing[0]["url"])
         expr=params.get("term") or params.get("query") or params.get("search.title_and_abstract")
@@ -171,7 +183,7 @@ def normalized(rows, doi_audit, manual):
         dup.append(dict(occurrence_id=rows[b]["occurrence_id"],candidate_occurrence_id=rows[a]["occurrence_id"],status="mesmo_registro",reason=why,actor=actor,evidence=evidence))
     for i,r in enumerate(rows):
         key=next(iter(ds[i]),"")
-        for fld in ["title","authors","year","journal","abstract","keywords","url"]:
+        for fld in ["title","authors","year","journal","abstract","keywords","publication_type","url"]:
             if not r.get(fld):
                 note(i,fld,"ausente na fonte","conferir")
         if not key:
@@ -261,7 +273,7 @@ def normalized(rows, doi_audit, manual):
             if not v[k]:
                 v[k]=next((fields(rows[i])[k] for i in members if fields(rows[i])[k]),"")
         rid=canonical[g]
-        unique.append(dict(v,record_id=rid,occurrence_id=r["occurrence_id"],occurrence_count=len(members),source_databases="; ".join(sorted({rows[i]["source"] for i in members})),metadata_status="conferir" if issues[r["occurrence_id"]] else "sem alertas",eligibility_decision=""))
+        unique.append(dict(v,record_id=rid,occurrence_id=r["occurrence_id"],occurrence_count=len(members),source_databases="; ".join(sorted({rows[i]["source"] for i in members})),metadata_status="conferir" if any(issues[rows[i]["occurrence_id"]] for i in members) else "sem alertas",eligibility_decision=""))
         for i in members:
             x=rows[i]; k=x["occurrence_id"]
             occ.append(dict(fields(x),occurrence_id=k,record_id=rid,canonical_record_id=rid,search_id=x["route"],source_database=x["source"],source_id=x["source_id"],search_date=x["search_date"],raw_file=x["raw_file"],raw_sha256=x["raw_sha256"],duplicate_status="canônico provisório" if i==g else "duplicata registrada",metadata_status="; ".join(sorted(issues[k])) or "sem alertas"))
@@ -312,3 +324,4 @@ if __name__=="__main__":
     p.add_argument("--teste",action="store_true")
     args=p.parse_args()
     print(json.dumps(reconcile(args.entrada,args.saida,args.teste,args.citacoes,args.doi_auditoria,args.decisoes),ensure_ascii=False))
+
