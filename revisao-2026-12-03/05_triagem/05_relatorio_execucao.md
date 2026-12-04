@@ -18,6 +18,8 @@ Foram examinadas 1057 linhas com pelo menos um alerta inicial, abrangendo todos 
 
 Europe PMC: 288 avaliações por registro com resposta completa e 228 com falha ou incompletude; um registro pode corresponder a mais de uma consulta. Falha de consulta não implica ausência. PubMed inclui recursos de Bookshelf: quando recuperado pelo identificador, o título do recurso não o torna artigo primário elegível. Nenhuma identidade duvidosa foi forçada, e nenhuma linha foi perdida. Foram preservados dossiês por ID e hashes dos arquivos brutos consultados. Resumos originais e revisados não são redistribuídos no repositório público.
 
+**Reconsulta de metadados (04/12/2026).** Foram retentadas 234 cláusulas dos lotes incompletos, sem repetir cláusulas que já tinham resposta completa preservada nem reconsultar registros sem lacuna relevante. As cláusulas corresponderam a 225 relatos canônicos: 78 tiveram pelo menos uma resposta completa e 147 tiveram apenas falhas ou respostas incompletas. Dos 39 lotes, 13 foram completos. Não foi recuperado novo título, resumo ou DOI com vínculo bibliográfico suficiente. Foram preservados recibos, respostas brutas e situação por ID; a base, o piloto e a triagem formal permaneceram inalterados.
+
 ## Calibração, processamento e qualidade
 
 Os 30 relatos da calibração continuam cegos. Passagem assistida inicial realizada; **0/30 avaliações humanas recebidas**. Não foi possível estimar erros, concluir a calibração ou alterar critérios com base nela. As regras das filas são provisórias até essa comparação.
