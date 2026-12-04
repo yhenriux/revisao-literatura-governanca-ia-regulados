@@ -1,0 +1,116 @@
+[
+  {
+    "fonte": "PubMed",
+    "controle": "42761851[uid]",
+    "finalidade": "observação em produção",
+    "testes": [
+      {
+        "rota": "indexação conhecida",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=42761851%5Buid%5D&retmode=json&retmax=3&retstart=0",
+        "http": 200,
+        "n": 1
+      },
+      {
+        "rota": "consulta temática",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%28LLM%5Btiab%5D+OR+%22large+language+model%22%5Btiab%5D+OR+%22large+language+models%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D+OR+ChatGPT%5Btiab%5D+OR+GPT-4%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+chatbots%5Btiab%5D+OR+%22conversational+AI%22%5Btiab%5D+OR+%22conversational+agent%22%5Btiab%5D+OR+%22conversational+agents%22%5Btiab%5D+OR+%22virtual+assistant%22%5Btiab%5D+OR+%22virtual+assistants%22%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D+OR+auditing%5Btiab%5D+OR+accountability%5Btiab%5D+OR+monitoring%5Btiab%5D+OR+escalation%5Btiab%5D+OR+guardrails%5Btiab%5D+OR+%22safety+evaluation%22%5Btiab%5D+OR+%22red+teaming%22%5Btiab%5D+OR+%22human+review%22%5Btiab%5D+OR+%22human-in-the-loop%22%5Btiab%5D%29%29+AND+%28%222020%2F01%2F01%22%5Bdp%5D+%3A+%222026%2F12%2F03%22%5Bdp%5D%29%29+AND+%2842761851%5Buid%5D%29&retmode=json&retmax=3&retstart=0",
+        "http": 200,
+        "n": 1
+      }
+    ]
+  },
+  {
+    "fonte": "PubMed",
+    "controle": "10.2196/101912[aid]",
+    "finalidade": "ensaio prospectivo de segurança por simulação",
+    "testes": [
+      {
+        "rota": "indexação conhecida",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=10.2196%2F101912%5Baid%5D&retmode=json&retmax=3&retstart=0",
+        "http": 200,
+        "n": 1
+      },
+      {
+        "rota": "consulta temática",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%28LLM%5Btiab%5D+OR+%22large+language+model%22%5Btiab%5D+OR+%22large+language+models%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D+OR+ChatGPT%5Btiab%5D+OR+GPT-4%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+chatbots%5Btiab%5D+OR+%22conversational+AI%22%5Btiab%5D+OR+%22conversational+agent%22%5Btiab%5D+OR+%22conversational+agents%22%5Btiab%5D+OR+%22virtual+assistant%22%5Btiab%5D+OR+%22virtual+assistants%22%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D+OR+auditing%5Btiab%5D+OR+accountability%5Btiab%5D+OR+monitoring%5Btiab%5D+OR+escalation%5Btiab%5D+OR+guardrails%5Btiab%5D+OR+%22safety+evaluation%22%5Btiab%5D+OR+%22red+teaming%22%5Btiab%5D+OR+%22human+review%22%5Btiab%5D+OR+%22human-in-the-loop%22%5Btiab%5D%29%29+AND+%28%222020%2F01%2F01%22%5Bdp%5D+%3A+%222026%2F12%2F03%22%5Bdp%5D%29%29+AND+%2810.2196%2F101912%5Baid%5D%29&retmode=json&retmax=3&retstart=0",
+        "http": 200,
+        "n": 1
+      }
+    ]
+  },
+  {
+    "fonte": "Europe PMC",
+    "controle": "EXT_ID:42761851 AND SRC:MED",
+    "finalidade": "observação em produção",
+    "testes": [
+      {
+        "rota": "indexação conhecida",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42761851+AND+SRC%3AMED&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+        "http": 200,
+        "n": 1
+      },
+      {
+        "rota": "consulta temática",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28%28TITLE_ABS%3ALLM+OR+TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22large+language+models%22+OR+TITLE_ABS%3A%22generative+AI%22+OR+TITLE_ABS%3AChatGPT+OR+TITLE_ABS%3AGPT-4%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Achatbots+OR+TITLE_ABS%3A%22conversational+AI%22+OR+TITLE_ABS%3A%22conversational+agent%22+OR+TITLE_ABS%3A%22conversational+agents%22+OR+TITLE_ABS%3A%22virtual+assistant%22+OR+TITLE_ABS%3A%22virtual+assistants%22%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit+OR+TITLE_ABS%3Aauditing+OR+TITLE_ABS%3Aaccountability+OR+TITLE_ABS%3Amonitoring+OR+TITLE_ABS%3Aescalation+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22human+review%22+OR+TITLE_ABS%3A%22human-in-the-loop%22%29%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D%29+AND+%28EXT_ID%3A42761851+AND+SRC%3AMED%29&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+        "http": 200,
+        "n": 1
+      }
+    ]
+  },
+  {
+    "fonte": "Europe PMC",
+    "controle": "DOI:10.2196/101912",
+    "finalidade": "ensaio prospectivo de segurança por simulação",
+    "testes": [
+      {
+        "rota": "indexação conhecida",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.2196%2F101912&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+        "http": 200,
+        "n": 1
+      },
+      {
+        "rota": "consulta temática",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28%28TITLE_ABS%3ALLM+OR+TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22large+language+models%22+OR+TITLE_ABS%3A%22generative+AI%22+OR+TITLE_ABS%3AChatGPT+OR+TITLE_ABS%3AGPT-4%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Achatbots+OR+TITLE_ABS%3A%22conversational+AI%22+OR+TITLE_ABS%3A%22conversational+agent%22+OR+TITLE_ABS%3A%22conversational+agents%22+OR+TITLE_ABS%3A%22virtual+assistant%22+OR+TITLE_ABS%3A%22virtual+assistants%22%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit+OR+TITLE_ABS%3Aauditing+OR+TITLE_ABS%3Aaccountability+OR+TITLE_ABS%3Amonitoring+OR+TITLE_ABS%3Aescalation+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22human+review%22+OR+TITLE_ABS%3A%22human-in-the-loop%22%29%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D%29+AND+%28DOI%3A10.2196%2F101912%29&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+        "http": 200,
+        "n": 0
+      }
+    ]
+  },
+  {
+    "fonte": "OpenAlex",
+    "controle": "10.1109/tkde.2026.3682862",
+    "finalidade": "comparador conceitual; não inclusão",
+    "testes": [
+      {
+        "rota": "indexação conhecida",
+        "url": "https://api.openalex.org/works?filter=doi%3A10.1109%2Ftkde.2026.3682862&per_page=3",
+        "http": 200,
+        "n": 1
+      },
+      {
+        "rota": "consulta temática",
+        "url": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28governance+OR+oversight+OR+audit+OR+auditing+OR+accountability+OR+monitoring+OR+escalation+OR+guardrails+OR+%22safety+evaluation%22+OR+%22red+teaming%22+OR+%22human+review%22+OR+%22human-in-the-loop%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1109%2Ftkde.2026.3682862&per_page=3&page=1",
+        "http": 200,
+        "n": 1
+      }
+    ]
+  },
+  {
+    "fonte": "OpenAlex",
+    "controle": "10.2196/101912",
+    "finalidade": "ensaio prospectivo de segurança por simulação",
+    "testes": [
+      {
+        "rota": "indexação conhecida",
+        "url": "https://api.openalex.org/works?filter=doi%3A10.2196%2F101912&per_page=3",
+        "http": 200,
+        "n": 1
+      },
+      {
+        "rota": "consulta temática",
+        "url": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28governance+OR+oversight+OR+audit+OR+auditing+OR+accountability+OR+monitoring+OR+escalation+OR+guardrails+OR+%22safety+evaluation%22+OR+%22red+teaming%22+OR+%22human+review%22+OR+%22human-in-the-loop%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.2196%2F101912&per_page=3&page=1",
+        "http": 200,
+        "n": 0
+      }
+    ]
+  }
+]

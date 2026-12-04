@@ -1,0 +1,49 @@
+[
+  {
+    "fonte": "OpenAlex",
+    "braço": "setorial",
+    "url": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28banking+OR+financial+OR+insurance+OR+%22public+administration%22+OR+%22public+sector%22+OR+government+OR+%22public+service%22+OR+banc%C3%A1rio+OR+bancario+OR+seguros+OR+%22servi%C3%A7o+p%C3%BAblico%22+OR+%22servicio+p%C3%BAblico%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+    "utc": "2026-12-04T00:44:27.094905+00:00",
+    "http": 429,
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "fonte": "OpenAlex",
+    "braço": "pt_es",
+    "url": "https://api.openalex.org/works?search.title_and_abstract=%28%22modelo+de+linguagem%22+OR+%22modelos+de+linguagem%22+OR+%22modelo+de+lenguaje%22+OR+%22modelos+de+lenguaje%22+OR+%22IA+generativa%22%29+AND+%28chatbot+OR+chatbots+OR+%22IA+conversacional%22+OR+%22agente+conversacional%22+OR+%22assistente+virtual%22+OR+%22asistente+virtual%22%29+AND+%28governan%C3%A7a+OR+gobernanza+OR+auditoria+OR+auditor%C3%ADa+OR+supervis%C3%A3o+OR+supervisi%C3%B3n+OR+monitoramento+OR+monitoreo+OR+escalonamento+OR+escalamiento%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+    "utc": "2026-12-04T00:44:30.333574+00:00",
+    "http": 200,
+    "count": 66,
+    "ids": [
+      "https://openalex.org/W7234373136",
+      "https://openalex.org/W7236504849",
+      "https://openalex.org/W7212197456"
+    ]
+  },
+  {
+    "fonte": "DOAJ",
+    "braço": "setorial",
+    "url": "https://doaj.org/api/search/articles/%28LLM%20OR%20%22large%20language%20model%22%20OR%20%22large%20language%20models%22%20OR%20%22generative%20AI%22%20OR%20ChatGPT%20OR%20GPT-4%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22conversational%20AI%22%20OR%20%22conversational%20agent%22%20OR%20%22conversational%20agents%22%20OR%20%22virtual%20assistant%22%20OR%20%22virtual%20assistants%22%29%20AND%20%28banking%20OR%20financial%20OR%20insurance%20OR%20%22public%20administration%22%20OR%20%22public%20sector%22%20OR%20government%20OR%20%22public%20service%22%20OR%20banc%C3%A1rio%20OR%20bancario%20OR%20seguros%20OR%20%22servi%C3%A7o%20p%C3%BAblico%22%20OR%20%22servicio%20p%C3%BAblico%22%29?page=1&pageSize=3",
+    "utc": "2026-12-04T00:44:27.095844+00:00",
+    "http": 200,
+    "count": 108,
+    "ids": [
+      "017b374ffc8e4dfeb08382cb271ec094",
+      "02ef33d8149c41a28c6ca6871f4e12a3",
+      "0389d615afe946c9b77b1f6edbf85e4e"
+    ]
+  },
+  {
+    "fonte": "DOAJ",
+    "braço": "pt_es",
+    "url": "https://doaj.org/api/search/articles/%28%22modelo%20de%20linguagem%22%20OR%20%22modelos%20de%20linguagem%22%20OR%20%22modelo%20de%20lenguaje%22%20OR%20%22modelos%20de%20lenguaje%22%20OR%20%22IA%20generativa%22%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22IA%20conversacional%22%20OR%20%22agente%20conversacional%22%20OR%20%22assistente%20virtual%22%20OR%20%22asistente%20virtual%22%29%20AND%20%28governan%C3%A7a%20OR%20gobernanza%20OR%20auditoria%20OR%20auditor%C3%ADa%20OR%20supervis%C3%A3o%20OR%20supervisi%C3%B3n%20OR%20monitoramento%20OR%20monitoreo%20OR%20escalonamento%20OR%20escalamiento%29?page=1&pageSize=3",
+    "utc": "2026-12-04T00:44:31.020128+00:00",
+    "http": 200,
+    "count": 3,
+    "ids": [
+      "2bfbc6c8056347a18bd332110f3f6be9",
+      "404b637bdc9f46548d259ca89ba3460b",
+      "497ceff743f849b8a85112c115d1aabe"
+    ]
+  }
+]

@@ -8,7 +8,7 @@
 | Data de referência | 03/12/2026, horário de Brasília, ciclo aberto nesse dia |
 | Documento de referência | [Protocolo da revisão](02_protocolo_rsl.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
-| Registro formal externo | Não realizado; sem URL, número ou DOI |
+| Registro formal externo | Não realizado; rascunho privado não é registro |
 | Verificação metodológica final | Prevista após a síntese; não integra a seleção |
 | Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
 
@@ -16,13 +16,13 @@
 
 Rota preferida: [OSF, template Generalized Systematic Review](https://help.osf.io/article/330-welcome-to-registrations). A escolha do template não corresponde a depósito, pré-registro ou publicação em OSF. O histórico Git documenta o trabalho no mesmo arquivo; um commit não substitui o registro formal.
 
-Antes de depositar, fixar elegibilidade, fontes, consultas e regra de corte. Identificar explicitamente a revisão anterior e as consultas exploratórias, sem retroagir datas ou chamá-las de busca formal. Registrar o commit de referência, data e identificador atribuídos pelo registro.
+Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.md), conferir elegibilidade e revisar a visibilidade e a licença antes do envio. Identificar explicitamente a revisão anterior e as consultas exploratórias, sem retroagir datas ou chamá-las de busca formal. Registrar o commit de referência, data e identificador atribuídos pelo registro.
 
 ## R3. Controle de mudanças e portões
 
 - **Antes do congelamento:** atualizar o protocolo diretamente, sem criar cópias numeradas. Registrar decisões metodológicas relevantes no [log](02_registro_alteracoes.csv).
 - **Depois do congelamento:** cada emenda registra commits de referência antes/depois, campo alterado, motivo, data, quem deliberou, estado da coleta/seleção, possibilidade de viés e ação sobre dados já processados. Mudança após acesso aos resultados é desvio ou emenda pós-observação, rotulada e analisada, não regra original. Não sobrescrever snapshots.
-- **Condição de execução:** fixar as fontes e consultas formais após os testes de acesso e cobertura. A verificação metodológica final incide sobre o processo e os resultados, após a síntese.
+- **Condição de execução:** usar as fontes e consultas fixadas no anexo e reconciliar a recuperação integral. A verificação metodológica final incide sobre o processo e os resultados, após a síntese.
 
 ## R4. Checklist operacional (37 pontos na ordem de trabalho)
 
@@ -44,7 +44,7 @@ Antes de depositar, fixar elegibilidade, fontes, consultas e regra de corte. Ide
 | 14 | Tratar revisões secundárias | Documentado | Protocolo §3 |
 | 15 | Regrar versões e relatos | Documentado | Protocolo §§3, 5; FL-01 |
 | 16 | Identificar retrações e correções | Documentado | Protocolo §3; CE-04 |
-| 17 | Definir fontes previstas | Somente fontes públicas; verificar exportação e cobertura | Protocolo §4 |
+| 17 | Definir fontes previstas | Fontes e consultas definidas; verificar recuperação integral na execução | Protocolo §4 |
 | 18 | Definir a triagem | Documentado | Protocolo §5 |
 | 19 | Prever número e papéis de revisores | Definido: seleção por um pesquisador | Protocolo §§1, 5 |
 | 20 | Regrar dúvidas e conflitos | Documentado | Protocolo §5; FL-03 |

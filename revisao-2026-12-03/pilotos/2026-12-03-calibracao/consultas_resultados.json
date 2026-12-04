@@ -1,0 +1,52 @@
+[
+  {
+    "source": "PubMed",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28LLM%5Btiab%5D+OR+%22large+language+model%22%5Btiab%5D+OR+%22large+language+models%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D+OR+ChatGPT%5Btiab%5D+OR+GPT-4%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+chatbots%5Btiab%5D+OR+%22conversational+AI%22%5Btiab%5D+OR+%22conversational+agent%22%5Btiab%5D+OR+%22conversational+agents%22%5Btiab%5D+OR+%22virtual+assistant%22%5Btiab%5D+OR+%22virtual+assistants%22%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D+OR+auditing%5Btiab%5D+OR+accountability%5Btiab%5D+OR+monitoring%5Btiab%5D+OR+escalation%5Btiab%5D+OR+guardrails%5Btiab%5D+OR+%22safety+evaluation%22%5Btiab%5D+OR+%22red+teaming%22%5Btiab%5D+OR+%22human+review%22%5Btiab%5D+OR+%22human-in-the-loop%22%5Btiab%5D%29%29+AND+%28%222020%2F01%2F01%22%5Bdp%5D+%3A+%222026%2F12%2F03%22%5Bdp%5D%29&retmode=json&retmax=3&retstart=0",
+    "utc": "2026-12-04T00:43:57.242121+00:00",
+    "http": 200,
+    "count": 496,
+    "actual_query": "(\"LLM\"[Title/Abstract] OR \"large language model\"[Title/Abstract] OR \"large language models\"[Title/Abstract] OR \"generative AI\"[Title/Abstract] OR \"ChatGPT\"[Title/Abstract] OR \"GPT-4\"[Title/Abstract]) AND (\"chatbot\"[Title/Abstract] OR \"chatbots\"[Title/Abstract] OR \"conversational AI\"[Title/Abstract] OR \"conversational agent\"[Title/Abstract] OR \"conversational agents\"[Title/Abstract] OR \"virtual assistant\"[Title/Abstract] OR \"virtual assistants\"[Title/Abstract]) AND (\"governance\"[Title/Abstract] OR \"oversight\"[Title/Abstract] OR \"audit\"[Title/Abstract] OR \"auditing\"[Title/Abstract] OR \"accountability\"[Title/Abstract] OR \"monitoring\"[Title/Abstract] OR \"escalation\"[Title/Abstract] OR \"guardrails\"[Title/Abstract] OR \"safety evaluation\"[Title/Abstract] OR \"red teaming\"[Title/Abstract] OR \"human review\"[Title/Abstract] OR \"human-in-the-loop\"[Title/Abstract]) AND 2020/01/01:2026/12/03[Date - Publication]",
+    "warnings": null,
+    "ids": [
+      "43131516",
+      "43129743",
+      "43122213"
+    ]
+  },
+  {
+    "source": "Europe PMC",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE_ABS%3ALLM+OR+TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22large+language+models%22+OR+TITLE_ABS%3A%22generative+AI%22+OR+TITLE_ABS%3AChatGPT+OR+TITLE_ABS%3AGPT-4%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Achatbots+OR+TITLE_ABS%3A%22conversational+AI%22+OR+TITLE_ABS%3A%22conversational+agent%22+OR+TITLE_ABS%3A%22conversational+agents%22+OR+TITLE_ABS%3A%22virtual+assistant%22+OR+TITLE_ABS%3A%22virtual+assistants%22%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit+OR+TITLE_ABS%3Aauditing+OR+TITLE_ABS%3Aaccountability+OR+TITLE_ABS%3Amonitoring+OR+TITLE_ABS%3Aescalation+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22human+review%22+OR+TITLE_ABS%3A%22human-in-the-loop%22%29%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+    "utc": "2026-12-04T00:43:57.242951+00:00",
+    "http": 200,
+    "count": 536,
+    "ids": [
+      "MED:43082831",
+      "MED:42896174",
+      "MED:43109394"
+    ]
+  },
+  {
+    "source": "OpenAlex",
+    "url": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28governance+OR+oversight+OR+audit+OR+auditing+OR+accountability+OR+monitoring+OR+escalation+OR+guardrails+OR+%22safety+evaluation%22+OR+%22red+teaming%22+OR+%22human+review%22+OR+%22human-in-the-loop%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+    "utc": "2026-12-04T00:43:57.243638+00:00",
+    "http": 200,
+    "count": 3468,
+    "ids": [
+      "https://openalex.org/W4383346782",
+      "https://openalex.org/W4391724817",
+      "https://openalex.org/W4379140845"
+    ]
+  },
+  {
+    "source": "DOAJ",
+    "url": "https://doaj.org/api/search/articles/%28LLM%20OR%20%22large%20language%20model%22%20OR%20%22large%20language%20models%22%20OR%20%22generative%20AI%22%20OR%20ChatGPT%20OR%20GPT-4%29%20AND%20%28chatbot%20OR%20chatbots%20OR%20%22conversational%20AI%22%20OR%20%22conversational%20agent%22%20OR%20%22conversational%20agents%22%20OR%20%22virtual%20assistant%22%20OR%20%22virtual%20assistants%22%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%20OR%20auditing%20OR%20accountability%20OR%20monitoring%20OR%20escalation%20OR%20guardrails%20OR%20%22safety%20evaluation%22%20OR%20%22red%20teaming%22%20OR%20%22human%20review%22%20OR%20%22human-in-the-loop%22%29?page=1&pageSize=3",
+    "utc": "2026-12-04T00:43:57.244343+00:00",
+    "http": 200,
+    "count": 376,
+    "ids": [
+      "0087efdfecda474eb6f318ccb09cab88",
+      "012fda0da1414cedb5064a198f0c49b2",
+      "013ed62ceaff46dbbdfdba0b5ec2792f"
+    ]
+  }
+]

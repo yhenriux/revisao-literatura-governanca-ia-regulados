@@ -1,0 +1,13 @@
+{
+  "fonte": "OpenAlex",
+  "braço": "setorial",
+  "url": "https://api.openalex.org/works?search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28banking+OR+financial+OR+insurance+OR+%22public+administration%22+OR+%22public+sector%22+OR+government+OR+%22public+service%22+OR+banc%C3%A1rio+OR+bancario+OR+seguros+OR+%22servi%C3%A7o+p%C3%BAblico%22+OR+%22servicio+p%C3%BAblico%22%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=1",
+  "utc": "2026-12-04T00:45:11.257511+00:00",
+  "http": 200,
+  "count": 1218,
+  "ids": [
+    "https://openalex.org/W4385216086",
+    "https://openalex.org/W4386555333",
+    "https://openalex.org/W4383346782"
+  ]
+}
