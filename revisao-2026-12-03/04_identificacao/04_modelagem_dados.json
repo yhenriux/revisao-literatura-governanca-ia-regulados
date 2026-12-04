@@ -1,0 +1,242 @@
+{
+  "nivel_atual": "Modelo lógico e dicionário. A execução usa CSVs UTF-8 e manifesto JSON; não pressupõe uma base SQL implementada.",
+  "chaves_canonicas": {
+    "search_id": "consulta executada",
+    "occurrence_id": "ocorrência",
+    "record_id": "relato bibliográfico",
+    "study_id": "estudo"
+  },
+  "entidades": [
+    {
+      "n": "buscas",
+      "pk": [
+        "search_id"
+      ],
+      "arquivo": "04_auditoria_buscas.csv",
+      "estado": "implementado",
+      "f": [
+        "source_database",
+        "source_kind",
+        "seed_id",
+        "direction",
+        "interface",
+        "query_executed",
+        "filters_json",
+        "endpoint",
+        "dates_utc",
+        "reported",
+        "recovered",
+        "pages",
+        "complete"
+      ]
+    },
+    {
+      "n": "brutos",
+      "pk": [
+        "raw_file"
+      ],
+      "fk": {
+        "search_id": "buscas.search_id"
+      },
+      "arquivo": "04_requisicoes.csv e 04_manifesto_sha256.json",
+      "estado": "implementado",
+      "f": [
+        "search_id",
+        "source_database",
+        "role",
+        "endpoint",
+        "exact_url",
+        "request_utc",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "n": "ocorrencias",
+      "pk": [
+        "occurrence_id"
+      ],
+      "fk": {
+        "search_id": "buscas.search_id",
+        "raw_file": "brutos.raw_file",
+        "record_id": "relatos.record_id"
+      },
+      "arquivo": "04_registros_identificados.csv",
+      "estado": "implementado",
+      "f": [
+        "record_id",
+        "search_id",
+        "source_database",
+        "search_date",
+        "source_id",
+        "doi",
+        "title",
+        "authors",
+        "publication_year",
+        "journal",
+        "abstract",
+        "keywords",
+        "document_type",
+        "duplicate_status",
+        "canonical_record_id",
+        "record_url",
+        "metadata_status",
+        "raw_file",
+        "raw_sha256"
+      ]
+    },
+    {
+      "n": "relatos",
+      "pk": [
+        "record_id"
+      ],
+      "arquivo": "04_registros_unicos.csv",
+      "estado": "implementado",
+      "f": [
+        "occurrence_id",
+        "doi",
+        "pmid",
+        "title",
+        "authors",
+        "publication_year",
+        "journal",
+        "abstract",
+        "keywords",
+        "document_type",
+        "record_url",
+        "metadata_status",
+        "occurrence_count",
+        "source_databases",
+        "eligibility_decision"
+      ]
+    },
+    {
+      "n": "decisoes_identidade",
+      "pk": [
+        "occurrence_id",
+        "candidate_occurrence_id",
+        "status"
+      ],
+      "fk": {
+        "occurrence_id": "ocorrencias.occurrence_id",
+        "candidate_occurrence_id": "ocorrencias.occurrence_id"
+      },
+      "arquivo": "04_duplicatas.csv",
+      "estado": "implementado",
+      "f": [
+        "canonical_record_id",
+        "status",
+        "reason",
+        "actor",
+        "evidence"
+      ]
+    },
+    {
+      "n": "alertas",
+      "pk": [
+        "occurrence_id",
+        "field",
+        "issue"
+      ],
+      "fk": {
+        "occurrence_id": "ocorrencias.occurrence_id"
+      },
+      "arquivo": "04_inconsistencias_metadados.csv",
+      "estado": "implementado",
+      "f": [
+        "source_database",
+        "field",
+        "issue",
+        "status",
+        "detail"
+      ]
+    },
+    {
+      "n": "eventos_selecao",
+      "pk": [
+        "event_id"
+      ],
+      "fk": {
+        "record_id": "relatos.record_id"
+      },
+      "estado": "esquema para próxima etapa; não presumir execução",
+      "f": [
+        "record_id",
+        "phase",
+        "decision",
+        "reason_code",
+        "reason",
+        "actor",
+        "timestamp_utc",
+        "evidence_locator",
+        "supersedes_event_id"
+      ],
+      "phase": [
+        "titulo_resumo",
+        "recuperacao",
+        "texto_integral"
+      ]
+    },
+    {
+      "n": "estudos",
+      "pk": [
+        "study_id"
+      ],
+      "estado": "esquema para vinculação posterior",
+      "f": [
+        "study_id",
+        "study_label",
+        "design",
+        "sector",
+        "regulatory_context"
+      ]
+    },
+    {
+      "n": "relato_estudo",
+      "pk": [
+        "record_id",
+        "study_id"
+      ],
+      "fk": {
+        "record_id": "relatos.record_id",
+        "study_id": "estudos.study_id"
+      },
+      "estado": "esquema para vinculação posterior",
+      "f": [
+        "record_id",
+        "study_id",
+        "relation",
+        "actor",
+        "evidence_locator"
+      ]
+    },
+    {
+      "n": "evidencias",
+      "pk": [
+        "evidence_id"
+      ],
+      "fk": {
+        "record_id": "relatos.record_id",
+        "study_id": "estudos.study_id"
+      },
+      "estado": "esquema para extração posterior",
+      "f": [
+        "record_id",
+        "study_id",
+        "locator",
+        "rq",
+        "mechanism_code",
+        "evidence_type",
+        "claim_relation",
+        "appraisal_ref"
+      ]
+    }
+  ],
+  "principios": {
+    "doi": "Pode ser nulo. Normalização não equivale à validação bibliográfica.",
+    "chaves": "Chaves e registros originais são preservados; não assumir que DOI sozinho resolve conflito.",
+    "triagem": "Elegibilidade final é humana. Texto não obtido não é exclusão após leitura.",
+    "publicacao": "Retornos brutos, resumos, decisões e fila ficam privados quando não houver direito ou autorização de redistribuição.",
+    "contagem": "PRISMA não deriva do número de linhas de uma exportação solta nem agrega resultados não executados."
+  }
+}

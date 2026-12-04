@@ -1,0 +1,57 @@
+{
+  "etapa": "04",
+  "status_possiveis": [
+    "pendente",
+    "em_verificacao",
+    "aceito",
+    "falhou"
+  ],
+  "fechamento_requer_todos": true,
+  "criterios": [
+    {
+      "id": "A04-ACEITE-01",
+      "condicao": "12 rotas formais de bases comprovadamente reconciliadas, sem erro ou truncamento não resolvido",
+      "prova": [
+        "04_auditoria_buscas.csv",
+        "04_requisicoes.csv",
+        "manifestos por rota"
+      ]
+    },
+    {
+      "id": "A04-ACEITE-02",
+      "condicao": "Busca complementar prevista executada nas duas direções quando houver sementes verificadas, ou estado explicitamente pendente até sua realização",
+      "prova": [
+        "sementes e verificação",
+        "ID, direção, fonte e arquivo original"
+      ],
+      "pendente_impede_fechamento": true
+    },
+    {
+      "id": "A04-ACEITE-03",
+      "condicao": "Todas as ocorrências têm IDs únicos e chamam o arquivo íntegro rastreável; totais informados e recuperados reconciliados",
+      "prova": [
+        "04_registros_identificados.csv",
+        "04_manifesto_sha256.json"
+      ]
+    },
+    {
+      "id": "A04-ACEITE-04",
+      "condicao": "DOI verificado quando disponível; inconsistência e ausência de DOI explicitadas; casos ambíguos de identidade revisados ou documentados como relatos distintos, sem fusão automática",
+      "prova": [
+        "04_duplicatas.csv",
+        "04_inconsistencias_metadados.csv",
+        "logs de DOI"
+      ]
+    },
+    {
+      "id": "A04-ACEITE-05",
+      "condicao": "Registros únicos, duplicações e contagens derivam da base; todas as saídas previstas conferidas; fase posterior sem contagens estimadas",
+      "prova": [
+        "04_registros_unicos.csv",
+        "04_prisma_contagens.json",
+        "04_prisma_inicial.mmd",
+        "04_relatorio_reconciliacao.md"
+      ]
+    }
+  ]
+}

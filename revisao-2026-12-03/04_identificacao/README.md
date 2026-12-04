@@ -1,6 +1,6 @@
 # Etapa 04. Identificação, recuperação e deduplicação
 
-**Objetivo:** recuperar todas as ocorrências das 12 rotas e das buscas complementares previstas, preservar os originais e vincular cada número à base. Correspondência de relato: PRISMA 2020, itens 6, 7, 8, 16a e 27, e PRISMA-S. Consultar [checklist de aceite](04_checklist.csv) e [relatório de reconciliação](04_relatorio_reconciliacao.md).
+**Objetivo:** recuperar todas as ocorrências das 12 rotas e das buscas complementares previstas, preservar os originais e vincular cada número à base. Correspondência de relato: PRISMA 2020, itens 6, 7, 8, 16a e 27, e PRISMA-S. Consultar [checklist](04_checklist.csv), [critérios de aceite](04_criterios_aceite.json), [modelo de dados](04_modelagem_dados.md) e [relatório de reconciliação](04_relatorio_reconciliacao.md).
 
 ## Fluxo reproduzível
 
