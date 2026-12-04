@@ -1,5 +1,6 @@
 """Retomada operacional por recibo de página. Não altera as buscas congeladas."""
 import argparse,datetime as dt,fcntl,hashlib,http.client,json,os,sys,time
+from openalex_autorizacao import openalex_bearer,verify_free_budget
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -114,7 +115,11 @@ def orchestrate(root):
     stage.mkdir(parents=True);archive.mkdir(parents=True)
     from threading import local
     tls=local()
+    key_path=root/".credenciais"/"openalex.key"
+    paid_guard=None
+    key_calls=0
     def fetch_checkpoint(fetch,url,output,log):
+        nonlocal paid_guard,key_calls
         try:
             rec=tls.cache.get(url)
             if rec:
@@ -123,7 +128,16 @@ def orchestrate(root):
                 for i in range(3):
                     try:
                         at=now()
-                        b=fetch(url)
+                        kfile=root/".credenciais"/"openalex.key"
+                        if urlsplit(url).netloc=="api.openalex.org" and kfile.is_file():
+                            if paid_guard is None:
+                                paid_guard=verify_free_budget(kfile)
+                            if key_calls>=75:
+                                raise RuntimeError("Limite conservador de chamadas com a cota gratuita atingido; reavaliar.")
+                            key_calls+=1
+                            b=openalex_bearer(url,kfile)
+                        else:
+                            b=fetch(url)
                         break
                     except (http.client.RemoteDisconnected,ConnectionResetError,TimeoutError):
                         if i==2:raise
@@ -182,3 +196,4 @@ if __name__=="__main__":
     with (root/"recuperacao.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         sys.exit(0 if orchestrate(root) else 1)
+
