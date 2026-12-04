@@ -92,7 +92,13 @@ def ingest(root, allow_test=False, citation_dir=None):
             else:
                 raise ValueError("Rota sem requisição de identificação verificada: "+k)
         if kind=="bases":
-            pp=urlsplit(listing[0]["url"]); expected=urlsplit(page(u,s,0,size=3 if test else None))
+            mode=m.get("operational_retrieval")
+            override=None
+            if mode:
+                if test or s!="Europe PMC" or k!="europe_pmc_nucleo" or mode.get("method")!="europe_pmc_single_page" or mode.get("page_size")!=1000 or not mode.get("records_same_query") or len(listing)!=1 or m["expected"]>1000:
+                    raise ValueError("Ajuste de transporte não autorizado: "+k)
+                override=1000
+            pp=urlsplit(listing[0]["url"]); expected=urlsplit(page(u,s,0,size=3 if test else override))
             if (pp.scheme,pp.netloc,pp.path,sorted(parse_qsl(pp.query)))!=(expected.scheme,expected.netloc,expected.path,sorted(parse_qsl(expected.query))):
                 raise ValueError("Primeira consulta diverge da configurada: "+k)
         pages=defaultdict(list)

@@ -1,0 +1,159 @@
+{
+  "04_alternativas_exploratorias.json": {
+    "formal": false,
+    "resultados": [
+      {
+        "source": "OpenAIRE_Graph_v4",
+        "url": "https://api.openaire.eu/graph/v4/research-products?search=%22large+language+model%22+chatbot+governance&filter=type%3Apublication&page=1&page_size=3",
+        "utc": "2026-12-04T01:50:04.770223+00:00",
+        "http": 200,
+        "content_type": "application/json",
+        "valid_json": true,
+        "top_keys": [
+          "header",
+          "results"
+        ],
+        "total": 31,
+        "results": 3,
+        "header": {
+          "numFound": 31,
+          "maxScore": 14.567875,
+          "queryTime": 369,
+          "page": 1,
+          "pageSize": 3
+        }
+      },
+      {
+        "source": "OpenAIRE_Search",
+        "url": "https://api.openaire.eu/search/publications?keywords=%22large+language+model%22+chatbot+governance&page=1&size=3&format=json",
+        "utc": "2026-12-04T01:50:04.770844+00:00",
+        "error": "The read operation timed out"
+      },
+      {
+        "source": "DBLP",
+        "url": "https://dblp.org/search/publ/api?q=LLMOps&format=json&h=3&f=0",
+        "utc": "2026-12-04T01:50:04.771450+00:00",
+        "http": 202,
+        "content_type": "text/html; charset=utf-8",
+        "valid_json": false
+      },
+      {
+        "source": "Semantic_Scholar",
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=large+language+model+chatbot+governance&limit=3&fields=paperId%2Ctitle%2Cyear%2CexternalIds",
+        "utc": "2026-12-04T01:50:04.771902+00:00",
+        "http": 429,
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "source": "HAL",
+        "url": "https://api.archives-ouvertes.fr/search/?q=title_t%3Achatbot+AND+abstract_t%3Agovernance&rows=3&wt=json&fl=docid%2CdoiId_s%2Ctitle_s%2CproducedDateY_i%2CdocType_s",
+        "utc": "2026-12-04T01:50:07.577542+00:00",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8",
+        "valid_json": true,
+        "top_keys": [
+          "response"
+        ],
+        "total": 1,
+        "results": 1
+      }
+    ]
+  },
+  "04_openaire_paginacao_teste.json": {
+    "formal": false,
+    "paginas": [
+      {
+        "url": "https://api.openaire.eu/graph/v4/research-products?search=%22large+language+model%22+chatbot+governance&filter=type%3Apublication&page_size=3&page=1",
+        "utc": "2026-12-04T01:50:54.187626+00:00",
+        "page": 1,
+        "http": 200,
+        "total": 31,
+        "records": [
+          {
+            "type": "publication",
+            "publicationDate": "2026-06-10",
+            "id": "doi_dedup___::7361f8342618dd3a6b8c08d47d7affbc",
+            "pids": [
+              {
+                "scheme": "doi",
+                "value": "10.5281/zenodo.20625773"
+              },
+              {
+                "scheme": "doi",
+                "value": "10.5281/zenodo.20625772"
+              }
+            ]
+          },
+          {
+            "type": "publication",
+            "publicationDate": "2026-09-25",
+            "id": "doi_________::e6d839cb693bc5b0420d663a8a9c10ed",
+            "pids": [
+              {
+                "scheme": "doi",
+                "value": "10.31234/osf.io/kf96p_v2"
+              }
+            ]
+          },
+          {
+            "type": "publication",
+            "publicationDate": "2026-07-01",
+            "id": "doi_dedup___::e4454631f4d41cc489f28065fa544077",
+            "pids": [
+              {
+                "scheme": "doi",
+                "value": "10.1177/14604582261485150"
+              },
+              {
+                "scheme": "pmid",
+                "value": "42727093"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://api.openaire.eu/graph/v4/research-products?search=%22large+language+model%22+chatbot+governance&filter=type%3Apublication&page_size=3&page=2",
+        "utc": "2026-12-04T01:50:58.997609+00:00",
+        "page": 2,
+        "http": 200,
+        "total": 31,
+        "records": [
+          {
+            "type": "publication",
+            "publicationDate": "2025-12-16",
+            "id": "doi_________::95934c3990c4726df2370fc2567ccfc3",
+            "pids": [
+              {
+                "scheme": "doi",
+                "value": "10.3390/app152413185"
+              }
+            ]
+          },
+          {
+            "type": "publication",
+            "publicationDate": "2026-01-01",
+            "id": "doi_________::4fca45cad401129e8755adeb348828b2",
+            "pids": [
+              {
+                "scheme": "doi",
+                "value": "10.17605/osf.io/zsvhw"
+              }
+            ]
+          },
+          {
+            "type": "publication",
+            "publicationDate": "2026-08-31",
+            "id": "doi_________::aed6d98b51d514b85f5d570d4a40b3ee",
+            "pids": [
+              {
+                "scheme": "doi",
+                "value": "10.3389/fdgth.2026.1945281"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
