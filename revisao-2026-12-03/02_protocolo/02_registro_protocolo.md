@@ -13,6 +13,7 @@
 | Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview); visibilidade pública solicitada, ainda não confirmada |
 | Licença no OSF | CC BY 4.0 |
 | Commit de referência do depósito | [`070d1e9`](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169) |
+| Emenda A03 | Preparada antes da coleta formal; ainda não publicada no OSF. Ver [validação](../03_coleta/03_melhoria_cobertura.md). |
 | Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
 
 ## R2. Preparação para registro prospectivo

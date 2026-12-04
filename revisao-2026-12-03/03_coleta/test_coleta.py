@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
-from coletar import collect, page, pin, validate_registration
+from coletar import collect, page, pin, validate_registration, validate_amendment
 from preparar_fila import consolidate, safe
 
 def fake(x):
@@ -18,10 +18,23 @@ class CollectorTests(unittest.TestCase):
             validate_registration(lambda _:make(True))
         with self.assertRaises(RuntimeError):
             validate_registration(lambda _:fake({"data":{"id":"zv3ar","attributes":{"public":True}}}))
+    def test_amendment_gate(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)/"strings.json"; f.write_text('{"emenda_exige_registro_publico":true,"emenda":"A03"}')
+            marker=Path(tmp)/"marker.json"
+            with self.assertRaises(RuntimeError):
+                validate_amendment({"id":"zv3ar"},marker,f)
+            valid={"registro":"zv3ar","emenda":"A03","sha256_strings":hashlib.sha256(f.read_bytes()).hexdigest(),"estado_osf":"publicada","evidencia_publica":"https://osf.io/zv3ar/overview","verificado_em_utc":"2026-12-04T04:00:00Z"}
+            marker.write_text(json.dumps(valid))
+            self.assertEqual(validate_amendment({"id":"zv3ar"},marker,f)["emenda"],"A03")
+            f.write_text('{"emenda_exige_registro_publico":true,"emenda":"A03","outra":"consulta"}')
+            with self.assertRaises(RuntimeError):
+                validate_amendment({"id":"zv3ar"},marker,f)
     def test_pin_and_paging(self):
         routes=pin()
-        self.assertEqual(len(routes),8)
-        self.assertEqual(len({x[0] for x in routes}),8)
+        self.assertEqual(len(routes),12)
+        self.assertEqual(len({x[0] for x in routes}),12)
         for _,s,u in routes:
             prev=parse_qs(urlsplit(u).query)
             new=parse_qs(urlsplit(page(u,s,1,"CUR")).query)

@@ -19,6 +19,10 @@ Agrupar sinônimos com OR, cruzar os blocos com AND e tratar a regulação com s
 
 As requisições, data UTC quando preservada, retornos e erros estão em [03_resultados_piloto.csv](03_resultados_piloto.csv). Os hashes e o total reconciliado da coleta integral só serão reportados depois da execução. Os [16 itens PRISMA-S](03_prisma_s_checklist.csv) já estão mapeados; os itens que dependem da execução ou de revisão por pares estão marcados separadamente.
 
+## Melhoria aplicada após o diagnóstico
+
+A [emenda A03](03_melhoria_cobertura.md) acrescenta quatro consultas testadas nas mesmas bases abertas. O diagnóstico original acima foi preservado. O novo plano, o coletor e os resultados de teste são reproduzíveis; a busca formal está bloqueada até publicação da emenda no OSF. A validação técnica não equivale a revisão independente ou cobertura exaustiva.
+
 ## Checklist da Etapa 03
 
 | # | Verificação | Estado | Evidência/limite |

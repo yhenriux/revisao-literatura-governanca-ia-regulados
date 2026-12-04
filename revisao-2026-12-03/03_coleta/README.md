@@ -1,12 +1,12 @@
 # Coleta e preparação da triagem
 
-A estratégia vive no [anexo do protocolo](../02_protocolo/03_estrategia_busca.md). As oito rotas de base reutilizam os parâmetros registrados na calibração. Os scripts exigem Python 3.10+ e somente a biblioteca padrão.
+A estratégia vive no [anexo do protocolo](../02_protocolo/03_estrategia_busca.md). O plano preserva oito rotas de base e acrescenta quatro rotas testadas, conforme a [emenda A03](03_melhoria_cobertura.md). Os scripts exigem Python 3.10+ e somente a biblioteca padrão.
 
 ## Teste e execução
 
 - Testes locais: python -m unittest -v test_coleta.py
 - Amostra técnica isolada: python coletar.py piloto --pages 2 --out /caminho/privado/piloto
-- Coleta formal: python coletar.py formal --out /caminho/privado/busca. Requer confirmação pública, aprovada e ativa do registro OSF zv3ar. Na ausência dessas três condições o programa interrompe antes de consultar as bases.
+- Coleta formal: python coletar.py formal --out /caminho/privado/busca. Requer o registro público e ativo OSF zv3ar e comprovação pública da emenda A03 com o SHA-256 do JSON de consultas. Sem isso, a busca para antes de consultar as bases. Não criar o comprovante com base em mera aprovação do registro inicial.
 - Fila: python preparar_fila.py --in /caminho/privado/busca --out /caminho/privado/fila. O script recusa rotas faltantes ou parciais e resultados exploratórios. A opção --somente-teste é exclusiva para exercitar a preparação sobre uma amostra.
 
 Cada rota guarda os retornos originais, suas URLs sem credenciais, hashes e um manifesto com total informado e efetivamente recuperado. IDs repetidos dentro de uma rota, alteração do total no meio da coleta, respostas inválidas e exportação truncada são erros, não totais reconciliados. Se uma consulta do PubMed ou OpenAlex ultrapassar 10.000 registros, a execução trava para particionamento documentado, em vez de aceitar um recorte. Manter dados brutos e resumos cuja redistribuição não esteja autorizada fora do GitHub público.
@@ -27,3 +27,5 @@ Ver [verificação técnica](QA_etapa_03.md) para o escopo e os limites do ensai
 | [Validação das buscas](03_validacao_buscas.md) | Evidência, lacunas conhecidas e checklist dos 31 itens |
 | [PRISMA-S](03_prisma_s_checklist.csv) | Relato dos 16 itens e pendências da execução |
 | [Estratégia final](03_estrategia_final.md) | Índice para o anexo único do protocolo e seu commit de referência |
+
+Ver a [melhoria de cobertura](03_melhoria_cobertura.md) e a [matriz diagnóstica](03_comparacao_cobertura.csv).

@@ -23,3 +23,7 @@ SciELO e DBLP não são bases formais nesta estratégia: as rotas testadas não 
 - Registrar por consulta: URL/expressão literal, plataforma, campos, filtros, data/hora/fuso, total inicial, páginas, IDs distintos e divergências. Manter respostas ou campos redistribuíveis segundo os termos da fonte. Não publicar credenciais nem conteúdo restrito.
 - Se houver erro transitório, respeitar o limite da fonte, repetir de forma espaçada e registrar o retorno. Se a coleta ficar parcial, não tratá-la como completa: corrigir a rota, documentar substituição ou declarar a perda de cobertura antes da triagem. Conservar todas as ocorrências e deduplicar somente na etapa prevista.
 - A atualização futura, se houver, repete as rotas fixadas e identifica a nova data de corte, os novos registros e quaisquer emendas. A coleta formal só ocorre após o registro externo do protocolo.
+
+## Emenda A03. Resgate terminológico em setores regulados
+
+Depois de confirmada a publicação no OSF, executar três braços OpenAlex (finanças e governança; seguros; serviços públicos) e um Europe PMC (segurança clínica) além das oito rotas iniciais. Ver [expressões e parâmetros](../03_coleta/03_strings_busca.json) e [ensaio comparativo](../03_coleta/03_melhoria_cobertura.md). Registrar totais por rota e deduplicar preservando origem. A inclusão ainda exige LLM, função conversacional e nexo regulatório; janela, bases e síntese não mudaram.

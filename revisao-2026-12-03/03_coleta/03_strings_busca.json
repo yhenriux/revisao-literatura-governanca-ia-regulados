@@ -1,5 +1,5 @@
 {
-  "estado": "Consultas fixadas para execução; nenhuma execução formal neste registro.",
+  "estado": "Oito rotas originais preservadas; quatro rotas adicionais verificadas e documentadas na emenda A03. Execução formal bloqueada até verificar a publicação da emenda no OSF.",
   "commit_referenciado_no_OSF": "070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169",
   "corte_inclusivo": "2026-12-03",
   "inicio_inclusivo": "2020-01-01",
@@ -25,7 +25,8 @@
         "retstart": "0"
       },
       "paginacao": "Incrementar retstart de 200 em 200; cruzar a lista com EFetch.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "europe_pmc_nucleo",
@@ -48,7 +49,8 @@
         "cursorMark": "*"
       },
       "paginacao": "Avançar com nextCursorMark devolvido.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "openalex_nucleo",
@@ -69,7 +71,8 @@
         "page": "1"
       },
       "paginacao": "Incrementar page; partição documentada ou cursor autorizado se ultrapassar o limite.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "doaj_nucleo",
@@ -86,7 +89,8 @@
         "pageSize": "100"
       },
       "paginacao": "Incrementar page; verificar a data no relato.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "openalex_setorial",
@@ -107,7 +111,8 @@
         "page": "1"
       },
       "paginacao": "Incrementar page; partição documentada ou cursor autorizado se ultrapassar o limite.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "openalex_pt_es",
@@ -128,7 +133,8 @@
         "page": "1"
       },
       "paginacao": "Incrementar page; partição documentada ou cursor autorizado se ultrapassar o limite.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "doaj_setorial",
@@ -145,7 +151,8 @@
         "pageSize": "100"
       },
       "paginacao": "Incrementar page; verificar a data no relato.",
-      "executada_formalmente": false
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
     },
     {
       "id": "doaj_pt_es",
@@ -162,11 +169,107 @@
         "pageSize": "100"
       },
       "paginacao": "Incrementar page; verificar a data no relato.",
+      "executada_formalmente": false,
+      "grupo": "registro_inicial"
+    },
+    {
+      "id": "openalex_financas_governanca",
+      "fonte": "OpenAlex",
+      "grupo": "emenda_A03",
+      "endpoint": "https://api.openalex.org/works",
+      "consulta": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (banking OR \"financial institutions\" OR \"financial services\" OR insurance OR insurer OR insurtech) AND (\"model risk management\" OR \"AI governance\" OR \"regulatory compliance\" OR \"human oversight\" OR \"governance framework\" OR \"internal audit\")",
+      "parametros_literal_do_piloto": {
+        "per_page": "10",
+        "select": "id,doi,title,type,publication_year,abstract_inverted_index,referenced_works",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "search.title_and_abstract": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (banking OR \"financial institutions\" OR \"financial services\" OR insurance OR insurer OR insurtech) AND (\"model risk management\" OR \"AI governance\" OR \"regulatory compliance\" OR \"human oversight\" OR \"governance framework\" OR \"internal audit\")"
+      },
+      "url_literal_exploratoria": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28banking+OR+%22financial+institutions%22+OR+%22financial+services%22+OR+insurance+OR+insurer+OR+insurtech%29+AND+%28%22model+risk+management%22+OR+%22AI+governance%22+OR+%22regulatory+compliance%22+OR+%22human+oversight%22+OR+%22governance+framework%22+OR+%22internal+audit%22%29",
+      "parametros_formais_primeira_pagina": {
+        "per_page": "100",
+        "select": "id,doi,title,type,publication_year,abstract_inverted_index,referenced_works",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "search.title_and_abstract": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (banking OR \"financial institutions\" OR \"financial services\" OR insurance OR insurer OR insurtech) AND (\"model risk management\" OR \"AI governance\" OR \"regulatory compliance\" OR \"human oversight\" OR \"governance framework\" OR \"internal audit\")",
+        "page": "1"
+      },
+      "paginacao": "Incrementar page ou aplicar a partição documentada.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "openalex_seguros_avaliacao",
+      "fonte": "OpenAlex",
+      "grupo": "emenda_A03",
+      "endpoint": "https://api.openalex.org/works",
+      "consulta": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (insurance OR insurer OR underwriting OR insurtech) AND (evaluation OR validation OR \"human fallback\" OR \"human-agent access\" OR \"policy recommendation\" OR \"claims processing\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)",
+      "parametros_literal_do_piloto": {
+        "per_page": "10",
+        "select": "id,doi,title,type,publication_year,abstract_inverted_index,referenced_works",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "search.title_and_abstract": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (insurance OR insurer OR underwriting OR insurtech) AND (evaluation OR validation OR \"human fallback\" OR \"human-agent access\" OR \"policy recommendation\" OR \"claims processing\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)"
+      },
+      "url_literal_exploratoria": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28insurance+OR+insurer+OR+underwriting+OR+insurtech%29+AND+%28evaluation+OR+validation+OR+%22human+fallback%22+OR+%22human-agent+access%22+OR+%22policy+recommendation%22+OR+%22claims+processing%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "parametros_formais_primeira_pagina": {
+        "per_page": "100",
+        "select": "id,doi,title,type,publication_year,abstract_inverted_index,referenced_works",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "search.title_and_abstract": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (insurance OR insurer OR underwriting OR insurtech) AND (evaluation OR validation OR \"human fallback\" OR \"human-agent access\" OR \"policy recommendation\" OR \"claims processing\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)",
+        "page": "1"
+      },
+      "paginacao": "Incrementar page ou aplicar a partição documentada.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "openalex_servicos_publicos",
+      "fonte": "OpenAlex",
+      "grupo": "emenda_A03",
+      "endpoint": "https://api.openalex.org/works",
+      "consulta": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (government OR municipal OR \"public sector\" OR \"public services\" OR \"public procurement\" OR \"e-government\") AND (evaluation OR governance OR accountability OR safeguards OR \"public value\" OR \"government transparency\" OR \"regulatory compliance\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)",
+      "parametros_literal_do_piloto": {
+        "per_page": "10",
+        "select": "id,doi,title,type,publication_year,abstract_inverted_index,referenced_works",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "search.title_and_abstract": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (government OR municipal OR \"public sector\" OR \"public services\" OR \"public procurement\" OR \"e-government\") AND (evaluation OR governance OR accountability OR safeguards OR \"public value\" OR \"government transparency\" OR \"regulatory compliance\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)"
+      },
+      "url_literal_exploratoria": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28government+OR+municipal+OR+%22public+sector%22+OR+%22public+services%22+OR+%22public+procurement%22+OR+%22e-government%22%29+AND+%28evaluation+OR+governance+OR+accountability+OR+safeguards+OR+%22public+value%22+OR+%22government+transparency%22+OR+%22regulatory+compliance%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "parametros_formais_primeira_pagina": {
+        "per_page": "100",
+        "select": "id,doi,title,type,publication_year,abstract_inverted_index,referenced_works",
+        "filter": "from_publication_date:2020-01-01,to_publication_date:2026-12-03",
+        "search.title_and_abstract": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (government OR municipal OR \"public sector\" OR \"public services\" OR \"public procurement\" OR \"e-government\") AND (evaluation OR governance OR accountability OR safeguards OR \"public value\" OR \"government transparency\" OR \"regulatory compliance\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)",
+        "page": "1"
+      },
+      "paginacao": "Incrementar page ou aplicar a partição documentada.",
+      "executada_formalmente": false
+    },
+    {
+      "id": "europe_pmc_seguranca",
+      "fonte": "Europe PMC",
+      "grupo": "emenda_A03",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "consulta": "(TITLE_ABS:\"patient-facing\" OR TITLE_ABS:\"clinical AI\" OR TITLE_ABS:patient OR TITLE_ABS:healthcare) AND (TITLE_ABS:chatbot OR TITLE_ABS:conversational OR TITLE_ABS:\"virtual assistant\") AND (TITLE_ABS:\"red teaming\" OR TITLE_ABS:\"safety evaluation\" OR TITLE_ABS:guardrails OR TITLE_ABS:escalation) AND FIRST_PDATE:[2020-01-01 TO 2026-12-03]",
+      "parametros_literal_do_piloto": {
+        "query": "(TITLE_ABS:\"patient-facing\" OR TITLE_ABS:\"clinical AI\" OR TITLE_ABS:patient OR TITLE_ABS:healthcare) AND (TITLE_ABS:chatbot OR TITLE_ABS:conversational OR TITLE_ABS:\"virtual assistant\") AND (TITLE_ABS:\"red teaming\" OR TITLE_ABS:\"safety evaluation\" OR TITLE_ABS:guardrails OR TITLE_ABS:escalation) AND FIRST_PDATE:[2020-01-01 TO 2026-12-03]",
+        "format": "json",
+        "pageSize": "10",
+        "resultType": "core",
+        "cursorMark": "*"
+      },
+      "url_literal_exploratoria": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22patient-facing%22+OR+TITLE_ABS%3A%22clinical+AI%22+OR+TITLE_ABS%3Apatient+OR+TITLE_ABS%3Ahealthcare%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational+OR+TITLE_ABS%3A%22virtual+assistant%22%29+AND+%28TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3Aescalation%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&format=json&pageSize=10&resultType=core&cursorMark=%2A",
+      "parametros_formais_primeira_pagina": {
+        "query": "(TITLE_ABS:\"patient-facing\" OR TITLE_ABS:\"clinical AI\" OR TITLE_ABS:patient OR TITLE_ABS:healthcare) AND (TITLE_ABS:chatbot OR TITLE_ABS:conversational OR TITLE_ABS:\"virtual assistant\") AND (TITLE_ABS:\"red teaming\" OR TITLE_ABS:\"safety evaluation\" OR TITLE_ABS:guardrails OR TITLE_ABS:escalation) AND FIRST_PDATE:[2020-01-01 TO 2026-12-03]",
+        "format": "json",
+        "pageSize": "100",
+        "resultType": "core",
+        "cursorMark": "*"
+      },
+      "paginacao": "Avançar com nextCursorMark.",
       "executada_formalmente": false
     }
   ],
   "busca_citacoes": {
     "estado": "planejada e separada das buscas de base",
     "regra": "Uma geração retrospectiva e prospectiva a partir de estudos elegíveis confirmados e de revisões diretamente pertinentes; guardar ID da semente, fonte, direção, data e identificadores. Sem expansão recursiva."
-  }
+  },
+  "emenda": "A03",
+  "emenda_exige_registro_publico": true
 }

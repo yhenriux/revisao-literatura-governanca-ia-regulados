@@ -92,7 +92,7 @@ def read_run(indir, allow_pilot=False):
         raise RuntimeError("Piloto não pode alimentar a fila formal.")
     required={p[0] for p in pin()}
     if set(run["routes"])!=required or (mode=="formal" and not run.get("osf")):
-        raise RuntimeError("Execução não corresponde às oito rotas fixadas ou não tem registro confirmado.")
+        raise RuntimeError("Execução não corresponde às rotas fixadas ou não tem registro confirmado.")
     data=[]
     for route in sorted(required):
         d=indir/route

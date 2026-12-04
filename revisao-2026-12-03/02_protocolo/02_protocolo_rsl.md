@@ -32,6 +32,8 @@ Aplicar a [matriz operacional](02_criterios_elegibilidade.csv) conforme objeto�
 
 **Fontes formais sem assinatura institucional:** OpenAlex, PubMed, Europe PMC e DOAJ, complementadas por rastreamento documentado de citações. A [estratégia de busca](03_estrategia_busca.md) fixa os campos, consultas por plataforma, braços complementares, data de corte, regras de exportação e limites detectados na calibração. Crossref é usado para conferência bibliográfica. Não usar Scopus, Web of Science, ACM Digital Library ou IEEE Xplore como bases de busca neste ciclo.
 
+**Emenda A03 (antes da coleta formal):** quatro rotas complementares testadas ampliam a recuperação em finanças, seguros, serviços públicos e segurança clínica. As oito rotas originais, as bases e os critérios foram preservados. Ver [avaliação e limites](../03_coleta/03_melhoria_cobertura.md). A coleta aguarda a confirmação pública da emenda no OSF.
+
 **Corte comum:** 3 de dezembro de 2026, inclusive. A data de execução é registrada separadamente. Não exigir que todo artigo contenha a palavra “regulated”: o nexo regulatório é avaliado em elegibilidade, e há um braço de busca setorial separado. O [piloto](../pilotos/2026-12-03-calibracao/README.md) não integra o fluxo formal. A unidade de registro da busca é a ocorrência por consulta e fonte; depois da deduplicação, manter vínculos entre ocorrência, relato e estudo. Não impor cota de inclusão.
 
 ## §5. Fluxo de seleção, revisores e textos integrais

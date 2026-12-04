@@ -15,13 +15,30 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = "https://api.osf.io/v2/registrations/zv3ar/"
 ROUTES = {"OpenAlex":"openalex", "PubMed":"pubmed", "Europe PMC":"europe_pmc", "DOAJ":"doaj"}
 
+def route_config():
+    return Path(__file__).with_name("03_strings_busca.json")
+
 def pin():
-    base = ROOT / "pilotos" / "2026-12-03-calibracao"
-    core = json.loads((base / "consultas_resultados.json").read_text())
-    extra = json.loads((base / "complementares_resultados.json").read_text())
-    return [(ROUTES[x["source"]] + "_nucleo", x["source"], x["url"]) for x in core] + [
-        (ROUTES[x["fonte"]] + "_" + x["braço"], x["fonte"], x["url"]) for x in extra
-    ]
+    config = json.loads(route_config().read_text(encoding="utf-8"))
+    return [(x["id"], x["fonte"], x["url_literal_exploratoria"]) for x in config["rotas"]]
+
+def validate_amendment(public_record, marker_path=None, config_path=None):
+    """An independently verified public OSF update unlocks the amended plan."""
+    config_path = config_path or route_config()
+    marker_path = marker_path or Path(__file__).with_name("03_confirmacao_emenda_osf.json")
+    config_bytes = config_path.read_bytes()
+    cfg = json.loads(config_bytes)
+    if not cfg.get("emenda_exige_registro_publico"):
+        return
+    try:
+        m=json.loads(marker_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise RuntimeError("A busca ampliada ainda aguarda a publicação da emenda no OSF.") from e
+    addr=urllib.parse.urlsplit(m.get("evidencia_publica",""))
+    expected=hashlib.sha256(config_bytes).hexdigest()
+    if m.get("registro")!=public_record["id"] or m.get("emenda")!=cfg["emenda"] or m.get("sha256_strings")!=expected or m.get("estado_osf")!="publicada" or addr.scheme!="https" or addr.netloc!="osf.io" or not addr.path.startswith("/zv3ar/") or not m.get("verificado_em_utc"):
+        raise RuntimeError("A confirmação da emenda no OSF não corresponde ao conjunto exato de consultas.")
+    return m
 
 def utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -196,6 +213,8 @@ def main():
     if args.mode=="piloto" and not 1<=args.pages<=3:
         ap.error("Piloto admite uma a três páginas por rota.")
     osf=validate_registration() if args.mode=="formal" else None
+    if osf:
+        osf["emenda"]=validate_amendment(osf)
     args.out.mkdir(parents=True,exist_ok=False)
     routes=pin()
     run=dict(mode=args.mode,osf=osf,started=utc(),routes=[p[0] for p in routes])

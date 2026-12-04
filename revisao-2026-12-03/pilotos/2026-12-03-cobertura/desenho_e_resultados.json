@@ -1,0 +1,1414 @@
+{
+  "etapa": "03",
+  "emenda": "A03",
+  "dados": "metadados bibliográficos e resultados públicos de teste, sem resumos",
+  "controles": {
+    "B01": [
+      "10.1057/s41261-026-00371-9",
+      "finanças",
+      "desenvolvimento: comparador bancário perdido",
+      "candidato"
+    ],
+    "B02": [
+      "10.1057/s41261-026-00320-6",
+      "finanças",
+      "controle de fronteira; governança bancária, não prova interface",
+      "fronteira"
+    ],
+    "B03": [
+      "10.1016/j.frl.2026.110440",
+      "finanças",
+      "controle de fronteira; codificação de divulgações, não interface",
+      "fronteira"
+    ],
+    "I01": [
+      "10.1038/s41598-025-31038-6",
+      "seguros",
+      "validação: protótipo e avaliação de seguro-saúde, nexo a verificar",
+      "candidato"
+    ],
+    "I02": [
+      "10.1016/j.simpa.2026.100844",
+      "seguros",
+      "validação: software conversacional de seguros; avaliação e nexo a verificar",
+      "candidato"
+    ],
+    "I03": [
+      "10.1108/ijbm-03-2025-0225",
+      "seguros",
+      "fronteira: fallback humano, LLM não estabelecido",
+      "fronteira"
+    ],
+    "G01": [
+      "10.1109/access.2025.3635530",
+      "serviços públicos",
+      "validação: sistema governamental e avaliação; mecanismo a verificar",
+      "candidato"
+    ],
+    "G02": [
+      "10.1108/tg-04-2026-0204",
+      "serviços públicos",
+      "fronteira: framework para chatbots governamentais; LLM não estabelecido",
+      "fronteira"
+    ],
+    "G03": [
+      "10.1016/j.giq.2024.101985",
+      "serviços públicos",
+      "fronteira: experimento de design municipal, LLM não estabelecido",
+      "fronteira"
+    ],
+    "G04": [
+      "10.18653/v1/2025.emnlp-main.1788",
+      "serviços públicos",
+      "fronteira: pipeline de roteamento, não assume diálogo",
+      "fronteira"
+    ],
+    "H01": [
+      "10.2196/101912",
+      "saúde",
+      "desenvolvimento: segurança clínica recuperada no PubMed, perdida no Europe PMC",
+      "candidato"
+    ],
+    "H02": [
+      "10.2196/69006",
+      "saúde",
+      "fronteira: revisão secundária HAICEF",
+      "fronteira"
+    ]
+  },
+  "consultas_exploratorias": {
+    "openalex_financas_governanca": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (banking OR \"financial institutions\" OR \"financial services\" OR insurance OR insurer OR insurtech) AND (governance OR \"model risk management\" OR \"human oversight\" OR audit OR accountability OR \"regulatory compliance\")",
+    "openalex_seguros_avaliacao": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (insurance OR insurer OR underwriting OR insurtech) AND (evaluation OR validation OR \"human fallback\" OR \"human-agent access\" OR \"policy recommendation\" OR \"claims processing\")",
+    "openalex_servicos_publicos": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (government OR municipal OR \"public sector\" OR \"public services\" OR \"public procurement\" OR \"e-government\") AND (evaluation OR governance OR accountability OR safeguards OR \"public value\" OR \"government transparency\" OR \"regulatory compliance\")"
+  },
+  "expressao_retida": {
+    "openalex_financas_governanca": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (banking OR \"financial institutions\" OR \"financial services\" OR insurance OR insurer OR insurtech) AND (\"model risk management\" OR \"AI governance\" OR \"regulatory compliance\" OR \"human oversight\" OR \"governance framework\" OR \"internal audit\")",
+    "openalex_seguros_avaliacao": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (insurance OR insurer OR underwriting OR insurtech) AND (evaluation OR validation OR \"human fallback\" OR \"human-agent access\" OR \"policy recommendation\" OR \"claims processing\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)",
+    "openalex_servicos_publicos": "(chatbot OR chatbots OR conversational OR \"virtual assistant\" OR \"question answering\" OR \"AI assistant\") AND (government OR municipal OR \"public sector\" OR \"public services\" OR \"public procurement\" OR \"e-government\") AND (evaluation OR governance OR accountability OR safeguards OR \"public value\" OR \"government transparency\" OR \"regulatory compliance\") AND (RAG OR \"retrieval-augmented generation\" OR \"retrieval augmented generation\" OR \"large language model\" OR \"large language models\" OR \"generative AI\" OR GenAI OR LLM OR LLMs OR ChatGPT OR GPT)"
+  },
+  "resultados": {
+    "anterior_openalex_nucleo": {
+      "id": "anterior_openalex_nucleo",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28governance+OR+oversight+OR+audit+OR+auditing+OR+accountability+OR+monitoring+OR+escalation+OR+guardrails+OR+%22safety+evaluation%22+OR+%22red+teaming%22+OR+%22human+review%22+OR+%22human-in-the-loop%22%29",
+      "utc": "2026-12-04T01:18:05.621774+00:00",
+      "http": 200,
+      "total": 0,
+      "items": []
+    },
+    "openalex_seguros_avaliacao_controles": {
+      "id": "openalex_seguros_avaliacao_controles",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28insurance+OR+insurer+OR+underwriting+OR+insurtech%29+AND+%28evaluation+OR+validation+OR+%22human+fallback%22+OR+%22human-agent+access%22+OR+%22policy+recommendation%22+OR+%22claims+processing%22%29",
+      "utc": "2026-12-04T01:18:39.537117+00:00",
+      "http": 200,
+      "total": 3,
+      "items": [
+        {
+          "id": "https://openalex.org/W7130509951",
+          "doi": "10.1108/ijbm-03-2025-0225",
+          "title": "Insurance chatbot adoption and continued usage in emerging markets: impact of human-agent access",
+          "type": "article",
+          "year": 2026,
+          "ref": 89
+        },
+        {
+          "id": "https://openalex.org/W4416979063",
+          "doi": "10.1038/s41598-025-31038-6",
+          "title": "A multi module a.i. system for intelligent health insurance support using retrieval augmented generation",
+          "type": "article",
+          "year": 2025,
+          "ref": 12
+        },
+        {
+          "id": "https://openalex.org/W7161387884",
+          "doi": "10.1016/j.simpa.2026.100844",
+          "title": "InsuranceRAG: A multi-module retrieval-augmented AI system for intelligent insurance assistance",
+          "type": "article",
+          "year": 2026,
+          "ref": 10
+        }
+      ]
+    },
+    "citacao_check_openalex_pt_es": {
+      "id": "citacao_check_openalex_pt_es",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1109%2Ficic3s72305.2026.11737288%7C10.1016%2Fj.knosys.2020.105810&search.title_and_abstract=%28%22modelo+de+linguagem%22+OR+%22modelos+de+linguagem%22+OR+%22modelo+de+lenguaje%22+OR+%22modelos+de+lenguaje%22+OR+%22IA+generativa%22%29+AND+%28chatbot+OR+chatbots+OR+%22IA+conversacional%22+OR+%22agente+conversacional%22+OR+%22assistente+virtual%22+OR+%22asistente+virtual%22%29+AND+%28governan%C3%A7a+OR+gobernanza+OR+auditoria+OR+auditor%C3%ADa+OR+supervis%C3%A3o+OR+supervisi%C3%B3n+OR+monitoramento+OR+monitoreo+OR+escalonamento+OR+escalamiento%29",
+      "utc": "2026-12-04T01:20:07.714408+00:00",
+      "http": 200,
+      "total": 0,
+      "items": []
+    },
+    "cite_servicos_publicos_citacoes": {
+      "seed": "servicos_publicos",
+      "direction": "citacoes",
+      "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Ccites%3AW4416429151&per_page=6&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "utc": "2026-12-04T01:19:50.166329+00:00",
+      "reported_total": 7,
+      "items": [
+        {
+          "id": "https://openalex.org/W7162878688",
+          "doi": "https://doi.org/10.1007/978-3-032-28313-9_16",
+          "title": "Design Science Research in the Age of Generative AI: A Systematic Literature Review and Research Agenda",
+          "publication_year": 2026,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W7224078865",
+          "doi": "https://doi.org/10.3390/s26216817",
+          "title": "An Agent-Oriented Framework for CityGML Querying: Retrieval and Deterministic Workflow Evaluation",
+          "publication_year": 2026,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7225098403",
+          "doi": "https://doi.org/10.1109/icdscnc70670.2026.11746472",
+          "title": "Artificial Intelligent Agent Framework Using Custom Optical Character Recognition Solution with Model Context Protocol",
+          "publication_year": 2026,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W7225271159",
+          "doi": "https://doi.org/10.3390/technologies14110715",
+          "title": "Retrieval Augmented Generation for Large Language Models: A Methodological Survey",
+          "publication_year": 2026,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7236647840",
+          "doi": "https://doi.org/10.1109/icuis70669.2026.11790557",
+          "title": "A Multi-Agent Generative AI Framework with Retrieval-Augmented Knowledge Integration for Autonomous Decision Support",
+          "publication_year": 2026,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W7239400435",
+          "doi": "https://doi.org/10.47772/ijriss.2026.101100052",
+          "title": "Governing Artificial Intelligence Through Public Procurement: A Narrative Review of Adoption Conditions, Governance Risks, and Public Value",
+          "publication_year": 2026,
+          "type": "review"
+        }
+      ]
+    },
+    "cite_banca_citacoes": {
+      "seed": "banca",
+      "direction": "citacoes",
+      "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Ccites%3AW7224995067&per_page=6&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "utc": "2026-12-04T01:18:58.587589+00:00",
+      "reported_total": 2,
+      "items": [
+        {
+          "id": "https://openalex.org/W7225736076",
+          "doi": "https://doi.org/10.1057/s41261-026-00375-5",
+          "title": "From risk taxonomies to risk convergence: a framework for financial resilience in an age of interdependence",
+          "publication_year": 2026,
+          "type": "editorial"
+        },
+        {
+          "id": "https://openalex.org/W7239381476",
+          "doi": "https://doi.org/10.3389/frai.2026.1994848",
+          "title": "Strategic leadership in AI-assisted banking decisions: a conceptual framework for critical evaluation and accountability",
+          "publication_year": 2026,
+          "type": "article"
+        }
+      ]
+    },
+    "anterior_openalex_pt_es": {
+      "id": "anterior_openalex_pt_es",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28%22modelo+de+linguagem%22+OR+%22modelos+de+linguagem%22+OR+%22modelo+de+lenguaje%22+OR+%22modelos+de+lenguaje%22+OR+%22IA+generativa%22%29+AND+%28chatbot+OR+chatbots+OR+%22IA+conversacional%22+OR+%22agente+conversacional%22+OR+%22assistente+virtual%22+OR+%22asistente+virtual%22%29+AND+%28governan%C3%A7a+OR+gobernanza+OR+auditoria+OR+auditor%C3%ADa+OR+supervis%C3%A3o+OR+supervisi%C3%B3n+OR+monitoramento+OR+monitoreo+OR+escalonamento+OR+escalamiento%29",
+      "utc": "2026-12-04T01:18:19.239710+00:00",
+      "http": 200,
+      "total": 0,
+      "items": []
+    },
+    "openalex_financas_governanca_refinada_amostra": {
+      "id": "openalex_financas_governanca_refinada_amostra",
+      "url": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28banking+OR+%22financial+institutions%22+OR+%22financial+services%22+OR+insurance+OR+insurer+OR+insurtech%29+AND+%28%22model+risk+management%22+OR+%22AI+governance%22+OR+%22regulatory+compliance%22+OR+%22human+oversight%22+OR+%22governance+framework%22+OR+%22internal+audit%22%29",
+      "utc": "2026-12-04T01:19:26.267699+00:00",
+      "http": 200,
+      "total": 275,
+      "items": [
+        {
+          "id": "https://openalex.org/W4407909086",
+          "doi": "10.55454/rcsas.5.02.2025.003",
+          "title": "Comprehensive Framework for Evaluating Conversational AI Chatbots",
+          "type": "article",
+          "year": 2025,
+          "ref": 16
+        },
+        {
+          "id": "https://openalex.org/W7238828477",
+          "doi": "10.5281/zenodo.24468340",
+          "title": "AI Governance in InsurTech: Conversational AI, Comparison Platforms and the Data-Governance Gap",
+          "type": "article",
+          "year": 2026,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W7214381059",
+          "doi": "10.48550/arxiv.2609.30009",
+          "title": "Automated Regulatory Compliance Question Answering in Financial Services with Domain-Adapted Retrieval-Augmented Generation",
+          "type": "preprint",
+          "year": 2026,
+          "ref": 63
+        },
+        {
+          "id": "https://openalex.org/W4413339331",
+          "doi": "10.70619/vol5iss6pp44-55",
+          "title": "Proposing a Unified Framework for Evaluating Chatbot Efficiency in Banking and Insurance Industries",
+          "type": "article",
+          "year": 2025,
+          "ref": 10
+        },
+        {
+          "id": "https://openalex.org/W4410253523",
+          "doi": "10.32628/cseit2511420",
+          "title": "Trustworthy Chatbots in Finance: A Framework For Explain Ability, Accessibility, and AI Governance",
+          "type": "article",
+          "year": 2025,
+          "ref": 9
+        },
+        {
+          "id": "https://openalex.org/W4389936417",
+          "doi": "10.47363/jeast/2023(5)192",
+          "title": "The Transformative Impact of AI on Financial Institutions, with a Focus on Banking",
+          "type": "article",
+          "year": 2023,
+          "ref": 1
+        },
+        {
+          "id": "https://openalex.org/W4391137026",
+          "doi": "10.51731/cjht.2024.818",
+          "title": "Chatbots in Health Care: Connecting Patients to Information",
+          "type": "article",
+          "year": 2024,
+          "ref": 29
+        },
+        {
+          "id": "https://openalex.org/W4409539864",
+          "doi": "10.4018/979-8-3373-0528-8.ch018",
+          "title": "Chatbots in Banking: Transforming Customer Interaction and Service Efficiency Through AI",
+          "type": "book-chapter",
+          "year": 2025,
+          "ref": 25
+        },
+        {
+          "id": "https://openalex.org/W4392611538",
+          "doi": "10.1108/978-1-83753-734-120241002",
+          "title": "Unleashing the Challenges of Chatbots and ChatGPT in the Banking Industry: Evidence from an Emerging Economy",
+          "type": "book-chapter",
+          "year": 2024,
+          "ref": 25
+        },
+        {
+          "id": "https://openalex.org/W7162783486",
+          "doi": "10.17605/osf.io/txu3v",
+          "title": "DELTΔX NextGenV6 Speed — Non-Autonomous AI Governance Framework",
+          "type": "preprint",
+          "year": 2026,
+          "ref": 0
+        }
+      ]
+    },
+    "openalex_seguros_avaliacao_refinada_amostra": {
+      "id": "openalex_seguros_avaliacao_refinada_amostra",
+      "url": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28insurance+OR+insurer+OR+underwriting+OR+insurtech%29+AND+%28evaluation+OR+validation+OR+%22human+fallback%22+OR+%22human-agent+access%22+OR+%22policy+recommendation%22+OR+%22claims+processing%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "utc": "2026-12-04T01:19:37.158794+00:00",
+      "http": 200,
+      "total": 114,
+      "items": [
+        {
+          "id": "https://openalex.org/W4404781236",
+          "doi": "10.18653/v1/2024.nllp-1.5",
+          "title": "Quebec Automobile Insurance Question-Answering With Retrieval-Augmented Generation",
+          "type": "conference-paper",
+          "year": 2024,
+          "ref": 35
+        },
+        {
+          "id": "https://openalex.org/W7225846191",
+          "doi": "",
+          "title": "Framework for Evaluation of Retrieval-Augmented Generation (RAG) Pipelines",
+          "type": "dissertation",
+          "year": 2026,
+          "ref": 31
+        },
+        {
+          "id": "https://openalex.org/W4407766726",
+          "doi": "10.1016/j.cjco.2025.02.012",
+          "title": "A Primer on Large Language Models (LLMs) and ChatGPT for Cardiovascular Healthcare Professionals",
+          "type": "article",
+          "year": 2025,
+          "ref": 25
+        },
+        {
+          "id": "https://openalex.org/W7162080771",
+          "doi": "10.21203/rs.3.rs-9770645/v1",
+          "title": "Adapting Large Language Models for Low-Resource Regulated Domains: A Fine-Tuning and Retrieval-Augmented Generation Approach to Insurance Information Delivery in Kenya",
+          "type": "preprint",
+          "year": 2026,
+          "ref": 13
+        },
+        {
+          "id": "https://openalex.org/W4411160546",
+          "doi": "10.6109/jkiice.2025.29.5.626",
+          "title": "Design and Implementation of an Insurance FAQ Customer Service Chatbot Using a LangChain-Based Retrieval-Augmented Generation Framework",
+          "type": "article",
+          "year": 2025,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W7155020537",
+          "doi": "10.1109/iscait69154.2026.11477397",
+          "title": "A Medical Insurance Question Answering System Based on Multi-Strategy Retrieval-Augmented Generation",
+          "type": "conference-paper",
+          "year": 2026,
+          "ref": 10
+        },
+        {
+          "id": "https://openalex.org/W4387440167",
+          "doi": "10.1001/jamanetworkopen.2023.36997",
+          "title": "Large Language Model−Based Chatbot vs Surgeon-Generated Informed Consent Documentation for Common Procedures",
+          "type": "article",
+          "year": 2023,
+          "ref": 33
+        },
+        {
+          "id": "https://openalex.org/W7163783731",
+          "doi": "",
+          "title": "Unifying large language models with knowledge graphs for reliable chatbot interactions",
+          "type": "report",
+          "year": 2026,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W7130508233",
+          "doi": "10.1016/j.ipm.2026.104685",
+          "title": "InsQABench: Benchmarking Chinese insurance domain question answering with large language models",
+          "type": "article",
+          "year": 2026,
+          "ref": 56
+        },
+        {
+          "id": "https://openalex.org/W4416979063",
+          "doi": "10.1038/s41598-025-31038-6",
+          "title": "A multi module a.i. system for intelligent health insurance support using retrieval augmented generation",
+          "type": "article",
+          "year": 2025,
+          "ref": 12
+        }
+      ]
+    },
+    "openalex_financas_governanca_controles": {
+      "id": "openalex_financas_governanca_controles",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28banking+OR+%22financial+institutions%22+OR+%22financial+services%22+OR+insurance+OR+insurer+OR+insurtech%29+AND+%28governance+OR+%22model+risk+management%22+OR+%22human+oversight%22+OR+audit+OR+accountability+OR+%22regulatory+compliance%22%29",
+      "utc": "2026-12-04T01:18:26.306476+00:00",
+      "http": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": "https://openalex.org/W7224995067",
+          "doi": "10.1057/s41261-026-00371-9",
+          "title": "Bridging the AI governance gap: systematic weaknesses and targeted solutions in financial model risk management",
+          "type": "article",
+          "year": 2026,
+          "ref": 58
+        }
+      ]
+    },
+    "cite_seguros_metadata": {
+      "seed": "seguros",
+      "direction": "metadata",
+      "url": "https://api.openalex.org/works/W4416979063?select=id,referenced_works",
+      "utc": "2026-12-04T01:19:07.063889+00:00",
+      "ref_ids": [
+        "https://openalex.org/W2921279191",
+        "https://openalex.org/W2964154091",
+        "https://openalex.org/W3013149106",
+        "https://openalex.org/W3029168934",
+        "https://openalex.org/W4383747813",
+        "https://openalex.org/W4387878299",
+        "https://openalex.org/W4403420208",
+        "https://openalex.org/W4404344563",
+        "https://openalex.org/W4404573342",
+        "https://openalex.org/W4406521693",
+        "https://openalex.org/W4409203786",
+        "https://openalex.org/W6941084414"
+      ]
+    },
+    "europe_pmc_seguranca_controles": {
+      "id": "europe_pmc_seguranca_controles",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE_ABS%3A%22patient-facing%22+OR+TITLE_ABS%3A%22clinical+AI%22+OR+TITLE_ABS%3Apatient+OR+TITLE_ABS%3Ahealthcare%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational+OR+TITLE_ABS%3A%22virtual+assistant%22%29+AND+%28TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3Aescalation%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D%29+AND+%28DOI%3A10.2196%2F101912+OR+DOI%3A10.2196%2F69006%29&format=json&pageSize=10&resultType=core&cursorMark=%2A",
+      "utc": "2026-12-04T01:18:13.459534+00:00",
+      "http": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": "43038519",
+          "doi": "10.2196/101912",
+          "title": "Red Teaming a Patient-Facing Clinical AI Platform: 2-Phase Prospective Study.",
+          "type": [
+            "research-article",
+            "Journal Article"
+          ],
+          "year": "2026"
+        }
+      ]
+    },
+    "openalex_financas_governanca_refinada_controles": {
+      "id": "openalex_financas_governanca_refinada_controles",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28banking+OR+%22financial+institutions%22+OR+%22financial+services%22+OR+insurance+OR+insurer+OR+insurtech%29+AND+%28%22model+risk+management%22+OR+%22AI+governance%22+OR+%22regulatory+compliance%22+OR+%22human+oversight%22+OR+%22governance+framework%22+OR+%22internal+audit%22%29",
+      "utc": "2026-12-04T01:19:22.103983+00:00",
+      "http": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": "https://openalex.org/W7224995067",
+          "doi": "10.1057/s41261-026-00371-9",
+          "title": "Bridging the AI governance gap: systematic weaknesses and targeted solutions in financial model risk management",
+          "type": "article",
+          "year": 2026,
+          "ref": 58
+        }
+      ]
+    },
+    "openalex_servicos_publicos_amostra": {
+      "id": "openalex_servicos_publicos_amostra",
+      "url": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28government+OR+municipal+OR+%22public+sector%22+OR+%22public+services%22+OR+%22public+procurement%22+OR+%22e-government%22%29+AND+%28evaluation+OR+governance+OR+accountability+OR+safeguards+OR+%22public+value%22+OR+%22government+transparency%22+OR+%22regulatory+compliance%22%29",
+      "utc": "2026-12-04T01:18:59.631273+00:00",
+      "http": 200,
+      "total": 1332,
+      "items": [
+        {
+          "id": "https://openalex.org/W7118463867",
+          "doi": "10.69714/ad6d5087",
+          "title": "CHATBOTS IN PUBLIC SERVICE TRANSFORMATION: A SYSTEMATIC LITERATURE REVIEW OF E-GOVERNMENT",
+          "type": "review",
+          "year": 2026,
+          "ref": 86
+        },
+        {
+          "id": "https://openalex.org/W3169642408",
+          "doi": "10.1145/3463677.3463681",
+          "title": "A Chatbot for Searching and Exploring Open Data: Implementation and Evaluation in E-Government",
+          "type": "conference-paper",
+          "year": 2021,
+          "ref": 30
+        },
+        {
+          "id": "https://openalex.org/W4388334656",
+          "doi": "10.1016/j.giq.2023.101877",
+          "title": "Trends and challenges of e-government chatbots: Advances in exploring open government data and citizen participation content",
+          "type": "article",
+          "year": 2023,
+          "ref": 127
+        },
+        {
+          "id": "https://openalex.org/W3109333223",
+          "doi": "10.5210/fm.v25i12.10598",
+          "title": "Chatbot-mediated public service delivery",
+          "type": "article",
+          "year": 2020,
+          "ref": 38
+        },
+        {
+          "id": "https://openalex.org/W4404946515",
+          "doi": "10.1016/j.giq.2024.101985",
+          "title": "Public value positions and design preferences toward AI-based chatbots in e-government. Evidence from a conjoint experiment with citizens and municipal front desk officers",
+          "type": "article",
+          "year": 2024,
+          "ref": 54
+        },
+        {
+          "id": "https://openalex.org/W4407631110",
+          "doi": "10.55190/jpada.2024.341",
+          "title": "Chatbots: A Tool to Improve Public Service Delivery and Create Public Value",
+          "type": "article",
+          "year": 2024,
+          "ref": 73
+        },
+        {
+          "id": "https://openalex.org/W4205906775",
+          "doi": "10.24251/hicss.2022.292",
+          "title": "Public Service Values and Chatbots in the Public Sector: Reconciling Designer efforts and User Expectations",
+          "type": "conference-paper",
+          "year": 2022,
+          "ref": 28
+        },
+        {
+          "id": "https://openalex.org/W4285262252",
+          "doi": "10.54941/ahfe1001712",
+          "title": "Heuristic Evaluation of Public Service Chatbots",
+          "type": "conference-paper",
+          "year": 2022,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W4393125973",
+          "doi": "10.1016/j.giq.2024.101927",
+          "title": "The impact of chatbots on public service provision: A qualitative interview study with citizens and public service providers",
+          "type": "article",
+          "year": 2024,
+          "ref": 43
+        },
+        {
+          "id": "https://openalex.org/W4224944665",
+          "doi": "10.5204/thesis.eprints.230002",
+          "title": "Cognitive computing systems and public value: The case of chatbots and public service delivery",
+          "type": "dissertation",
+          "year": 2022,
+          "ref": 241
+        }
+      ]
+    },
+    "cite_seguros_referencias": {
+      "seed": "seguros",
+      "direction": "referencias",
+      "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Copenalex_id%3AW2921279191%7CW2964154091%7CW3013149106%7CW3029168934%7CW4383747813%7CW4387878299&per_page=6&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "utc": "2026-12-04T01:19:11.080071+00:00",
+      "reported_total": 4,
+      "items": [
+        {
+          "id": "https://openalex.org/W3029168934",
+          "doi": "https://doi.org/10.1145/3386723.3387897",
+          "title": "A Smart Chatbot Architecture based NLP and Machine Learning for Health Care Assistance",
+          "publication_year": 2020,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W3013149106",
+          "doi": "https://doi.org/10.1016/j.knosys.2020.105810",
+          "title": "IntelliBot: A Dialogue-based chatbot for the insurance industry",
+          "publication_year": 2020,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4387878299",
+          "doi": "https://doi.org/10.1007/s10479-023-05631-9",
+          "title": "AI-powered decision-making in facilitating insurance claim dispute resolution",
+          "publication_year": 2023,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4383747813",
+          "doi": "https://doi.org/10.1109/incet57972.2023.10170114",
+          "title": "Conversational Chatbot Builder – Smarter Virtual Assistance with Domain Specific AI",
+          "publication_year": 2023,
+          "type": "conference-paper"
+        }
+      ]
+    },
+    "openalex_servicos_publicos_controles": {
+      "id": "openalex_servicos_publicos_controles",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28government+OR+municipal+OR+%22public+sector%22+OR+%22public+services%22+OR+%22public+procurement%22+OR+%22e-government%22%29+AND+%28evaluation+OR+governance+OR+accountability+OR+safeguards+OR+%22public+value%22+OR+%22government+transparency%22+OR+%22regulatory+compliance%22%29",
+      "utc": "2026-12-04T01:18:53.067703+00:00",
+      "http": 200,
+      "total": 3,
+      "items": [
+        {
+          "id": "https://openalex.org/W4404946515",
+          "doi": "10.1016/j.giq.2024.101985",
+          "title": "Public value positions and design preferences toward AI-based chatbots in e-government. Evidence from a conjoint experiment with citizens and municipal front desk officers",
+          "type": "article",
+          "year": 2024,
+          "ref": 54
+        },
+        {
+          "id": "https://openalex.org/W7239374185",
+          "doi": "10.1108/tg-04-2026-0204",
+          "title": "Multidimensional capability-based assessment framework for government chatbots",
+          "type": "article",
+          "year": 2026,
+          "ref": 41
+        },
+        {
+          "id": "https://openalex.org/W4416429151",
+          "doi": "10.1109/access.2025.3635530",
+          "title": "Expert Multi-Agent Conversational System Using Retrieval-Augmented Generation and Dynamic Text-to-SQL for Government Transparency",
+          "type": "article",
+          "year": 2025,
+          "ref": 62
+        }
+      ]
+    },
+    "openalex_financas_governanca_amostra": {
+      "id": "openalex_financas_governanca_amostra",
+      "url": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28banking+OR+%22financial+institutions%22+OR+%22financial+services%22+OR+insurance+OR+insurer+OR+insurtech%29+AND+%28governance+OR+%22model+risk+management%22+OR+%22human+oversight%22+OR+audit+OR+accountability+OR+%22regulatory+compliance%22%29",
+      "utc": "2026-12-04T01:18:32.894827+00:00",
+      "http": 200,
+      "total": 504,
+      "items": [
+        {
+          "id": "https://openalex.org/W4407909086",
+          "doi": "10.55454/rcsas.5.02.2025.003",
+          "title": "Comprehensive Framework for Evaluating Conversational AI Chatbots",
+          "type": "article",
+          "year": 2025,
+          "ref": 16
+        },
+        {
+          "id": "https://openalex.org/W7214381059",
+          "doi": "10.48550/arxiv.2609.30009",
+          "title": "Automated Regulatory Compliance Question Answering in Financial Services with Domain-Adapted Retrieval-Augmented Generation",
+          "type": "preprint",
+          "year": 2026,
+          "ref": 63
+        },
+        {
+          "id": "https://openalex.org/W4413339331",
+          "doi": "10.70619/vol5iss6pp44-55",
+          "title": "Proposing a Unified Framework for Evaluating Chatbot Efficiency in Banking and Insurance Industries",
+          "type": "article",
+          "year": 2025,
+          "ref": 10
+        },
+        {
+          "id": "https://openalex.org/W4398254016",
+          "doi": "10.1007/978-3-031-56471-0_2",
+          "title": "Audit of Literature on Chatbot Applications",
+          "type": "book-chapter",
+          "year": 2024,
+          "ref": 139
+        },
+        {
+          "id": "https://openalex.org/W7107972900",
+          "doi": "10.5281/zenodo.17745706",
+          "title": "Chatbots and Conversational AI in Retail Banking: Transforming Customer Experience and Service Efficiency",
+          "type": "article",
+          "year": 2024,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W7238828477",
+          "doi": "10.5281/zenodo.24468340",
+          "title": "AI Governance in InsurTech: Conversational AI, Comparison Platforms and the Data-Governance Gap",
+          "type": "article",
+          "year": 2026,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W4389936417",
+          "doi": "10.47363/jeast/2023(5)192",
+          "title": "The Transformative Impact of AI on Financial Institutions, with a Focus on Banking",
+          "type": "article",
+          "year": 2023,
+          "ref": 1
+        },
+        {
+          "id": "https://openalex.org/W7163131249",
+          "doi": "10.5281/zenodo.20483501",
+          "title": "The impact of AI and Chatbots on Customer Service in retail Banking",
+          "type": "book-chapter",
+          "year": 2026,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W4410253523",
+          "doi": "10.32628/cseit2511420",
+          "title": "Trustworthy Chatbots in Finance: A Framework For Explain Ability, Accessibility, and AI Governance",
+          "type": "article",
+          "year": 2025,
+          "ref": 9
+        },
+        {
+          "id": "https://openalex.org/W4391137026",
+          "doi": "10.51731/cjht.2024.818",
+          "title": "Chatbots in Health Care: Connecting Patients to Information",
+          "type": "article",
+          "year": 2024,
+          "ref": 29
+        }
+      ]
+    },
+    "citacao_check_openalex_setorial": {
+      "id": "citacao_check_openalex_setorial",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1109%2Ficic3s72305.2026.11737288%7C10.1016%2Fj.knosys.2020.105810&search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28banking+OR+financial+OR+insurance+OR+%22public+administration%22+OR+%22public+sector%22+OR+government+OR+%22public+service%22+OR+banc%C3%A1rio+OR+bancario+OR+seguros+OR+%22servi%C3%A7o+p%C3%BAblico%22+OR+%22servicio+p%C3%BAblico%22%29",
+      "utc": "2026-12-04T01:20:02.683721+00:00",
+      "http": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": "https://openalex.org/W7223110701",
+          "doi": "10.1109/icic3s72305.2026.11737288",
+          "title": "An Orchestrated Multi-Agent RAG Framework for Automated Claims Processing Using Hybrid ASR and Adaptive Soft-Routing",
+          "type": "conference-paper",
+          "year": 2026,
+          "ref": 12
+        }
+      ]
+    },
+    "anterior_openalex_setorial": {
+      "id": "anterior_openalex_setorial",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28banking+OR+financial+OR+insurance+OR+%22public+administration%22+OR+%22public+sector%22+OR+government+OR+%22public+service%22+OR+banc%C3%A1rio+OR+bancario+OR+seguros+OR+%22servi%C3%A7o+p%C3%BAblico%22+OR+%22servicio+p%C3%BAblico%22%29",
+      "utc": "2026-12-04T01:18:12.318717+00:00",
+      "http": 200,
+      "total": 0,
+      "items": []
+    },
+    "cite_servicos_publicos_referencias": {
+      "seed": "servicos_publicos",
+      "direction": "referencias",
+      "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Copenalex_id%3AW124349154%7CW1276866904%7CW1514281731%7CW1861492603%7CW2136922540%7CW2757390651&per_page=6&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "utc": "2026-12-04T01:19:36.450534+00:00",
+      "error": "<urlopen error timed out>"
+    },
+    "openalex_servicos_publicos_refinada_amostra": {
+      "id": "openalex_servicos_publicos_refinada_amostra",
+      "url": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28government+OR+municipal+OR+%22public+sector%22+OR+%22public+services%22+OR+%22public+procurement%22+OR+%22e-government%22%29+AND+%28evaluation+OR+governance+OR+accountability+OR+safeguards+OR+%22public+value%22+OR+%22government+transparency%22+OR+%22regulatory+compliance%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "utc": "2026-12-04T01:19:58.301300+00:00",
+      "http": 200,
+      "total": 491,
+      "items": [
+        {
+          "id": "https://openalex.org/W7167267911",
+          "doi": "10.5281/zenodo.21158344",
+          "title": "Localized Cebuano-English DRRM Chatbot via Retrieval-Augmented Generation and Large Language Models",
+          "type": "article",
+          "year": 2026,
+          "ref": 2
+        },
+        {
+          "id": "https://openalex.org/W7222922196",
+          "doi": "10.52436/1.jutif.2026.7.5.5761",
+          "title": "Design and Evaluation of Multilayered Guardrails for Securing Large Language Model and Retrieval Augmented Generation Based Employee Recruitment Chatbots",
+          "type": "article",
+          "year": 2026,
+          "ref": 36
+        },
+        {
+          "id": "https://openalex.org/W7167840872",
+          "doi": "10.48550/arxiv.2607.06641",
+          "title": "Healthier LLMs: Retrieval-Augmented Generation for Public Health Question Answering",
+          "type": "preprint",
+          "year": 2026,
+          "ref": 50
+        },
+        {
+          "id": "https://openalex.org/W4413791999",
+          "doi": "10.3390/info16090744",
+          "title": "Feasibility Evaluation of Secure Offline Large Language Models with Retrieval-Augmented Generation for CPU-Only Inference",
+          "type": "article",
+          "year": 2025,
+          "ref": 13
+        },
+        {
+          "id": "https://openalex.org/W7118570990",
+          "doi": "10.62872/74q5b220",
+          "title": "Application of Large Language Models (LLMs) for Optimising Indonesian Language-Based Public Service Chatbots",
+          "type": "article",
+          "year": 2025,
+          "ref": 19
+        },
+        {
+          "id": "https://openalex.org/W7154840904",
+          "doi": "10.47738/jads.v7i2.1136",
+          "title": "A Hybrid TF-IDF and Knowledge Graph-Enhanced Retrieval-Augmented Generation Framework with Large Language Models for Domain-Aware Question Answering",
+          "type": "article",
+          "year": 2026,
+          "ref": 43
+        },
+        {
+          "id": "https://openalex.org/W7211887502",
+          "doi": "10.5281/zenodo.22644649",
+          "title": "Universal Intelligent Document Management System Using OCR, Retrieval-Augmented Generation, and Large Language Models",
+          "type": "conference-paper",
+          "year": 2026,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W4416429151",
+          "doi": "10.1109/access.2025.3635530",
+          "title": "Expert Multi-Agent Conversational System Using Retrieval-Augmented Generation and Dynamic Text-to-SQL for Government Transparency",
+          "type": "article",
+          "year": 2025,
+          "ref": 62
+        },
+        {
+          "id": "https://openalex.org/W7199024052",
+          "doi": "",
+          "title": "Implementing and Evaluating a Retrieval-Augmented Generation Based Question Answering System",
+          "type": "article",
+          "year": 2024,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W7204844107",
+          "doi": "10.1109/icera72709.2026.11666677",
+          "title": "Evaluating a Structure-Aware Retrieval-Augmented Generation Framework for Question Answering over Indonesian Government Regulations",
+          "type": "conference-paper",
+          "year": 2026,
+          "ref": 15
+        }
+      ]
+    },
+    "citacao_check_seguros_refinada": {
+      "id": "citacao_check_seguros_refinada",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1109%2Ficic3s72305.2026.11737288%7C10.1016%2Fj.knosys.2020.105810&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28insurance+OR+insurer+OR+underwriting+OR+insurtech%29+AND+%28evaluation+OR+validation+OR+%22human+fallback%22+OR+%22human-agent+access%22+OR+%22policy+recommendation%22+OR+%22claims+processing%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "utc": "2026-12-04T01:20:14.339780+00:00",
+      "http": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": "https://openalex.org/W7223110701",
+          "doi": "10.1109/icic3s72305.2026.11737288",
+          "title": "An Orchestrated Multi-Agent RAG Framework for Automated Claims Processing Using Hybrid ASR and Adaptive Soft-Routing",
+          "type": "conference-paper",
+          "year": 2026,
+          "ref": 12
+        }
+      ]
+    },
+    "cite_seguros_citacoes": {
+      "seed": "seguros",
+      "direction": "citacoes",
+      "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Ccites%3AW4416979063&per_page=6&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "utc": "2026-12-04T01:19:17.692179+00:00",
+      "reported_total": 7,
+      "items": [
+        {
+          "id": "https://openalex.org/W7162214448",
+          "doi": "https://doi.org/10.65521/ijeecs.v15i1s.2957",
+          "title": "AI-Based Intelligent Insurance Agent Using Retrieval-Augmented Generation",
+          "publication_year": 2026,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7202273363",
+          "doi": "https://doi.org/10.3389/fphar.2026.1884526",
+          "title": "TCM-CoT-RAG: a chain-of-thought enhanced retrieval-augmented generation system for clinical decision support in Traditional Chinese Medicine rheumatology",
+          "publication_year": 2026,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7161387884",
+          "doi": "https://doi.org/10.1016/j.simpa.2026.100844",
+          "title": "InsuranceRAG: A multi-module retrieval-augmented AI system for intelligent insurance assistance",
+          "publication_year": 2026,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7166406901",
+          "doi": null,
+          "title": "Satisfacción del usuario en la atención por chatbots en el sector salud",
+          "publication_year": 2026,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W7168141531",
+          "doi": "https://doi.org/10.19109/jusifo.v12i1.35462",
+          "title": "Development and Evaluation of a Local Large Language Model-Based Healthcare Chatbot Using BERTScore and Toxicity Analysis",
+          "publication_year": 2026,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7223110701",
+          "doi": "https://doi.org/10.1109/icic3s72305.2026.11737288",
+          "title": "An Orchestrated Multi-Agent RAG Framework for Automated Claims Processing Using Hybrid ASR and Adaptive Soft-Routing",
+          "publication_year": 2026,
+          "type": "conference-paper"
+        }
+      ]
+    },
+    "openalex_servicos_publicos_refinada_controles": {
+      "id": "openalex_servicos_publicos_refinada_controles",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28government+OR+municipal+OR+%22public+sector%22+OR+%22public+services%22+OR+%22public+procurement%22+OR+%22e-government%22%29+AND+%28evaluation+OR+governance+OR+accountability+OR+safeguards+OR+%22public+value%22+OR+%22government+transparency%22+OR+%22regulatory+compliance%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "utc": "2026-12-04T01:19:51.677047+00:00",
+      "http": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": "https://openalex.org/W4416429151",
+          "doi": "10.1109/access.2025.3635530",
+          "title": "Expert Multi-Agent Conversational System Using Retrieval-Augmented Generation and Dynamic Text-to-SQL for Government Transparency",
+          "type": "article",
+          "year": 2025,
+          "ref": 62
+        }
+      ]
+    },
+    "cite_servicos_publicos_metadata": {
+      "seed": "servicos_publicos",
+      "direction": "metadata",
+      "url": "https://api.openalex.org/works/W4416429151?select=id,referenced_works",
+      "utc": "2026-12-04T01:19:24.768616+00:00",
+      "ref_ids": [
+        "https://openalex.org/W124349154",
+        "https://openalex.org/W1276866904",
+        "https://openalex.org/W1514281731",
+        "https://openalex.org/W1861492603",
+        "https://openalex.org/W2136922540",
+        "https://openalex.org/W2757390651",
+        "https://openalex.org/W2786974559",
+        "https://openalex.org/W2804399971",
+        "https://openalex.org/W2806532810",
+        "https://openalex.org/W2890431379",
+        "https://openalex.org/W2935960257",
+        "https://openalex.org/W2970442801",
+        "https://openalex.org/W2980608747",
+        "https://openalex.org/W2983040767",
+        "https://openalex.org/W3015803803",
+        "https://openalex.org/W3032766766",
+        "https://openalex.org/W3035396860",
+        "https://openalex.org/W3044763805",
+        "https://openalex.org/W3096266342",
+        "https://openalex.org/W3098413408",
+        "https://openalex.org/W3107155468",
+        "https://openalex.org/W3107855336",
+        "https://openalex.org/W3128314815",
+        "https://openalex.org/W3146796711",
+        "https://openalex.org/W3211939470",
+        "https://openalex.org/W4200279670",
+        "https://openalex.org/W4251769062",
+        "https://openalex.org/W4281260414",
+        "https://openalex.org/W4281481554",
+        "https://openalex.org/W4283803504",
+        "https://openalex.org/W4303833072",
+        "https://openalex.org/W4317716303",
+        "https://openalex.org/W4321094913",
+        "https://openalex.org/W4382128267",
+        "https://openalex.org/W4385772262",
+        "https://openalex.org/W4386413468",
+        "https://openalex.org/W4386768923",
+        "https://openalex.org/W4386829899",
+        "https://openalex.org/W4387909307",
+        "https://openalex.org/W4388823657",
+        "https://openalex.org/W4390670543",
+        "https://openalex.org/W4391070923",
+        "https://openalex.org/W4392452104",
+        "https://openalex.org/W4393231795",
+        "https://openalex.org/W4394637965",
+        "https://openalex.org/W4395050972",
+        "https://openalex.org/W4398201223",
+        "https://openalex.org/W4399282555",
+        "https://openalex.org/W4400526126",
+        "https://openalex.org/W4401023556",
+        "https://openalex.org/W4402519590",
+        "https://openalex.org/W4402670079",
+        "https://openalex.org/W4402670840",
+        "https://openalex.org/W4403203873",
+        "https://openalex.org/W4404303854",
+        "https://openalex.org/W4404782883",
+        "https://openalex.org/W4405292086",
+        "https://openalex.org/W4405843041",
+        "https://openalex.org/W4408259224",
+        "https://openalex.org/W4410432133",
+        "https://openalex.org/W4411120427",
+        "https://openalex.org/W4411630045"
+      ]
+    },
+    "europe_pmc_seguranca_amostra": {
+      "id": "europe_pmc_seguranca_amostra",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22patient-facing%22+OR+TITLE_ABS%3A%22clinical+AI%22+OR+TITLE_ABS%3Apatient+OR+TITLE_ABS%3Ahealthcare%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational+OR+TITLE_ABS%3A%22virtual+assistant%22%29+AND+%28TITLE_ABS%3A%22red+teaming%22+OR+TITLE_ABS%3A%22safety+evaluation%22+OR+TITLE_ABS%3Aguardrails+OR+TITLE_ABS%3Aescalation%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&format=json&pageSize=10&resultType=core&cursorMark=%2A",
+      "utc": "2026-12-04T01:18:00.800074+00:00",
+      "http": 200,
+      "total": 58,
+      "items": [
+        {
+          "id": "43038519",
+          "doi": "10.2196/101912",
+          "title": "Red Teaming a Patient-Facing Clinical AI Platform: 2-Phase Prospective Study.",
+          "type": [
+            "research-article",
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "43064363",
+          "doi": "10.1055/a-2997-3338",
+          "title": "Adversarial Safety Evaluation of a Parent-Facing, EHR-Integrated Chatbot in the Pediatric Intensive Care Unit: A Red-Teaming Study.",
+          "type": [
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "42224752",
+          "doi": "10.1016/j.ijmedinf.2026.106513",
+          "title": "Safety guardrails in patient-facing large language model systems for chronic disease self-management: a realist review.",
+          "type": [
+            "Review",
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "41917231",
+          "doi": "10.1038/s41598-026-45719-3",
+          "title": "Toward trustworthy chatbots: a protocol for red teaming for health related conversations.",
+          "type": [
+            "research-article",
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "41301175",
+          "doi": "10.3390/bioengineering12111219",
+          "title": "The Development and Evaluation of a Retrieval-Augmented Generation Large Language Model Virtual Assistant for Postoperative Instructions.",
+          "type": [
+            "research-article",
+            "Journal Article"
+          ],
+          "year": "2025"
+        },
+        {
+          "id": "PPR1270755",
+          "doi": "10.64898/2025.12.15.25342297",
+          "title": "Toward Trustworthy Chatbots: A Protocol for Red Teaming for Health Related Conversations",
+          "type": [
+            "Preprint"
+          ],
+          "year": "2025"
+        },
+        {
+          "id": "42853564",
+          "doi": "10.2196/106118",
+          "title": "Human-in-the-Loop Suicide Risk Detection and Clinical Escalation in a Generative AI Mental Health Chatbot: Prospective Implementation Study.",
+          "type": [
+            "research-article",
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "43115771",
+          "doi": "10.3389/fdgth.2026.1968621",
+          "title": "Voice-first generative artificial intelligence in healthcare requires end-to-end patient-safety validation.",
+          "type": [
+            "brief-report",
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "42849682",
+          "doi": "10.1016/j.jbi.2026.105108",
+          "title": "LongCAF: A longitudinal context-constructive agentic framework for LLM-supported hypertension self-management.",
+          "type": [
+            "Journal Article"
+          ],
+          "year": "2026"
+        },
+        {
+          "id": "42896174",
+          "doi": "10.2196/105599",
+          "title": "Mapping Technologies, Support Functions, Evaluation Outcomes, and Safety Governance Related to Conversational AI Agents for Psychological Support of Patients With Cancer: Scoping Review.",
+          "type": [
+            "Scoping Review",
+            "review-article",
+            "Journal Article"
+          ],
+          "year": "2026"
+        }
+      ]
+    },
+    "openalex_seguros_avaliacao_amostra": {
+      "id": "openalex_seguros_avaliacao_amostra",
+      "url": "https://api.openalex.org/works?per_page=10&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28insurance+OR+insurer+OR+underwriting+OR+insurtech%29+AND+%28evaluation+OR+validation+OR+%22human+fallback%22+OR+%22human-agent+access%22+OR+%22policy+recommendation%22+OR+%22claims+processing%22%29",
+      "utc": "2026-12-04T01:18:46.185117+00:00",
+      "http": 200,
+      "total": 301,
+      "items": [
+        {
+          "id": "https://openalex.org/W3124647159",
+          "doi": "10.2139/ssrn.3561871",
+          "title": "Insurance Claim Processing Using RPA Along With Chatbot",
+          "type": "preprint",
+          "year": 2020,
+          "ref": 0
+        },
+        {
+          "id": "https://openalex.org/W3013149106",
+          "doi": "10.1016/j.knosys.2020.105810",
+          "title": "IntelliBot: A Dialogue-based chatbot for the insurance industry",
+          "type": "article",
+          "year": 2020,
+          "ref": 53
+        },
+        {
+          "id": "https://openalex.org/W7167519432",
+          "doi": "10.15544/mts.2026.19",
+          "title": "VALIDATED INSTRUMENT FOR INSURANCE CHATBOT ACCEPTANCE",
+          "type": "article",
+          "year": 2026,
+          "ref": 16
+        },
+        {
+          "id": "https://openalex.org/W7130509951",
+          "doi": "10.1108/ijbm-03-2025-0225",
+          "title": "Insurance chatbot adoption and continued usage in emerging markets: impact of human-agent access",
+          "type": "article",
+          "year": 2026,
+          "ref": 89
+        },
+        {
+          "id": "https://openalex.org/W4389686744",
+          "doi": "10.26360/2023_6",
+          "title": "Evaluación de los robots conversacionales en la comunicación asegurado-asegurador en el mercado español con un modelo de aceptación tecnológica",
+          "type": "article",
+          "year": 2023,
+          "ref": 70
+        },
+        {
+          "id": "https://openalex.org/W4413339331",
+          "doi": "10.70619/vol5iss6pp44-55",
+          "title": "Proposing a Unified Framework for Evaluating Chatbot Efficiency in Banking and Insurance Industries",
+          "type": "article",
+          "year": 2025,
+          "ref": 10
+        },
+        {
+          "id": "https://openalex.org/W4408840890",
+          "doi": "10.52783/jisem.v10i23s.3676",
+          "title": "The Impact of Chatbot Technology in the Auto Insurance Industry",
+          "type": "article",
+          "year": 2025,
+          "ref": 10
+        },
+        {
+          "id": "https://openalex.org/W7216380171",
+          "doi": "10.69968/ijisem.2026v5i413-20",
+          "title": "The Role of InsurTech in Transforming Corporate Insurance: A Review of Underwriting, Claims, and Customer Relationship Management Precisely if it's related to medical insurance",
+          "type": "article",
+          "year": 2026,
+          "ref": 20
+        },
+        {
+          "id": "https://openalex.org/W7125515633",
+          "doi": "10.1109/cars67163.2025.11337241",
+          "title": "Introducing Axlerod: An LLM-Based Chatbot for Assisting Independent Insurance Agents",
+          "type": "conference-paper",
+          "year": 2025,
+          "ref": 25
+        },
+        {
+          "id": "https://openalex.org/W4407154590",
+          "doi": "10.32628/cseit251112152",
+          "title": "Exploring Java for AI-Powered Chatbots in the Insurance Industry",
+          "type": "article",
+          "year": 2025,
+          "ref": 5
+        }
+      ]
+    },
+    "cite_banca_metadata": {
+      "seed": "banca",
+      "direction": "metadata",
+      "url": "https://api.openalex.org/works/W7224995067?select=id,referenced_works",
+      "utc": "2026-12-04T01:18:48.531684+00:00",
+      "ref_ids": [
+        "https://openalex.org/W1767272795",
+        "https://openalex.org/W2084310557",
+        "https://openalex.org/W2784980491",
+        "https://openalex.org/W2897042519",
+        "https://openalex.org/W2955530326",
+        "https://openalex.org/W2972352467",
+        "https://openalex.org/W2972362083",
+        "https://openalex.org/W2974817986",
+        "https://openalex.org/W2985543011",
+        "https://openalex.org/W3088815947",
+        "https://openalex.org/W3118615836",
+        "https://openalex.org/W3158943983",
+        "https://openalex.org/W3184003041",
+        "https://openalex.org/W3200146695",
+        "https://openalex.org/W3202715195",
+        "https://openalex.org/W4224250711",
+        "https://openalex.org/W4231586238",
+        "https://openalex.org/W4304891180",
+        "https://openalex.org/W4319661244",
+        "https://openalex.org/W4376958471",
+        "https://openalex.org/W4380758004",
+        "https://openalex.org/W4384157247",
+        "https://openalex.org/W4389104622",
+        "https://openalex.org/W4390556888",
+        "https://openalex.org/W4391843890",
+        "https://openalex.org/W4391924277",
+        "https://openalex.org/W4392251927",
+        "https://openalex.org/W4400439290",
+        "https://openalex.org/W4400849205",
+        "https://openalex.org/W4400992089",
+        "https://openalex.org/W4401042955",
+        "https://openalex.org/W4401245461",
+        "https://openalex.org/W4401643074",
+        "https://openalex.org/W4402114648",
+        "https://openalex.org/W4402742784",
+        "https://openalex.org/W4403537367",
+        "https://openalex.org/W4403680822",
+        "https://openalex.org/W4403995281",
+        "https://openalex.org/W4404534210",
+        "https://openalex.org/W4405561712",
+        "https://openalex.org/W4405833746",
+        "https://openalex.org/W4406376113",
+        "https://openalex.org/W4406926331",
+        "https://openalex.org/W4407243994",
+        "https://openalex.org/W4408298640",
+        "https://openalex.org/W4408555120",
+        "https://openalex.org/W4409177548",
+        "https://openalex.org/W4409736262",
+        "https://openalex.org/W4409750007",
+        "https://openalex.org/W4411541902",
+        "https://openalex.org/W4411922298",
+        "https://openalex.org/W4415653669",
+        "https://openalex.org/W4417334604",
+        "https://openalex.org/W6960379519",
+        "https://openalex.org/W7133195385",
+        "https://openalex.org/W7138000790",
+        "https://openalex.org/W7140565996",
+        "https://openalex.org/W7161284293"
+      ]
+    },
+    "citacao_check_openalex_nucleo": {
+      "id": "citacao_check_openalex_nucleo",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1109%2Ficic3s72305.2026.11737288%7C10.1016%2Fj.knosys.2020.105810&search.title_and_abstract=%28LLM+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+ChatGPT+OR+GPT-4%29+AND+%28chatbot+OR+chatbots+OR+%22conversational+AI%22+OR+%22conversational+agent%22+OR+%22conversational+agents%22+OR+%22virtual+assistant%22+OR+%22virtual+assistants%22%29+AND+%28governance+OR+oversight+OR+audit+OR+auditing+OR+accountability+OR+monitoring+OR+escalation+OR+guardrails+OR+%22safety+evaluation%22+OR+%22red+teaming%22+OR+%22human+review%22+OR+%22human-in-the-loop%22%29",
+      "utc": "2026-12-04T01:19:44.957543+00:00",
+      "http": 200,
+      "total": 0,
+      "items": []
+    },
+    "openalex_seguros_avaliacao_refinada_controles": {
+      "id": "openalex_seguros_avaliacao_refinada_controles",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788&search.title_and_abstract=%28chatbot+OR+chatbots+OR+conversational+OR+%22virtual+assistant%22+OR+%22question+answering%22+OR+%22AI+assistant%22%29+AND+%28insurance+OR+insurer+OR+underwriting+OR+insurtech%29+AND+%28evaluation+OR+validation+OR+%22human+fallback%22+OR+%22human-agent+access%22+OR+%22policy+recommendation%22+OR+%22claims+processing%22%29+AND+%28RAG+OR+%22retrieval-augmented+generation%22+OR+%22retrieval+augmented+generation%22+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+%22generative+AI%22+OR+GenAI+OR+LLM+OR+LLMs+OR+ChatGPT+OR+GPT%29",
+      "utc": "2026-12-04T01:19:32.524622+00:00",
+      "http": 200,
+      "total": 2,
+      "items": [
+        {
+          "id": "https://openalex.org/W4416979063",
+          "doi": "10.1038/s41598-025-31038-6",
+          "title": "A multi module a.i. system for intelligent health insurance support using retrieval augmented generation",
+          "type": "article",
+          "year": 2025,
+          "ref": 12
+        },
+        {
+          "id": "https://openalex.org/W7161387884",
+          "doi": "10.1016/j.simpa.2026.100844",
+          "title": "InsuranceRAG: A multi-module retrieval-augmented AI system for intelligent insurance assistance",
+          "type": "article",
+          "year": 2026,
+          "ref": 10
+        }
+      ]
+    },
+    "indexacao": {
+      "id": "indexacao",
+      "url": "https://api.openalex.org/works?per_page=12&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Cdoi%3A10.1057%2Fs41261-026-00371-9%7C10.1057%2Fs41261-026-00320-6%7C10.1016%2Fj.frl.2026.110440%7C10.1038%2Fs41598-025-31038-6%7C10.1016%2Fj.simpa.2026.100844%7C10.1108%2Fijbm-03-2025-0225%7C10.1109%2Faccess.2025.3635530%7C10.1108%2Ftg-04-2026-0204%7C10.1016%2Fj.giq.2024.101985%7C10.18653%2Fv1%2F2025.emnlp-main.1788",
+      "utc": "2026-12-04T01:18:00.798916+00:00",
+      "http": 200,
+      "total": 10,
+      "items": [
+        {
+          "id": "https://openalex.org/W7140565996",
+          "doi": "10.1057/s41261-026-00320-6",
+          "title": "Algorithmic governance in banking: a comparative analysis of risk-based and accountability-oriented oversight",
+          "type": "article",
+          "year": 2026,
+          "ref": 5
+        },
+        {
+          "id": "https://openalex.org/W4404946515",
+          "doi": "10.1016/j.giq.2024.101985",
+          "title": "Public value positions and design preferences toward AI-based chatbots in e-government. Evidence from a conjoint experiment with citizens and municipal front desk officers",
+          "type": "article",
+          "year": 2024,
+          "ref": 54
+        },
+        {
+          "id": "https://openalex.org/W7224995067",
+          "doi": "10.1057/s41261-026-00371-9",
+          "title": "Bridging the AI governance gap: systematic weaknesses and targeted solutions in financial model risk management",
+          "type": "article",
+          "year": 2026,
+          "ref": 58
+        },
+        {
+          "id": "https://openalex.org/W7166819280",
+          "doi": "10.1016/j.frl.2026.110440",
+          "title": "Large Language models for banking supervision: reliability evidence from European systemic banks",
+          "type": "article",
+          "year": 2026,
+          "ref": 11
+        },
+        {
+          "id": "https://openalex.org/W4416429151",
+          "doi": "10.1109/access.2025.3635530",
+          "title": "Expert Multi-Agent Conversational System Using Retrieval-Augmented Generation and Dynamic Text-to-SQL for Government Transparency",
+          "type": "article",
+          "year": 2025,
+          "ref": 62
+        },
+        {
+          "id": "https://openalex.org/W4416979063",
+          "doi": "10.1038/s41598-025-31038-6",
+          "title": "A multi module a.i. system for intelligent health insurance support using retrieval augmented generation",
+          "type": "article",
+          "year": 2025,
+          "ref": 12
+        },
+        {
+          "id": "https://openalex.org/W4416035148",
+          "doi": "10.18653/v1/2025.emnlp-main.1788",
+          "title": "Not Your Typical Government Tipline: LLM-Assisted Routing of Environmental Protection Agency Citizen Tips",
+          "type": "conference-paper",
+          "year": 2025,
+          "ref": 25
+        },
+        {
+          "id": "https://openalex.org/W7130509951",
+          "doi": "10.1108/ijbm-03-2025-0225",
+          "title": "Insurance chatbot adoption and continued usage in emerging markets: impact of human-agent access",
+          "type": "article",
+          "year": 2026,
+          "ref": 89
+        },
+        {
+          "id": "https://openalex.org/W7161387884",
+          "doi": "10.1016/j.simpa.2026.100844",
+          "title": "InsuranceRAG: A multi-module retrieval-augmented AI system for intelligent insurance assistance",
+          "type": "article",
+          "year": 2026,
+          "ref": 10
+        },
+        {
+          "id": "https://openalex.org/W7239374185",
+          "doi": "10.1108/tg-04-2026-0204",
+          "title": "Multidimensional capability-based assessment framework for government chatbots",
+          "type": "article",
+          "year": 2026,
+          "ref": 41
+        }
+      ]
+    },
+    "cite_banca_referencias": {
+      "seed": "banca",
+      "direction": "referencias",
+      "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Copenalex_id%3AW1767272795%7CW2084310557%7CW2784980491%7CW2897042519%7CW2955530326%7CW2972352467&per_page=6&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "utc": "2026-12-04T01:18:53.935646+00:00",
+      "reported_total": 0,
+      "items": []
+    },
+    "citacoes_financas": {
+      "id": "citacoes_financas",
+      "url": "https://api.openalex.org/works?per_page=6&select=id%2Cdoi%2Ctitle%2Ctype%2Cpublication_year%2Cabstract_inverted_index%2Creferenced_works&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03%2Ccites%3AW7224995067",
+      "utc": "2026-12-04T01:19:05.812827+00:00",
+      "http": 200,
+      "total": 2,
+      "items": [
+        {
+          "id": "https://openalex.org/W7225736076",
+          "doi": "10.1057/s41261-026-00375-5",
+          "title": "From risk taxonomies to risk convergence: a framework for financial resilience in an age of interdependence",
+          "type": "editorial",
+          "year": 2026,
+          "ref": 13
+        },
+        {
+          "id": "https://openalex.org/W7239381476",
+          "doi": "10.3389/frai.2026.1994848",
+          "title": "Strategic leadership in AI-assisted banking decisions: a conceptual framework for critical evaluation and accountability",
+          "type": "article",
+          "year": 2026,
+          "ref": 41
+        }
+      ]
+    }
+  }
+}

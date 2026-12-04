@@ -6,7 +6,7 @@
 "05","Referências e citações","planejado","Uma geração nas duas direções; parâmetros planejados no anexo. Registrar sementes, fontes, datas e retornos reais após execução.","https://doi.org/10.1186/s13643-020-01542-z"
 "06","Contato com terceiros","não utilizado","Nenhum contato foi utilizado para a busca. Não confundir consulta a metadados com contato a autores.","https://doi.org/10.1186/s13643-020-01542-z"
 "07","Métodos adicionais","documentado quanto à estratégia","Comparadores, descoberta contextual e pilotos separados da busca formal; não contam automaticamente.","https://doi.org/10.1186/s13643-020-01542-z"
-"08","Expressões integrais","documentado para bases; execução formal pendente","03_strings_busca.json contém oito rotas; log formal e rastreamento de citações ainda não executados.","https://doi.org/10.1186/s13643-020-01542-z"
+"08","Expressões integrais","documentado para bases; execução formal pendente","03_strings_busca.json contém oito rotas originais e quatro da emenda A03; log formal e rastreamento de citações ainda não executados.","https://doi.org/10.1186/s13643-020-01542-z"
 "09","Limites da busca","documentado","Janela de publicação; sem filtro de idioma ou desenho na consulta. DOAJ tem data confirmada na etapa de elegibilidade.","https://doi.org/10.1186/s13643-020-01542-z"
 "10","Filtros de busca publicados","não utilizado","Nenhum filtro metodológico publicado adotado; blocos são originais e distintos da data.","https://doi.org/10.1186/s13643-020-01542-z"
 "11","Estratégias de trabalhos anteriores","documentado","Não se reutilizaram strings de outra revisão. O novo ciclo preservou a calibração e não reaproveita contagens antigas.","https://doi.org/10.1186/s13643-020-01542-z"
