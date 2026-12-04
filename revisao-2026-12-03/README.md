@@ -2,7 +2,7 @@
 
 **Escopo:** governança de sistemas conversacionais com LLM em ambientes regulados.  
 **Método:** revisão sistemática da literatura. O CGCF é uma possível saída da síntese, não um resultado assumido.  
-**Estado:** Etapa 01 documentada (23/24); Etapa 02 versionada como proposta (33/37); consulta exploratória preservada; busca formal não iniciada nesta reorganização. A apreciação dos orientadores não foi solicitada neste momento.
+**Estado:** Etapa 01 documentada (23/24); Etapa 02 v1.1-proposta (33/37; decisões de Yago incorporadas); consulta exploratória preservada; busca formal não iniciada nesta reorganização. A apreciação dos orientadores não foi solicitada neste momento.
 
 ## Navegar
 

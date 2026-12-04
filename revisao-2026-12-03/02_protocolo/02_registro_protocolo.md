@@ -5,26 +5,26 @@
 | Campo | Valor |
 |---|---|
 | Identificador interno | CGCF-RSL-2026-E02 |
-| Versão editorial | 1.0-proposta |
+| Versão editorial | 1.1-proposta |
 | Data de referência | 03/12/2026, horário de Brasília, ciclo aberto nesse dia |
 | Arquivo versionado | [Protocolo de trabalho](02_protocolo_rsl_v1.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
 | Registro formal externo | Não realizado; sem URL, número ou DOI |
 | Revisão docente | Pendente, sem contato nesta etapa |
 | Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
-| Responsabilidade | Yago coordena o processo; garantidor, contatos, financiadores e equipe executora a ratificar antes do registro |
+| Responsabilidade | Yago coordena o processo; Yago é o único revisor que decide inclusões/exclusões; os demais validam posteriormente. Contato, garantidor formal e declarações dos coautores a ratificar |
 
 ## R2. Preparação para registro prospectivo
 
 Rota preferida: [OSF, template Generalized Systematic Review](https://help.osf.io/article/330-welcome-to-registrations). A escolha do template não corresponde a depósito, pré-registro ou publicação em OSF. Um commit do GitHub versiona o trabalho; não substitui por si um registro formal.
 
-Antes do depósito, fixar redação, elegibilidade, revisores, financiadores/conflitos, arquivos e fontes acessíveis; concordar com visibilidade ou embargo e confirmar as autorizações aplicáveis. Registrar de forma transparente que o estudo é novo ciclo metodológico após uma revisão anterior e um piloto conhecido; não retroagir datas. Depois de aprovação e autorização expressas, gerar snapshot, conferir todos os arquivos públicos, registrar link estável, identificador, data/hora real, commit e eventuais condições de embargo. Não usar conta, nome ou aceite dos orientadores sem autorização confirmada.
+Antes do depósito, fixar redação, elegibilidade, declarações dos coautores, arquivos e fontes abertas verificadas; concordar com visibilidade ou embargo e confirmar as autorizações aplicáveis. Registrar de forma transparente que o estudo é novo ciclo metodológico após uma revisão anterior e um piloto conhecido; não retroagir datas. Depois de aprovação e autorização expressas, gerar snapshot, conferir todos os arquivos públicos, registrar link estável, identificador, data/hora real, commit e eventuais condições de embargo. Não usar conta, nome ou aceite dos orientadores sem autorização confirmada.
 
 ## R3. Controle de mudanças e portões
 
 - **Antes do congelamento:** alterações são propostas, identificadas no [log](02_registro_alteracoes.csv); não tratar rascunho como baseline prospectiva.
 - **Depois do congelamento:** cada emenda registra versão anterior/nova, campo alterado, motivo, data, quem deliberou, estado da coleta/seleção, possibilidade de viés e ação sobre dados já processados. Mudança após acesso aos resultados é desvio ou emenda pós-observação, rotulada e analisada, não regra original. Não sobrescrever snapshots.
-- **Portão de validação:** apreciação do P0 e das Etapas 01–02 ainda aberta. Definir equipe e desenho efetivos, assinar as declarações, validar fontes e a regra de triagem. Preparar traduções das buscas e seu teste sem fazer passar preparação por execução. Nenhum contato com os orientadores foi feito nesta tarefa.
+- **Portão de validação:** apreciação do P0 e das Etapas 01–02 ainda aberta. O desenho de revisão única foi definido por Yago. Confirmar declarações dos coautores e validar as rotas de busca aberta. Preparar traduções das buscas e seu teste sem fazer passar preparação por execução. Nenhum contato com os orientadores foi feito nesta tarefa.
 - **Aceite técnico:** o pacote explica como repetir o procedimento e onde localizar cada insumo/decisão. **Aceite científico/administrativo:** não concluído enquanto versão não congelada, declarações não ratificadas, depósito não realizado e apreciação pendente.
 
 ## R4. Checklist operacional (37 pontos na ordem de trabalho)
@@ -47,9 +47,9 @@ Antes do depósito, fixar redação, elegibilidade, revisores, financiadores/con
 | 14 | Tratar revisões secundárias | Documentado | Protocolo §3 |
 | 15 | Regrar versões e relatos | Documentado | Protocolo §§3, 5; FL-01 |
 | 16 | Identificar retrações e correções | Documentado | Protocolo §3; CE-04 |
-| 17 | Definir fontes previstas | Documentado; acesso formal a confirmar | Protocolo §4 |
+| 17 | Definir fontes previstas | Somente fontes públicas; verificar exportação e cobertura | Protocolo §4 |
 | 18 | Definir a triagem | Documentado | Protocolo §5 |
-| 19 | Prever número e papéis de revisores | Documentado como desenho preferido e contingências; equipe a confirmar | Protocolo §§1, 5 |
+| 19 | Prever número e papéis de revisores | Definido: Yago decide; coautores validam o método | Protocolo §§1, 5 |
 | 20 | Regrar dúvidas e conflitos | Documentado | Protocolo §5; FL-03 |
 | 21 | Avaliar textos completos | Documentado | Protocolo §5 |
 | 22 | Tratar textos indisponíveis | Documentado | Protocolo §5; FL-02 |
@@ -65,7 +65,7 @@ Antes do depósito, fixar redação, elegibilidade, revisores, financiadores/con
 | 32 | Documentar IA e automação | Documentado | Política de IA I1–I2 |
 | 33 | Definir armazenamento e versões | Documentado | Plano de dados D1–D3 |
 | 34 | Regrar alterações | Documentado | R3 e CSV de alterações |
-| 35 | Declarar financiamento e conflitos | Pendente de confirmação dos autores | Protocolo §1 |
+| 35 | Declarar financiamento e conflitos | Yago declara ausência de financiamento, apoio e conflitos; coautores pendentes | Protocolo §1 |
 | 36 | Registrar ou depositar o protocolo | Pendente: Git não equivale a registro formal | R2 |
 | 37 | Validar com os orientadores | Pendente; contato adiado | R3 |
 

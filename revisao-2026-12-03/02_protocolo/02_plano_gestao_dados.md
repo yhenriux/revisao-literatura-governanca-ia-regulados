@@ -14,7 +14,7 @@ A coordenação confirma responsáveis, permissões mínimas, locais principal e
 | `ocorrencias` | occurrence_id, query_id, position/source_id, metadados brutos, hash e referência ao export. |
 | `relatos` e `dedup_links` | report_id, DOI/PMID/outros, chaves; occurrence_id → report_id, regra automática/manual, decisão, data e versão do script. |
 | `estudos` e `study_reports` | study_id, report_id, relação entre versões, identidade do estudo, desenho, setor, estágio, relatório principal e justificativa. |
-| `triagem` | screening_id, report_id, etapa, reviewer_id, decisão, código, justificativa, data; decisões pré-consenso separadas da decisão adjudicada. |
+| `triagem` | screening_id, report_id, etapa, reviewer_id, decisão, código, justificativa, data; sugestões automáticas separadas da decisão humana, com histórico de rechecagem. |
 | `textos` e `integridade` | report_id, tentativas/datas, versão, licença, localizador controlado, hash, idioma, status de correção/retração e fonte. |
 | `extracao`, `qualidade` e `codificacao` | study_id/report_id, excerpt_id/localizador, context_id, outcome_id, variáveis do formulário, instrumento/versão, código/tema/RQ e responsável. |
 | `sintese` e `mudancas` | claim_id, evidências associadas, tipo de inferência e confiança; change_id, versão anterior/nova, justificativa, escopo, impacto, aprovação e data. |
@@ -27,4 +27,4 @@ Armazenar CSV UTF-8 com vírgula, aspas duplas, cabeçalho e valores ausentes ex
 2. Relatos não obtidos não estão no conjunto avaliado em texto completo; exclusões de texto integral têm um motivo principal; somas saem do conjunto de linhas, com testes e denominadores explícitos.
 3. Cada registro de extração aponta para a versão do relato e cada afirmação para evidência ou para seu rótulo de hipótese. Afirmações de duas rotas que usam o mesmo estudo não inflacionam a contagem.
 4. Manifesto público com arquivos redistribuíveis, checksums, data, licença aplicável e instrução de acesso ao material não reenviável. Não assinar autorização pela instituição ou pelo titular se ela não existir.
-5. Uma pessoa que não gerou a rodada deve poder, com acesso permitido, reproduzir importação, agrupamentos, contagens e tabelas. Na ausência de verificador independente, registrar a limitação e o teste técnico efetivamente realizado.
+5. Conferir importação, agrupamentos, contagens e tabelas com testes documentados. A eventual validação por outra pessoa é controle de reprodução, não dupla seleção.

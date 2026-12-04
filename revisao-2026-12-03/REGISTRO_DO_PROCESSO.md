@@ -13,6 +13,8 @@
 
 | 2026-12-03 BRT | Etapa 02: protocolo prospectivo | Oito entregáveis e 33/37 pontos documentados na [proposta v1](02_protocolo/02_registro_protocolo.md). Sem depósito externo, aprovação docente ou busca formal. |
 
+| 2026-12-03 BRT | Etapa 02 v1.1: decisões do responsável | Yago decide toda seleção, orientadores apenas validam posteriormente, e a busca usa fontes abertas sem acesso institucional. Recorte ratificado; declaração individual registrada. Ver [alterações](02_protocolo/02_registro_alteracoes.csv). |
+
 ## Regras de decisão
 
 1. A busca formal, a seleção, a extração e a síntese deverão ser documentadas em arquivos próprios. Não reutilizar contagens antigas ou amostras de piloto como inclusões.
