@@ -5,9 +5,8 @@
 | Campo | Valor |
 |---|---|
 | Identificador interno | CGCF-RSL-2026-E02 |
-| Versão editorial | 1.1-proposta |
 | Data de referência | 03/12/2026, horário de Brasília, ciclo aberto nesse dia |
-| Arquivo versionado | [Protocolo de trabalho](02_protocolo_rsl_v1.md) |
+| Documento de referência | [Protocolo da revisão](02_protocolo_rsl.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
 | Registro formal externo | Não realizado; sem URL, número ou DOI |
 | Revisão docente | Pendente, sem contato nesta etapa |
@@ -16,22 +15,22 @@
 
 ## R2. Preparação para registro prospectivo
 
-Rota preferida: [OSF, template Generalized Systematic Review](https://help.osf.io/article/330-welcome-to-registrations). A escolha do template não corresponde a depósito, pré-registro ou publicação em OSF. Um commit do GitHub versiona o trabalho; não substitui por si um registro formal.
+Rota preferida: [OSF, template Generalized Systematic Review](https://help.osf.io/article/330-welcome-to-registrations). A escolha do template não corresponde a depósito, pré-registro ou publicação em OSF. O histórico Git documenta o trabalho no mesmo arquivo; um commit não substitui o registro formal.
 
 Antes do depósito, fixar redação, elegibilidade, declarações dos coautores, arquivos e fontes abertas verificadas; concordar com visibilidade ou embargo e confirmar as autorizações aplicáveis. Registrar de forma transparente que o estudo é novo ciclo metodológico após uma revisão anterior e um piloto conhecido; não retroagir datas. Depois de aprovação e autorização expressas, gerar snapshot, conferir todos os arquivos públicos, registrar link estável, identificador, data/hora real, commit e eventuais condições de embargo. Não usar conta, nome ou aceite dos orientadores sem autorização confirmada.
 
 ## R3. Controle de mudanças e portões
 
-- **Antes do congelamento:** alterações são propostas, identificadas no [log](02_registro_alteracoes.csv); não tratar rascunho como baseline prospectiva.
-- **Depois do congelamento:** cada emenda registra versão anterior/nova, campo alterado, motivo, data, quem deliberou, estado da coleta/seleção, possibilidade de viés e ação sobre dados já processados. Mudança após acesso aos resultados é desvio ou emenda pós-observação, rotulada e analisada, não regra original. Não sobrescrever snapshots.
+- **Antes do congelamento:** atualizar o protocolo diretamente, sem criar cópias numeradas. Registrar decisões metodológicas relevantes no [log](02_registro_alteracoes.csv).
+- **Depois do congelamento:** cada emenda registra commits de referência antes/depois, campo alterado, motivo, data, quem deliberou, estado da coleta/seleção, possibilidade de viés e ação sobre dados já processados. Mudança após acesso aos resultados é desvio ou emenda pós-observação, rotulada e analisada, não regra original. Não sobrescrever snapshots.
 - **Portão de validação:** apreciação do P0 e das Etapas 01–02 ainda aberta. O desenho de revisão única foi definido por Yago. Confirmar declarações dos coautores e validar as rotas de busca aberta. Preparar traduções das buscas e seu teste sem fazer passar preparação por execução. Nenhum contato com os orientadores foi feito nesta tarefa.
-- **Aceite técnico:** o pacote explica como repetir o procedimento e onde localizar cada insumo/decisão. **Aceite científico/administrativo:** não concluído enquanto versão não congelada, declarações não ratificadas, depósito não realizado e apreciação pendente.
+- **Aceite técnico:** o pacote explica como repetir o procedimento e onde localizar cada insumo/decisão. **Aceite científico/administrativo:** não concluído enquanto o protocolo não estiver fixado para execução formal, declarações não ratificadas, depósito não realizado e apreciação pendente.
 
 ## R4. Checklist operacional (37 pontos na ordem de trabalho)
 
 | # | Verificação | Estado | Onde |
 |---|---|---|---|
-| 01 | Definir versão oficial | Parcial: proposta versionada, não congelada | Protocolo, cabeçalho |
+| 01 | Definir e fixar o protocolo de execução | Parcial: documento único definido, ainda não fixado para busca formal | Protocolo, cabeçalho |
 | 02 | Identificar autores, instituições e responsabilidades | Documentado como proposta | Protocolo §1 |
 | 03 | Registrar histórico | Documentado | Protocolo §2 |
 | 04 | Declarar reconstrução metodológica | Documentado | Protocolo §2 |

@@ -1,6 +1,6 @@
 # Etapa 01 — Objetivos e questões de pesquisa
 
-**Versão 0.1 · 2026-12-03 · Proposta para validação.** Correspondência principal: PRISMA 2020, item 4. Este documento preserva a numeração RQ1–RQ6 solicitada e torna cada pergunta operacional.
+**2026-12-03 · Proposta para validação.** Correspondência principal: PRISMA 2020, item 4. Este documento preserva a numeração RQ1–RQ6 solicitada e torna cada pergunta operacional.
 
 ## Estrutura de formulação
 

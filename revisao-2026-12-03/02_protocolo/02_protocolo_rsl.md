@@ -1,8 +1,8 @@
-# Protocolo v1 da revisão sistemática de governança conversacional com LLMs
+# Protocolo da revisão sistemática de governança conversacional com LLMs
 
-**Versão:** 1.1-proposta, ciclo iniciado em 03/12/2026 (America/Sao_Paulo).  
+**Ciclo iniciado em:** 03/12/2026 (America/Sao_Paulo).  
 **Identificador local:** CGCF-RSL-2026-E02.  
-**Estado:** proposta versionada; não aprovada, não registrada externamente e não em execução formal. A designação v1 no nome do arquivo identifica esta proposta, não um protocolo prospectivamente registrado.
+**Estado:** este é o protocolo único do processo e será usado na execução formal. A busca formal ainda não começou; a validação acadêmica e o registro externo ainda não ocorreram. Atualizar este arquivo diretamente, sem cópias numeradas. Registrar decisões metodológicas relevantes no [registro de alterações](02_registro_alteracoes.csv).
 
 ## §1. Equipe, contribuições previstas e declarações
 
@@ -21,7 +21,7 @@ O manuscrito histórico identifica Yago Henrique Andrade Almeida e António Manu
 
 A submissão anterior declarou 62 inclusões. A matriz preservada permite recontar 62 linhas classificadas como incluídas, não reconstruir a identificação, a deduplicação ou a elegibilidade. As discrepâncias 144/129 e 15/14 permanecem sem resolução por registro. Os registros primários faltantes não serão substituídos por inferência. A [fundamentação](../01_definicao_problema/01_definicao_problema.md) e o [piloto](../pilotos/2026-12-03/README.md) são atividades exploratórias já realizadas; ficam fora do novo fluxo formal.
 
-Esta reconstrução inicia um ciclo novo. Já estavam definidos de forma preliminar o objeto, as seis RQs, o marco temporal de 2020 e a distinção entre tipos de evidência. As regras abaixo são prospectivas **apenas para a execução formal futura**. A versão protocolada deverá declarar o histórico e a data efetiva da aprovação; nenhuma rodada anterior será retrospectivamente registrada como prospectiva.
+Esta reconstrução inicia um ciclo novo. Já estavam definidos de forma preliminar o objeto, as seis RQs, o marco temporal de 2020 e a distinção entre tipos de evidência. As regras abaixo são prospectivas **apenas para a execução formal futura**. O registro formal deverá declarar o histórico e a data efetiva da aprovação; nenhuma rodada anterior será retrospectivamente registrada como prospectiva.
 
 **Objetivo:** identificar, comparar e sintetizar mecanismos de governança de sistemas conversacionais com LLM em ambientes regulados, qualificando a evidência de aplicabilidade, efetividade e limites. O [mapa RQ–objetivo–saída da Etapa 01](../01_definicao_problema/01_questoes_pesquisa.md) é normativo para esta proposta: mecanismos (RQ1); riscos e requisitos (RQ2); dimensões e contextos (RQ3); aplicabilidade e efetividade (RQ4); capacidades sustentadas (RQ5); lacunas e proposições (RQ6). O CGCF é uma saída possível, sem categorias ou quantidade de estudos impostas.
 
@@ -69,6 +69,6 @@ O filtro temporal final substitui a variável antes de rodar. Não exigir a pala
 
 O [plano de análise](02_plano_analise.md) define formulário, regras de qualidade por desenho, fenômenos, desfechos, síntese temática, condições para combinar medidas, tratamentos de heterogeneidade/ausência, sensibilidade, viés de relato e confiança. O [plano de dados](02_plano_gestao_dados.md) define custódia, dados públicos/privados e testes de integridade. A [política de IA](02_politica_uso_ia.md) proíbe decisão autônoma final ou evidência gerada. O [registro de alterações](02_registro_alteracoes.csv) distingue proposta, emenda aprovada e desvio pós-execução.
 
-Não iniciar busca formal sem congelar a versão, verificar as rotas de busca pública e documentar a validação aplicável; não declarar registro ou aprovação inexistentes. Usar depósito imutável quando autorizado e registrar data e URL/ID em [registro do protocolo](02_registro_protocolo.md). A [matriz de relato](02_prisma_p_checklist.csv) cobre PRISMA-P e a correspondência com os itens do PRISMA 2020 para esta etapa.
+Não iniciar busca formal sem fixar o protocolo em um commit de referência, verificar as rotas de busca pública e documentar a validação aplicável; não declarar registro ou aprovação inexistentes. Usar depósito imutável quando autorizado e registrar data e URL/ID em [registro do protocolo](02_registro_protocolo.md). A [matriz de relato](02_prisma_p_checklist.csv) cobre PRISMA-P e a correspondência com os itens do PRISMA 2020 para esta etapa.
 
 **Referências metodológicas:** [PRISMA-P 2015](https://doi.org/10.1186/2046-4053-4-1); [PRISMA 2020](https://www.prisma-statement.org/prisma-2020); [PRISMA-S](https://doi.org/10.1186/s13643-020-01542-z). Diretrizes de relato não substituem as decisões nem atestam a execução.

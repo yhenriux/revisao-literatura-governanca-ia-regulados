@@ -6,7 +6,7 @@ O GitHub público contém protocolo, versões, scripts, dicionário, sumários e
 
 A coordenação confirma responsáveis, permissões mínimas, locais principal e backup e política institucional de retenção antes da execução. Proposta de guarda: pelo menos cinco anos após publicação se a política institucional/licença permitir; a política aplicável prevalece. Executar backup após cada marco e restauração de teste antes de congelar o corpus. Dados brutos são imutáveis; cada transformação gera artefato e manifesto novos, e pode ser repetida a partir do insumo permitido.
 
-## D2. Esquema mínimo versionado
+## D2. Esquema mínimo
 
 | Tabela canônica | Chave e campos obrigatórios |
 |---|---|
@@ -17,7 +17,7 @@ A coordenação confirma responsáveis, permissões mínimas, locais principal e
 | `triagem` | screening_id, report_id, etapa, reviewer_id, decisão, código, justificativa, data; sugestões automáticas separadas da decisão humana, com histórico de rechecagem. |
 | `textos` e `integridade` | report_id, tentativas/datas, versão, licença, localizador controlado, hash, idioma, status de correção/retração e fonte. |
 | `extracao`, `qualidade` e `codificacao` | study_id/report_id, excerpt_id/localizador, context_id, outcome_id, variáveis do formulário, instrumento/versão, código/tema/RQ e responsável. |
-| `sintese` e `mudancas` | claim_id, evidências associadas, tipo de inferência e confiança; change_id, versão anterior/nova, justificativa, escopo, impacto, aprovação e data. |
+| `sintese` e `mudancas` | claim_id, evidências associadas, tipo de inferência e confiança; change_id, commits de referência antes/depois, justificativa, escopo, impacto, aprovação e data. |
 
 Armazenar CSV UTF-8 com vírgula, aspas duplas, cabeçalho e valores ausentes explícitos; JSON preserva retorno bruto quando permitido. Identificadores são persistentes, não são números de linha e não devem codificar nomes de pessoas. Guardar versão dos scripts, dependências, configuração e registro de comandos sem tokens.
 

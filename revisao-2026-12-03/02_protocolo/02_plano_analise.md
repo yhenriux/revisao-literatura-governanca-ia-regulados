@@ -1,6 +1,6 @@
 # Plano de análise e síntese — Etapa 02
 
-Versão 1.1-proposta. Este plano estabelece regras; não declara que seleção, extração, avaliação ou síntese já ocorreram.
+Este plano estabelece regras; não declara que seleção, extração, avaliação ou síntese já ocorreram.
 
 ## A1. Instrumento de extração e controle
 

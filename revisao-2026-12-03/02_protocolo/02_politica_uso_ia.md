@@ -17,4 +17,4 @@ Guardar data/hora, etapa, ferramenta e versão/modelo quando verificável, escop
 
 **Controles de aceitação:** validar scripts com casos de teste, guardar execução, revisar toda decisão que afeta inclusão e cada excerto citado, documentar falhas e retirar resultados sem rastreabilidade. Para ajustes de triagem, inspecionar amostra de sugestões discordantes e falsos negativos antes de usar qualquer priorização. Manter os dados de avaliação humana separados das sugestões para não confundir desempenho da ferramenta com concordância entre revisores.
 
-**Declaração desta versão:** houve assistência de IA na organização e redação do protocolo e na identificação/checagem de fontes metodológicas. Esta etapa não fez seleção, extração ou codificação de um novo corpus. Atualizar a declaração depois do trabalho real, separando proposta de execução.
+**Declaração sobre o trabalho já realizado:** houve assistência de IA na organização e redação do protocolo e na identificação/checagem de fontes metodológicas. Esta etapa não fez seleção, extração ou codificação de um novo corpus. Atualizar a declaração depois do trabalho real, separando proposta de execução.

@@ -1,6 +1,6 @@
 # Etapa 01 — Delimitação e pressupostos de escopo
 
-**Versão 0.1 · 2026-12-03 · Proposta.** O protocolo da Etapa 02 converterá estas fronteiras em critérios formais, rotas de busca, filtros e razões de exclusão. Não há busca formal executada nesta etapa.
+**2026-12-03 · Proposta.** O protocolo da Etapa 02 converterá estas fronteiras em critérios formais, rotas de busca, filtros e razões de exclusão. Não há busca formal executada nesta etapa.
 
 ## Fronteiras operacionais
 

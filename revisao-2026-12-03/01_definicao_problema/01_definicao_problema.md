@@ -1,6 +1,6 @@
 # Etapa 01 — Definição e fundamentação do problema
 
-**Versão:** 0.1, 2026-12-03. **Estado:** proposta para apreciação; não é registro de aprovação. **PRISMA 2020:** item 3 (justificativa) e item 4 (objetivos/questões). O PRISMA orienta o relato, não substitui o desenho metodológico [S01].
+**Data:** 2026-12-03. **Estado:** proposta para apreciação; não é registro de aprovação. **PRISMA 2020:** item 3 (justificativa) e item 4 (objetivos/questões). O PRISMA orienta o relato, não substitui o desenho metodológico [S01].
 
 ## 1. Tema, objeto e problema
 
