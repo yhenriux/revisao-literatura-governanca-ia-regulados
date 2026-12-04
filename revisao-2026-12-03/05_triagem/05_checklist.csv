@@ -1,0 +1,25 @@
+item,verificacao,estado,evidencia
+1,Importar todos os registros únicos,verificado,5316 IDs conferidos contra o aceite da Etapa 04
+2,Verificar títulos e resumos,verificado,Inventário de completude e esquema pela mesma base
+3,Identificar registros sem resumo,verificado,515 ausentes e 33 também com alerta DOI
+4,Definir categorias,verificado,Quatro valores documentados no manual
+5,Construir formulário,verificado,Matriz completa e piloto cego preparados
+6,Construir instruções,verificado,Manual com CI CE TR e prioridades
+7,Selecionar amostra,verificado,30 relatos com semente preservada e estratos 10/10/10
+8,Executar triagem piloto,parcial,Passagem assistida feita; 0/30 decisões humanas
+9,Analisar erros e divergências,parcial,Riscos observados; comparação depende das decisões humanas
+10,Ajustar instruções,pendente,Somente após comparar o piloto
+11,Registrar eventuais alterações,condicional,Nenhuma alteração de critérios aprovada nesta abertura
+12,Aplicar critérios a todos registros,pendente,Decisão formal humana ainda não iniciada
+13,Avaliar cada relato,pendente,Marcadores léxicos não valem como juízo de relevância
+14,Registrar decisão individual,pendente,Zero decisões humanas
+15,Justificar exclusões,pendente,Propostas reservadas não contam
+16,Identificar potenciais,pendente,Propostas não são encaminhamento formal
+17,Encaminhar inconclusivos,pendente,Sem encaminhamentos formais
+18,Identificar responsáveis,preparado,Campo obrigatório no validador
+19,Registrar ferramentas,verificado,Método determinístico e leitura assistida documentados
+20,Validar exclusões propostas,pendente,Nenhuma exclusão sugerida recebeu validação humana
+21,Auditar consistência,parcial,Testes sintéticos e de integridade executados
+22,Revisar contradições,pendente,Sem decisões humanas para comparar
+23,Reconciliar triagem e encaminhamentos,preparado,Validador disponível; zero decisões formais
+24,Atualizar fluxo PRISMA,parcial,Estado inicial registrado; depois atualizar com decisões

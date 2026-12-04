@@ -13,6 +13,7 @@
 | [02 · Protocolo da revisão](02_protocolo/02_protocolo_rsl.md) | Protocolo, elegibilidade, análise, dados, IA, alterações e checklists | Enviado ao OSF; confirmação pública pendente |
 | [03 · Construção e validação da busca](03_coleta/README.md) | Consultas, inventário, estudos de referência, pilotos, PRISMA-S e scripts | Estratégia ampliada, validada e executada após o marco público no GitHub; atualização OSF pendente |
 | [04 · Identificação e deduplicação](04_identificacao/README.md) | Proveniência, verificação DOI, reconciliação e fluxo de identificação | Concluída e auditada; 7.437 ocorrências, 5.316 relatos únicos; triagem não iniciada |
+| [05 · Triagem de títulos e resumos](05_triagem/README.md) | Manual, calibração cega, auditoria e contagens | Base importada; 30 decisões piloto do pesquisador pendentes |
 | [Piloto de busca](pilotos/2026-12-03/README.md) | Consulta reproduzível, log e amostra; não usada nas contagens formais | Exploratório |
 | [Manuscrito revisado](artigo/manuscrito_revisado.md) | Texto em inglês alinhado às seis RQs; notas HOLD nos trechos sem evidência | Em trabalho, não submeter |
 | [Legado](../legado/README.md) | Snapshot integral da árvore anterior à reorganização | Somente referência |

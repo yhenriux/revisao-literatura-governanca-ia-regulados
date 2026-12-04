@@ -1,0 +1,27 @@
+{
+  "base_sha256": "4d1efae878f9720faa5a8f7df0264a0db47e127a4a3c1f8cebaa41556959ec94",
+  "contagens_etapa04_sha256": "35d055e8d4ae2fa8ad3b31912d08788fe1bb8ba0a91ccc4fe358fbdb048bb293",
+  "git_aceite": "ca99d97014141a4190b83c1a6b3eb7d204b4b565",
+  "registros": 5316,
+  "ids_unicos": 5316,
+  "sem_titulo": 3,
+  "sem_resumo": 515,
+  "alerta_doi": 575,
+  "resumo_ausente_e_alerta_doi": 33,
+  "regra": "S05-CAL-01",
+  "semente": "CGCF-S05-2026-12-03-CAL-01",
+  "estratos_populacao": {
+    "fronteira": 3349,
+    "provavel": 1790,
+    "improvavel": 177
+  },
+  "estratos_piloto": {
+    "fronteira": 10,
+    "provavel": 10,
+    "improvavel": 10
+  },
+  "piloto_sem_resumo": 2,
+  "piloto_alerta_doi": 2,
+  "execucao": "Marcadores lexicais determinísticos. IA auxiliou a preparar manual e código, não tomou decisões.",
+  "decisoes_humanas": 0
+}
