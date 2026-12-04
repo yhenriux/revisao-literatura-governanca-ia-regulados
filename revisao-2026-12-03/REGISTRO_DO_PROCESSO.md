@@ -11,6 +11,8 @@
 | 2026-12-03 | Revisão do texto | Ver [manuscrito de trabalho](artigo/manuscrito_revisado.md). Seis RQs, resultados estruturados, limites de inferência e marcações de evidência pendente. |
 | 2026-12-03 | Reorganização do repositório | Snapshot integral do conteúdo rastreado da árvore anterior em `legado/`. O histórico Git e branches anteriores são preservados. Base arquivada: `7ae134478841466895e1bb0171ecd6a866899fb9`; a árvore em `legado/` conserva o mesmo identificador Git `1aa79f929b3183165857e44ea2371656883ab015`. A Etapa 01 é incorporada do commit `9d7b8a6f2f4ffbea176ef5483173dee69a437899`. |
 
+| 2026-12-03 BRT | Etapa 02: protocolo prospectivo | Oito entregáveis e 33/37 pontos documentados na [proposta v1](02_protocolo/02_registro_protocolo.md). Sem depósito externo, aprovação docente ou busca formal. |
+
 ## Regras de decisão
 
 1. A busca formal, a seleção, a extração e a síntese deverão ser documentadas em arquivos próprios. Não reutilizar contagens antigas ou amostras de piloto como inclusões.

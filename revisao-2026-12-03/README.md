@@ -2,7 +2,7 @@
 
 **Escopo:** governança de sistemas conversacionais com LLM em ambientes regulados.  
 **Método:** revisão sistemática da literatura. O CGCF é uma possível saída da síntese, não um resultado assumido.  
-**Estado:** Etapa 01 documentada (23/24 itens); consulta exploratória preservada; busca formal não iniciada nesta reorganização. A apreciação dos orientadores não foi solicitada neste momento.
+**Estado:** Etapa 01 documentada (23/24); Etapa 02 versionada como proposta (33/37); consulta exploratória preservada; busca formal não iniciada nesta reorganização. A apreciação dos orientadores não foi solicitada neste momento.
 
 ## Navegar
 
@@ -10,6 +10,7 @@
 |---|---|---|
 | [Registro do processo](REGISTRO_DO_PROCESSO.md) | Linha do tempo, decisões, critérios de atualização e vínculo com o legado | Ativo |
 | [01 · Definição do problema](01_definicao_problema/01_relatorio_validacao.md) | Sete entregáveis, seis RQs, glossário, lacunas, comparadores e checklist | Documentação verificada; apreciação pendente |
+| [02 · Protocolo da revisão](02_protocolo/02_registro_protocolo.md) | Protocolo, elegibilidade, análise, dados, IA, alterações e checklists | Proposta versionada; sem registro formal ou validação docente |
 | [Piloto de busca](pilotos/2026-12-03/README.md) | Consulta reproduzível, log e amostra; não usada nas contagens formais | Exploratório |
 | [Manuscrito revisado](artigo/manuscrito_revisado.md) | Versão em inglês alinhada às seis RQs; notas HOLD nos trechos sem evidência | Em trabalho, não submeter |
 | [Legado](../legado/README.md) | Snapshot integral da árvore anterior à reorganização | Somente referência |
