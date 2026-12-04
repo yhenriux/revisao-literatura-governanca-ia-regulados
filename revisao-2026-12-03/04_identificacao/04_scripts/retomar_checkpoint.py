@@ -53,6 +53,25 @@ class Cache:
         if age>dt.timedelta(hours=8):
             raise RuntimeError("Recibo com mais de oito horas; preservar e reiniciar a rota.")
         return rec,b
+    def verify_pages(self, source):
+        from coletar import split_page
+        seen=set(); baseline=None
+        for f in sorted(self.p.glob("*.json")):
+            r=read(f);url=r.get("url","")
+            if "efetch.fcgi" in url:
+                continue
+            rec=self.get(url)
+            if rec is None:
+                continue
+            expected,rows,_=split_page(source,json.loads(rec[1]))
+            if baseline is not None and expected!=baseline:
+                raise RuntimeError("Total do índice mudou entre recibos.")
+            baseline=expected
+            for x in rows:
+                i=x if source=="PubMed" else (x["source"]+":"+x["id"] if source=="Europe PMC" else x["id"])
+                if i in seen:
+                    raise RuntimeError("Identificador repetido nos recibos de páginas: "+i)
+                seen.add(i)
     def import_manifest(self,d):
         m=d/"manifesto.json"
         if not m.is_file():
@@ -126,7 +145,17 @@ def orchestrate(root):
             tls.route=k
             tls.cache=Cache(vault/k)
             try:
-                tls.cache.import_manifest(prior)
+                skip= vault/(k+".nao_usar_tentativa_original.json")
+                try:
+                    if not skip.exists():
+                        tls.cache.import_manifest(prior)
+                    tls.cache.verify_pages(s)
+                except (RuntimeError,ValueError) as problem:
+                    saved=archive/(k+"_recibos_nao_conciliados")
+                    tls.cache.p.rename(saved)
+                    jsonwrite(skip,{"utc":now(),"motivo":str(problem),"preservado":str(saved.relative_to(root))})
+                    tls.cache=Cache(vault/k)
+                    print(now(),k,"tentativa incompatível isolada; prosseguir com a consulta literal limpa",flush=True)
                 c.collect(k,s,url,stage/k,pace=1.5)
                 if not complete(stage/k):raise RuntimeError("Rota não reconciliada.")
                 if prior.exists():prior.rename(archive/k)

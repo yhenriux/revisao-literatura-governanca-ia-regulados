@@ -5,3 +5,5 @@ A conexão com o Europe PMC fechou durante uma requisição, e processos interro
 O código [retomar_checkpoint.py](04_scripts/retomar_checkpoint.py) atua sobre a execução privada já registrada. Não muda consultas, filtros, corte, fontes, elegibilidade ou o commit público do protocolo. A versão de recuperação preserva tentativas incompletas e não duplica rotas já conciliadas. Recibos mais antigos que oito horas ou com divergência exigem nova tentativa preservando a anterior, não fusão automática. Os dados e recibos privados ficam no ambiente de execução; as contagens só serão reportadas após auditoria.
 
 Comando: python retomar_checkpoint.py --workspace PASTA_PRIVADA_COM_SNAPSHOT_DA_EXECUCAO.
+
+Na retomada do núcleo Europe PMC, um ID apareceu em duas páginas. O caso foi recusado. A verificação prévia de recibos agora detecta a sobreposição e isola a tentativa incompatível antes de reexecutar a mesma consulta. Nenhuma ocorrência dessa tentativa conta no total reconciliado.
