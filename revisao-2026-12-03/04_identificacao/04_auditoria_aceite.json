@@ -1,0 +1,24 @@
+{
+  "ocorrencias": 7437,
+  "relatos": 5316,
+  "dois_distintos": 4857,
+  "dois_com_resultado": 4857,
+  "dois_sem_resultado": 0,
+  "metadados_brutos_doi_verificados": 163,
+  "relatos_sem_busca_de_doi": 0,
+  "pares_sem_disposicao": 0,
+  "estados": {
+    "DOI e título confirmado": 4708,
+    "sem DOI confirmado após busca delimitada": 386,
+    "não localizado em Crossref/DataCite": 29,
+    "DOI recuperado e confirmado": 14,
+    "título divergente; não confirmar": 54,
+    "título próximo; requer conferência": 55,
+    "DOI confirmado por título principal, autoria, ano e veículo": 19,
+    "DOI ainda não confirmado; evidência insuficiente": 30,
+    "metadados sem título": 3,
+    "sem DOI e sem metadados mínimos para comparação": 18
+  },
+  "verificacao_final_possivel": true
+}
+

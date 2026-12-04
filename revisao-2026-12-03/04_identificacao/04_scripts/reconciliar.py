@@ -3,6 +3,7 @@ import argparse,csv,hashlib,json,re,shutil,sys
 from collections import defaultdict,Counter
 from datetime import datetime,timezone
 from difflib import SequenceMatcher
+from html import unescape
 from itertools import combinations
 from pathlib import Path
 from urllib.parse import parse_qsl,urlsplit
@@ -21,6 +22,11 @@ REQUEST="search_id source_database role endpoint exact_url request_utc raw_file 
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
+def titulo_fold(value):
+    decoded=unescape(value or "")
+    # Remove apenas marcação bibliográfica inline; o texto original segue nos CSVs.
+    simple=re.sub(r"</?(?:(?:jats|mml):[A-Za-z0-9_-]+|i|b|em|strong|sup|sub)(?:\s+[^<>]*)?/?>","",decoded,flags=re.I)
+    return fold(simple)
 def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 def outjson(p,x):
@@ -159,7 +165,7 @@ def normalized(rows, doi_audit, manual):
     rows=sorted(rows,key=lambda x:(x.get("source_kind")!="bases",x["occurrence_id"]))
     n=len(rows); where={r["occurrence_id"]:i for i,r in enumerate(rows)}
     groups=list(range(n)); ds=[{doi(r.get("doi"))}-{""} for r in rows]; ps=[{pmid(r.get("pmid"))}-{""} for r in rows]
-    titles=[fold(r.get("title")) for r in rows]; dup=[]; meta=[]; pending={}
+    titles=[titulo_fold(r.get("title")) for r in rows]; dup=[]; meta=[]; pending={}
     def find(i):
         while groups[i]!=i:
             groups[i]=groups[groups[i]];i=groups[i]
@@ -191,7 +197,7 @@ def normalized(rows, doi_audit, manual):
         else:
             ver=doi_audit.get(key,{})
             st=ver.get("status","não consultado")
-            target=fold(ver.get("title"))
+            target=titulo_fold(ver.get("title"))
             match=SequenceMatcher(None,titles[i],target).ratio() if titles[i] and target else None
             if st=="resolvido" and match is not None and match<0.75:
                 note(i,"doi","título diverge do registro DOI","conferir identidade",ver.get("url",""))
@@ -213,7 +219,7 @@ def normalized(rows, doi_audit, manual):
                     continue
                 if scheme=="doi":
                     reference=doi_audit.get(key,{})
-                    if reference.get("status")!="resolvido" or not fold(reference.get("title")):
+                    if reference.get("status")!="resolvido" or not titulo_fold(reference.get("title")):
                         candidate(i,j,"DOI comum sem título confirmado no registro de DOI");continue
                 if not titles[i] or not titles[j] or titles[i]!=titles[j]:
                     candidate(i,j,scheme.upper()+" comum, título ausente ou divergente");continue
@@ -242,7 +248,7 @@ def normalized(rows, doi_audit, manual):
         a,b=x["occurrence_id"],x["candidate_occurrence_id"]
         pair=tuple(sorted((a,b)))
         outcome=x.get("status")
-        if pair in resolved or a==b or a not in where or b not in where or outcome not in {"mesmo_registro","relatos_mesmo_estudo","distintos"} or not x.get("reason") or not x.get("actor") or not x.get("evidence"):
+        if pair in resolved or a==b or a not in where or b not in where or outcome not in {"mesmo_registro","relatos_mesmo_estudo","distintos","sem_fusao_evidencia_insuficiente"} or not x.get("reason") or not x.get("actor") or not x.get("evidence"):
             raise ValueError("Decisão manual inválida ou não rastreável.")
         resolved.add(pair)
         i,j=where[a],where[b]

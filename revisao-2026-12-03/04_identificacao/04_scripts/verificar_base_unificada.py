@@ -32,6 +32,11 @@ merged=[d for d in dups if d['status']=='mesmo_registro']
 assert {r['occurrence_id'] for r in merged}==set(ids)-retained and len(merged)==len(occ)-len(unique)
 for d in merged:
  assert d['actor'] and d['reason'] and d['evidence'] and ids[d['occurrence_id']]['record_id']==ids[d['candidate_occurrence_id']]['record_id']==d['canonical_record_id']
+for d in dups:
+ if d['status']!='mesmo_registro':
+  assert d['occurrence_id'] in ids and d['candidate_occurrence_id'] in ids
+  assert ids[d['occurrence_id']]['record_id']!=ids[d['candidate_occurrence_id']]['record_id']
+  if d['status']!='conferência pendente':assert d['actor'] and d['reason'] and d['evidence']
 for i in issues:assert i['occurrence_id'] in ids
 for s in source:
  if s['source_kind']!='citações':continue
@@ -52,4 +57,4 @@ for s in source:
    assert all('https://openalex.org/'+oid in x['referenced_works'] for x in doc['results'])
   rel.update(real)
  assert sum(rel.values())==len(rel)==by_search[k]
-print(json.dumps(dict(rotas=len(source),brutos=len(m),ocorrencias=len(occ),duplicatas=len(merged),unicos=len(unique),casos_pendentes=len(dups)-len(merged),campos=len(must)),ensure_ascii=False))
+print(json.dumps(dict(rotas=len(source),brutos=len(m),ocorrencias=len(occ),duplicatas=len(merged),unicos=len(unique),casos_pendentes=sum(x['status']=='conferência pendente' for x in dups),casos_preservados=sum(x['status'] not in ('mesmo_registro','conferência pendente') for x in dups),campos=len(must)),ensure_ascii=False))

@@ -1,0 +1,18 @@
+{
+  "arquivos_bytes": {
+    "Etapa_04_base_auditada.zip": 30967002,
+    "Etapa_04_brutos_01.zip": 8796339,
+    "Etapa_04_brutos_02.zip": 10080075,
+    "Etapa_04_brutos_03.zip": 7940166,
+    "Etapa_04_evidencia_Doi.zip": 2785538
+  },
+  "qtde_doi_confirmado": 4741,
+  "qtde_alertas_doi": 575,
+  "sha256": {
+    "Etapa_04_base_auditada.zip": "b0d4ac074d698abab78f4523226ecd720ff5d3cb55a5f77fef5b508126814bb3",
+    "Etapa_04_brutos_01.zip": "46bb92fe0e27232e24b2e64c7f3b9d1347db1ae7a63c1dc6ffa06d3958ee3d30",
+    "Etapa_04_brutos_02.zip": "93aaacb06568e3fba82b234735c99dd1854f529eaadbf52ccb0b6de141c7d952",
+    "Etapa_04_brutos_03.zip": "46d77180d742e4574308afe503ddd7001d76e561a049a50db49cbf108832e69b",
+    "Etapa_04_evidencia_Doi.zip": "7d121b863d53842563f421c9cd5957f87e9f2393ce65e926903b1f79bd8336dc"
+  }
+}
