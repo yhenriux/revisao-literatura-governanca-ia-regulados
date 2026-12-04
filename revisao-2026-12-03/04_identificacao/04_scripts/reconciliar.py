@@ -211,8 +211,10 @@ def normalized(rows, doi_audit, manual):
             for i,j in combinations(members,2):
                 if find(i)==find(j):
                     continue
-                if scheme=="doi" and doi_audit.get(key,{}).get("status")!="resolvido":
-                    candidate(i,j,"DOI comum ainda não verificado");continue
+                if scheme=="doi":
+                    reference=doi_audit.get(key,{})
+                    if reference.get("status")!="resolvido" or not fold(reference.get("title")):
+                        candidate(i,j,"DOI comum sem título confirmado no registro de DOI");continue
                 if not titles[i] or not titles[j] or titles[i]!=titles[j]:
                     candidate(i,j,scheme.upper()+" comum, título ausente ou divergente");continue
                 if scheme=="doi" and any(x["occurrence_id"] in {rows[i]["occurrence_id"],rows[j]["occurrence_id"]} and x["issue"]=="título diverge do registro DOI" for x in meta):
