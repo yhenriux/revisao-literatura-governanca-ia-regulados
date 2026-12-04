@@ -21,3 +21,8 @@
 3. A versão de trabalho não afirma validação empírica ou submissão; alterações de escopo ou resultados precisam de fonte verificável.
 4. Publicar procedimentos, dados reutilizáveis, decisões metodológicas e limites necessários à leitura independente. A verificação final não substitui a seleção nem o registro da execução.
 5. O repositório é público: manter fora dele PDFs de terceiros sem licença confirmada, correspondências, dados sensíveis e credenciais. Preservar o registro metodológico com links e metadados cuja redistribuição seja permitida.
+
+## Encerramento da identificação
+
+- O [marco público de busca](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/43cfc7825456592dae265dfd4a529538d1e2987a) antecede a execução formal, iniciada em 03/12/2026 às 22:34 de Brasília. A A04-02 foi aprovada após a identificação em bases e antes da triagem, sem retroagir o critério.
+- A [Etapa 04](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/ca99d97014141a4190b83c1a6b3eb7d204b4b565) foi congelada e auditada. O registro OSF original foi depositado; a publicação pública ainda não foi confirmada e a atualização das emendas segue pendente. Os dados integrais e os comprovantes brutos permanecem privados.

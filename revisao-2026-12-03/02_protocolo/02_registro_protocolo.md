@@ -8,14 +8,14 @@
 | Data de referência | 03/12/2026, horário de Brasília, ciclo aberto nesse dia |
 | Documento de referência | [Protocolo da revisão](02_protocolo_rsl.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
-| Registro formal externo | Enviado ao OSF em 03/12/2026 (horário de Brasília); aprovação pendente, DOI não atribuído |
+| Registro formal externo | Enviado ao OSF em 03/12/2026 (horário de Brasília); aprovação/publicação ainda não confirmada; DOI ainda não verificável |
 | Verificação metodológica final | Prevista após a síntese; não integra a seleção |
-| Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview); visibilidade pública solicitada, ainda não confirmada |
+| Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview); visibilidade pública solicitada; na última checagem sem autenticação o registro não estava acessível pela API |
 | Licença no OSF | CC BY 4.0 |
 | Commit de referência do depósito | [`070d1e9`](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169) |
-| Emenda A03 | Preparada antes da coleta formal; publicada no GitHub e ainda não publicada no OSF. Ver [validação](../03_coleta/03_melhoria_cobertura.md). |
+| Emendas no GitHub | A03 (cobertura) e A04-01 (marco de início) anteriores à busca; A04-02 (critério DOI) após a identificação em bases e antes da triagem. Atualização do mesmo registro OSF ainda pendente. |
 | Regra de início da busca | Commit público anterior à execução contém protocolo, emenda e consultas; a publicação OSF é relatada separadamente. |
-| Execução formal | Iniciada em 04/12/2026 às 01:34:24 UTC (03/12 às 22:34:24 em Brasília), após conferir o [commit público](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/43cfc7825456592dae265dfd4a529538d1e2987a) que fixa o protocolo e as 12 consultas; a coleta não está concluída. Pilotos permanecem fora do PRISMA. |
+| Execução formal | Iniciada em 04/12/2026 às 01:34:24 UTC (03/12 às 22:34:24 em Brasília), após conferir o [commit público](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/43cfc7825456592dae265dfd4a529538d1e2987a) que fixa o protocolo e as 12 consultas. As 12 rotas em bases e as seis rotas de citações estão concluídas, com 7.437 ocorrências, 2.121 duplicações e 5.316 relatos únicos. [Aceite da Etapa 04](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/ca99d97014141a4190b83c1a6b3eb7d204b4b565). Triagem não iniciada; pilotos fora do PRISMA. |
 
 ## R2. Preparação para registro prospectivo
 
@@ -33,7 +33,7 @@ Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.
 
 | # | Verificação | Estado | Onde |
 |---|---|---|---|
-| 01 | Definir e fixar o protocolo de execução | Parcial: protocolo e consultas definidos; registrar o SHA conferido na primeira execução | Protocolo, cabeçalho |
+| 01 | Definir e fixar o protocolo de execução | Conferido antes da primeira execução: `43cfc7825456592dae265dfd4a529538d1e2987a` | Protocolo, cabeçalho |
 | 02 | Identificar autores, instituições e responsabilidades | Documentado como proposta | Protocolo §1 |
 | 03 | Registrar histórico | Documentado | Protocolo §2 |
 | 04 | Declarar reconstrução metodológica | Documentado | Protocolo §2 |
@@ -49,7 +49,7 @@ Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.
 | 14 | Tratar revisões secundárias | Documentado | Protocolo §3 |
 | 15 | Regrar versões e relatos | Documentado | Protocolo §§3, 5; FL-01 |
 | 16 | Identificar retrações e correções | Documentado | Protocolo §3; CE-04 |
-| 17 | Definir fontes previstas | Fontes e consultas definidas; verificar recuperação integral na execução | Protocolo §4 |
+| 17 | Definir fontes previstas | Recuperação formal reconciliada na [Etapa 04](../04_identificacao/04_relatorio_reconciliacao.md) | Protocolo §4 |
 | 18 | Definir a triagem | Documentado | Protocolo §5 |
 | 19 | Prever número e papéis de revisores | Definido: seleção por um pesquisador | Protocolo §§1, 5 |
 | 20 | Regrar dúvidas e conflitos | Documentado | Protocolo §5; FL-03 |
@@ -68,7 +68,7 @@ Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.
 | 33 | Definir armazenamento e versões | Documentado | Plano de dados D1–D3 |
 | 34 | Regrar alterações | Documentado | R3 e CSV de alterações |
 | 35 | Declarar financiamento e conflitos | Declarações na seção editorial ou em campos próprios do registro, quando exigidas | Relato editorial |
-| 36 | Registrar ou depositar o protocolo | Enviado ao OSF; aprovação da plataforma pendente | R2 |
+| 36 | Registrar ou depositar o protocolo | Depositado no OSF; acesso público e DOI ainda não confirmados | R2 |
 | 37 | Verificação metodológica final | Após a síntese; não condiciona busca ou depósito | R3 |
 
 A matriz de relato mapeia os subitens do PRISMA-P. A documentação das regras não comprova que a revisão já foi executada.

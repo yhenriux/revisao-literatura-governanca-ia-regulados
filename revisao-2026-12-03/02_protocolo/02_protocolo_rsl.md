@@ -2,7 +2,7 @@
 
 **Ciclo iniciado em:** 03/12/2026 (America/Sao_Paulo).  
 **Identificador local:** CGCF-RSL-2026-E02.  
-**Estado:** protocolo deste ciclo; identificação em bases executada, com emendas datadas no histórico; triagem ainda não iniciada.
+**Estado:** protocolo deste ciclo; identificação em bases e por citações concluída e [auditada](../04_identificacao/04_relatorio_reconciliacao.md); emendas datadas no histórico; triagem ainda não iniciada.
 
 ## §1. Desenho e responsabilidades metodológicas
 
