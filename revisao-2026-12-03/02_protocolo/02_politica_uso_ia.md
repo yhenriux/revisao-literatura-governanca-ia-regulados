@@ -2,7 +2,7 @@
 
 ## I1. Princípio e limites
 
-Responsabilidade científica é humana. Yago é o único responsável por cada decisão final de inclusão ou exclusão e recebe todas as sugestões com justificativa, sem descarte automático. IA não é segunda revisora nem autora, não adjudica, não decide elegibilidade final e não substitui a leitura de texto integral, a avaliação de qualidade ou a validação de excertos. Uma sugestão automática permanece marcada como não aprovada até verificação explícita. Usos futuros obedecem às condições de acesso e redistribuição e à política institucional/editorial vigente no momento de publicar.
+Responsabilidade científica é humana. Um pesquisador decide a elegibilidade em ambas as fases. Sugestões automatizadas, quando utilizadas, são verificáveis e não excluem registros. IA não é segunda revisora nem autora, não adjudica, não decide elegibilidade final e não substitui a leitura de texto integral, a avaliação de qualidade ou a validação de excertos. Uma sugestão automática permanece marcada como não aprovada até verificação explícita. Usos futuros obedecem às condições de acesso e redistribuição e à política institucional/editorial vigente no momento de publicar.
 
 | Etapa | Uso permitido sob verificação | Uso vedado |
 |---|---|---|

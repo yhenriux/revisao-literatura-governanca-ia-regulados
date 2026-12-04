@@ -2,8 +2,8 @@
 
 **2026-12-03.**  
 **Execução interna:** 23/24 itens documentados no pacote de preparação.  
-**Apreciação externa:** 0 pareceres recebidos sobre a delimitação; item 24 pendente.  
-“Documentado” significa que o artefato e o critério estão localizáveis; não equivale a aceite dos orientadores. Esta nota não encerra a apreciação do P0 nem autoriza, por si, a Etapa 02 ou a busca formal.
+**Verificação metodológica final:** prevista após a síntese.
+“Documentado” significa que o artefato e o critério estão localizáveis; não equivale à verificação da execução.
 
 ## Checklist na ordem solicitada
 
@@ -32,23 +32,23 @@
 | 21 | Verificar coerência problema–objetivos–RQs | Documentado | [Questões](01_questoes_pesquisa.md): seis vínculos completos com unidade de extração e saída. |
 | 22 | Definir contribuição sem antecipar conclusões | Documentado | [Problema, §5](01_definicao_problema.md): contribuição condicional; arquitetura do CGCF não fixada. |
 | 23 | Registrar pressupostos e delimitações | Documentado | [Escopo](01_delimitacao_escopo.md): pressupostos testáveis, tipos de evidência, limites e dúvida na triagem. |
-| 24 | Submeter a delimitação à apreciação dos orientadores | **Pendente** | Pacote pronto. Registrar meio, data, commit apreciado e respostas individuais após o envio. Nenhum e-mail enviado e nenhum aceite presumido. |
+| 24 | Verificar a adequação da delimitação ao final da revisão | Após a síntese | Confrontar fundamentos, perguntas e escopo com a execução e registrar desvios. |
 
 ## Decisões técnicas propostas na Etapa 01
 
 | Decisão | Proposta | Alternativa e consequência | Estado |
 |---|---|---|---|
-| E01-D01 | Unidade principal: evidência do estudo; extração por instância de mecanismo em contexto. | Contar só papers é mais simples, mas mistura relatos duplicados e mecanismos diferentes. | Para apreciação |
-| E01-D02 | Governança exige função operacional identificável; regulação exige nexo com a função. | Aceitar qualquer “setor sensível” aumenta cobertura, mas reduz validade do recorte. Registrar casos incertos separadamente. | Para apreciação |
-| E01-D03 | Produção, piloto, simulação e conceito separados; secundários e normas fora do denominador primário. | Revisão mista pode incorporar secundários em eixo próprio, com controle explícito de sobreposição. | Para apreciação |
-| E01-D04 | Seis RQs propostas; PCC como apoio. RQ5 e RQ6 dependem do que emergir das anteriores. | Consolidar perguntas se houver sobreposição não resolvível; registrar a mudança e o cruzamento entre IDs. | Para apreciação |
-| E01-D05 | CGCF aberto a confirmação, redução, alteração ou abandono. | Fixar o modelo antes da síntese produziria confirmação por desenho. Manter ancoragens prévias separadas de códigos emergentes. | Para apreciação |
-| E01-D06 | Preservar P0 histórico com lacunas explícitas; não transportar contagens ao novo PRISMA. | Recuperação posterior pode mudar apenas o diagnóstico histórico; qualquer reuso exige vínculo por registro e documentação. | Apresentar na apreciação do P0 |
+| E01-D01 | Unidade principal: evidência do estudo; extração por instância de mecanismo em contexto. | Contar só papers é mais simples, mas mistura relatos duplicados e mecanismos diferentes. | Para verificação final |
+| E01-D02 | Governança exige função operacional identificável; regulação exige nexo com a função. | Aceitar qualquer “setor sensível” aumenta cobertura, mas reduz validade do recorte. Registrar casos incertos separadamente. | Para verificação final |
+| E01-D03 | Produção, piloto, simulação e conceito separados; secundários e normas fora do denominador primário. | Revisão mista pode incorporar secundários em eixo próprio, com controle explícito de sobreposição. | Para verificação final |
+| E01-D04 | Seis RQs propostas; PCC como apoio. RQ5 e RQ6 dependem do que emergir das anteriores. | Consolidar perguntas se houver sobreposição não resolvível; registrar a mudança e o cruzamento entre IDs. | Para verificação final |
+| E01-D05 | CGCF aberto a confirmação, redução, alteração ou abandono. | Fixar o modelo antes da síntese produziria confirmação por desenho. Manter ancoragens prévias separadas de códigos emergentes. | Para verificação final |
+| E01-D06 | Preservar P0 histórico com lacunas explícitas; não transportar contagens ao novo PRISMA. | Recuperação posterior pode mudar apenas o diagnóstico histórico; qualquer reuso exige vínculo por registro e documentação. | Para verificação final |
 
 ## Verificações e transferência à Etapa 02
 
 1. A justificativa explicita o que as revisões próximas já oferecem e onde há uma hipótese testável de lacuna (PRISMA 3).
 2. O objetivo geral, as seis questões e o recorte são mutuamente compatíveis e têm produtos verificáveis (PRISMA 4).
-3. O mapa de comparadores é preliminar. Cobertura integral, equilíbrio setorial e novidade definitiva não foram demonstrados. O desenho ainda precisa fixar bases, sintaxe, idiomas, data-limite, revisão independente, instrumentos por desenho e gestão de emendas.
-4. **Próximo portão:** encaminhar a delimitação aos orientadores quando autorizado, registrar suas respostas e fechar a apreciação do P0 e a delimitação. Preparação não equivale a protocolo aprovado nem a execução formal.
-5. **Proveniência:** documentos redigidos com assistência de IA para organização, consulta exploratória de fontes públicas e redação; sem triagem de corpus nem atribuição de decisões científicas aos orientadores. O repositório é público; o pacote só contém sínteses novas, links públicos e propostas, sem pareceres privados, PDFs de terceiros, credenciais ou dados sensíveis.
+3. O mapa de comparadores é preliminar. Cobertura integral, equilíbrio setorial e novidade definitiva não foram demonstrados. O desenho ainda precisa fixar bases, sintaxe, idiomas, data-limite, papéis na seleção, instrumentos por desenho e gestão de emendas.
+4. **Verificação final:** confrontar a delimitação e o P0 com a execução documentada, após a síntese.
+5. **Proveniência:** documentos redigidos com assistência de IA para organização, consulta exploratória de fontes públicas e redação; sem triagem de corpus. O repositório é público; o pacote só contém sínteses novas, links públicos e propostas, sem pareceres privados, PDFs de terceiros, credenciais ou dados sensíveis.

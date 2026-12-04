@@ -4,7 +4,7 @@ Este plano estabelece regras; não declara que seleção, extração, avaliaçã
 
 ## A1. Instrumento de extração e controle
 
-Usar tabelas relacionais UTF-8, sem sobrescrever dados brutos, conforme [§D2 do plano de dados](02_plano_gestao_dados.md). A unidade bibliográfica é o relato; a unidade de evidência é o estudo; a unidade analítica é a instância de mecanismo em contexto. Piloto de extração: 10 estudos ou todos se menos, buscando diversidade de setor, desenho e maturidade. Yago verifica os dados usados na síntese, com rechecagem em rodada separada para decisões e campos críticos. A rechecagem não é independente; a apreciação do método pelos orientadores também não é segunda triagem. Registrar autor, revisor, data, versão e desacordo. Código sem excerto e localizador segue como candidato não verificado.
+Usar tabelas relacionais UTF-8, sem sobrescrever dados brutos, conforme [§D2 do plano de dados](02_plano_gestao_dados.md). A unidade bibliográfica é o relato; a unidade de evidência é o estudo; a unidade analítica é a instância de mecanismo em contexto. Piloto de extração: 10 estudos ou todos se menos, buscando diversidade de setor, desenho e maturidade. O pesquisador responsável verifica os dados usados na síntese, com rechecagem em rodada separada para decisões e campos críticos. A rechecagem não é independente. Registrar autor, revisor, data, versão e desacordo. Código sem excerto e localizador segue como candidato não verificado.
 
 | Bloco | Campos do formulário e regras |
 |---|---|
@@ -23,7 +23,7 @@ Se um relato apresentar várias medidas do mesmo desfecho, extrair todas, mas pa
 - **Estudos empíricos qualitativos/quantitativos/mistos:** aplicar [MMAT 2018](https://mixedmethodsappraisaltoolpublic.pbworks.com/w/page/127425845/Download%20the%20MMAT) por desenho; para métodos mistos, registrar cada componente e a integração. Usar julgamentos por critério, sem criar escore percentual global. Para um eventual grupo de efeitos causais combináveis, especificar instrumento de risco de viés ao nível do desfecho apropriado ao desenho (p. ex., RoB 2 para ensaios), calibrado antes de extrair esses efeitos e documentado no log.
 - **Estudos de engenharia:** classificar pelo desenho e aplicar MMAT quando compatível. Benchmarks ou protótipos de desenho não coberto não recebem escore artificial; registrar relevância do cenário, transparência da avaliação, realismo do contexto, comparação/controles, validade das medidas e transferibilidade como apreciação estruturada, não instrumento validado.
 - **Conceituais e textos normativos:** trilhas separadas; mapear clareza argumentativa, base, comparadores, limites e natureza da validação. Não aplicar MMAT a leis, nem ponderar uma obrigação como evidência de efeito. Quando houver síntese textual formal autorizada, [instrumento JBI adequado ao tipo](https://jbi.global/critical-appraisal-tools), sem equipará-lo a instrumento de estudo empírico.
-- **Processo:** calibrar com o piloto de extração, preservar a avaliação por critério, registrar rechecagens de Yago e justificar mudanças conforme §5 do protocolo. Qualidade não é exclusão pós-hoc; indicar como limita o peso dos achados e testar vulnerabilidade em sensibilidade.
+- **Processo:** calibrar com o piloto de extração, preservar a avaliação por critério, registrar rechecagens do pesquisador responsável e justificar mudanças conforme §5 do protocolo. Qualidade não é exclusão pós-hoc; indicar como limita o peso dos achados e testar vulnerabilidade em sensibilidade.
 
 ## A3. Síntese temática e derivação
 

@@ -1,0 +1,42 @@
+[
+  {
+    "fonte": "OpenAlex página básica 2",
+    "requisicao": {
+      "url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22generative+AI%22%29+AND+%28chatbot+OR+conversational%29+AND+%28governance+OR+oversight+OR+audit%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=2",
+      "executado_utc": "2026-12-04T00:34:52.727843+00:00",
+      "http": 200,
+      "final_url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22generative+AI%22%29+AND+%28chatbot+OR+conversational%29+AND+%28governance+OR+oversight+OR+audit%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&page=2",
+      "content_type": "application/json"
+    },
+    "total": 2102,
+    "ids": [
+      "https://openalex.org/W7206185921",
+      "https://openalex.org/W4411801306",
+      "https://openalex.org/W7117583336"
+    ]
+  },
+  {
+    "fonte": "Europe PMC controle de recuperação",
+    "controle": "10.2196/69006",
+    "linhas": [
+      {
+        "requisicao": {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.2196%2F69006&resultType=lite&format=json",
+          "executado_utc": "2026-12-04T00:34:52.728603+00:00",
+          "erro": "The read operation timed out"
+        },
+        "total": null,
+        "ids": []
+      },
+      {
+        "requisicao": {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22generative+AI%22%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D%29+AND+DOI%3A10.2196%2F69006&resultType=lite&format=json",
+          "executado_utc": "2026-12-04T00:35:11.453963+00:00",
+          "erro": "<urlopen error timed out>"
+        },
+        "total": null,
+        "ids": []
+      }
+    ]
+  }
+]

@@ -9,22 +9,20 @@
 | Documento de referência | [Protocolo da revisão](02_protocolo_rsl.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
 | Registro formal externo | Não realizado; sem URL, número ou DOI |
-| Revisão docente | Pendente, sem contato nesta etapa |
+| Verificação metodológica final | Prevista após a síntese; não integra a seleção |
 | Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
-| Responsabilidade | Yago coordena o processo; Yago é o único revisor que decide inclusões/exclusões; os demais validam posteriormente. Contato, garantidor formal e declarações dos coautores a ratificar |
 
 ## R2. Preparação para registro prospectivo
 
 Rota preferida: [OSF, template Generalized Systematic Review](https://help.osf.io/article/330-welcome-to-registrations). A escolha do template não corresponde a depósito, pré-registro ou publicação em OSF. O histórico Git documenta o trabalho no mesmo arquivo; um commit não substitui o registro formal.
 
-Antes do depósito, fixar redação, elegibilidade, declarações dos coautores, arquivos e fontes abertas verificadas; concordar com visibilidade ou embargo e confirmar as autorizações aplicáveis. Registrar de forma transparente que o estudo é novo ciclo metodológico após uma revisão anterior e um piloto conhecido; não retroagir datas. Depois de aprovação e autorização expressas, gerar snapshot, conferir todos os arquivos públicos, registrar link estável, identificador, data/hora real, commit e eventuais condições de embargo. Não usar conta, nome ou aceite dos orientadores sem autorização confirmada.
+Antes de depositar, fixar elegibilidade, fontes, consultas e regra de corte. Identificar explicitamente a revisão anterior e as consultas exploratórias, sem retroagir datas ou chamá-las de busca formal. Registrar o commit de referência, data e identificador atribuídos pelo registro.
 
 ## R3. Controle de mudanças e portões
 
 - **Antes do congelamento:** atualizar o protocolo diretamente, sem criar cópias numeradas. Registrar decisões metodológicas relevantes no [log](02_registro_alteracoes.csv).
 - **Depois do congelamento:** cada emenda registra commits de referência antes/depois, campo alterado, motivo, data, quem deliberou, estado da coleta/seleção, possibilidade de viés e ação sobre dados já processados. Mudança após acesso aos resultados é desvio ou emenda pós-observação, rotulada e analisada, não regra original. Não sobrescrever snapshots.
-- **Portão de validação:** apreciação do P0 e das Etapas 01–02 ainda aberta. O desenho de revisão única foi definido por Yago. Confirmar declarações dos coautores e validar as rotas de busca aberta. Preparar traduções das buscas e seu teste sem fazer passar preparação por execução. Nenhum contato com os orientadores foi feito nesta tarefa.
-- **Aceite técnico:** o pacote explica como repetir o procedimento e onde localizar cada insumo/decisão. **Aceite científico/administrativo:** não concluído enquanto o protocolo não estiver fixado para execução formal, declarações não ratificadas, depósito não realizado e apreciação pendente.
+- **Condição de execução:** fixar as fontes e consultas formais após os testes de acesso e cobertura. A verificação metodológica final incide sobre o processo e os resultados, após a síntese.
 
 ## R4. Checklist operacional (37 pontos na ordem de trabalho)
 
@@ -48,7 +46,7 @@ Antes do depósito, fixar redação, elegibilidade, declarações dos coautores,
 | 16 | Identificar retrações e correções | Documentado | Protocolo §3; CE-04 |
 | 17 | Definir fontes previstas | Somente fontes públicas; verificar exportação e cobertura | Protocolo §4 |
 | 18 | Definir a triagem | Documentado | Protocolo §5 |
-| 19 | Prever número e papéis de revisores | Definido: Yago decide; coautores validam o método | Protocolo §§1, 5 |
+| 19 | Prever número e papéis de revisores | Definido: seleção por um pesquisador | Protocolo §§1, 5 |
 | 20 | Regrar dúvidas e conflitos | Documentado | Protocolo §5; FL-03 |
 | 21 | Avaliar textos completos | Documentado | Protocolo §5 |
 | 22 | Tratar textos indisponíveis | Documentado | Protocolo §5; FL-02 |
@@ -64,8 +62,8 @@ Antes do depósito, fixar redação, elegibilidade, declarações dos coautores,
 | 32 | Documentar IA e automação | Documentado | Política de IA I1–I2 |
 | 33 | Definir armazenamento e versões | Documentado | Plano de dados D1–D3 |
 | 34 | Regrar alterações | Documentado | R3 e CSV de alterações |
-| 35 | Declarar financiamento e conflitos | Yago declara ausência de financiamento, apoio e conflitos; coautores pendentes | Protocolo §1 |
-| 36 | Registrar ou depositar o protocolo | Pendente: Git não equivale a registro formal | R2 |
-| 37 | Validar com os orientadores | Pendente; contato adiado | R3 |
+| 35 | Declarar financiamento e conflitos | Declarações na seção editorial ou em campos próprios do registro, quando exigidas | Relato editorial |
+| 36 | Registrar ou depositar o protocolo | Não realizado; Git não equivale a registro formal | R2 |
+| 37 | Verificação metodológica final | Após a síntese; não condiciona busca ou depósito | R3 |
 
-**Balanço: 33/37 documentados como procedimentos ou propostas, quatro pendências de formalização.** Algumas decisões documentadas, como o desenho preferido de revisão, ainda precisam de confirmação operacional antes do congelamento. Os 26 subitens do PRISMA-P são rastreados individualmente na [matriz de relato](02_prisma_p_checklist.csv); a presença de linhas não equivale a conformidade integral.
+A matriz de relato mapeia os subitens do PRISMA-P. A documentação das regras não comprova que a revisão já foi executada.

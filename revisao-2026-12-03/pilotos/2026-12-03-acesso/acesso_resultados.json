@@ -1,0 +1,178 @@
+[
+  {
+    "fonte": "OpenAlex",
+    "requisicao": {
+      "url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22generative+AI%22%29+AND+%28chatbot+OR+conversational%29+AND+%28governance+OR+oversight+OR+audit%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&cursor=%2A",
+      "executado_utc": "2026-12-04T00:33:10.406181+00:00",
+      "http": 200,
+      "final_url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22generative+AI%22%29+AND+%28chatbot+OR+conversational%29+AND+%28governance+OR+oversight+OR+audit%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&cursor=%2A",
+      "content_type": "application/json"
+    },
+    "total_reportado": 2102,
+    "ids_primeira_pagina": [
+      "https://openalex.org/W4383346782",
+      "https://openalex.org/W7125582953",
+      "https://openalex.org/W7213445347"
+    ],
+    "observacao": null,
+    "pagina_2": {
+      "requisicao": {
+        "url": "https://api.openalex.org/works?search.title_and_abstract=%28%22large+language+model%22+OR+%22generative+AI%22%29+AND+%28chatbot+OR+conversational%29+AND+%28governance+OR+oversight+OR+audit%29&filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2026-12-03&per_page=3&cursor=IlszMi40MTU4MDYsIDE3NTY2ODQ4MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzIxMzQ0NTM0NyddIg%3D%3D",
+        "executado_utc": "2026-12-04T00:33:15.940858+00:00",
+        "http": 401
+      },
+      "total_reportado": null,
+      "ids": [],
+      "intersecao": 0
+    }
+  },
+  {
+    "fonte": "PubMed",
+    "requisicao": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+conversational%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D%29+AND+2020%3A2026%5Bdp%5D&retmode=json&retmax=3&retstart=0",
+      "executado_utc": "2026-12-04T00:33:21.572460+00:00",
+      "http": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+conversational%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D%29+AND+2020%3A2026%5Bdp%5D&retmode=json&retmax=3&retstart=0",
+      "content_type": "application/json; charset=UTF-8"
+    },
+    "total_reportado": 122,
+    "ids_primeira_pagina": [
+      "43131516",
+      "43109394",
+      "43105218"
+    ],
+    "observacao": "(\"large language model\"[Title/Abstract] OR \"generative AI\"[Title/Abstract]) AND (\"chatbot\"[Title/Abstract] OR \"conversational\"[Title/Abstract]) AND (\"governance\"[Title/Abstract] OR \"oversight\"[Title/Abstract] OR \"audit\"[Title/Abstract]) AND 2020/01/01:2026/12/31[Date - Publication]",
+    "pagina_2": {
+      "requisicao": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+conversational%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D%29+AND+2020%3A2026%5Bdp%5D&retmode=json&retmax=3&retstart=3",
+        "executado_utc": "2026-12-04T00:33:32.476865+00:00",
+        "http": 200,
+        "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5Btiab%5D+OR+%22generative+AI%22%5Btiab%5D%29+AND+%28chatbot%5Btiab%5D+OR+conversational%5Btiab%5D%29+AND+%28governance%5Btiab%5D+OR+oversight%5Btiab%5D+OR+audit%5Btiab%5D%29+AND+2020%3A2026%5Bdp%5D&retmode=json&retmax=3&retstart=3",
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "total_reportado": 122,
+      "ids": [
+        "43104464",
+        "43097719",
+        "43096799"
+      ],
+      "intersecao": 0
+    }
+  },
+  {
+    "fonte": "Europe PMC",
+    "requisicao": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22generative+AI%22%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+      "executado_utc": "2026-12-04T00:33:38.808974+00:00",
+      "http": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22generative+AI%22%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&pageSize=3&resultType=lite&format=json&cursorMark=%2A",
+      "content_type": "application/json;charset=UTF-8"
+    },
+    "total_reportado": 114,
+    "ids_primeira_pagina": [
+      "MED:42896174",
+      "PPR:PPR1305057",
+      "MED:43096799"
+    ],
+    "observacao": null,
+    "pagina_2": {
+      "requisicao": {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22generative+AI%22%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&pageSize=3&resultType=lite&format=json&cursorMark=AoIIQRhEJyg1NzAxNDUyOA%3D%3D",
+        "executado_utc": "2026-12-04T00:33:56.387632+00:00",
+        "http": 200,
+        "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22large+language+model%22+OR+TITLE_ABS%3A%22generative+AI%22%29+AND+%28TITLE_ABS%3Achatbot+OR+TITLE_ABS%3Aconversational%29+AND+%28TITLE_ABS%3Agovernance+OR+TITLE_ABS%3Aoversight+OR+TITLE_ABS%3Aaudit%29+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-03%5D&pageSize=3&resultType=lite&format=json&cursorMark=AoIIQRhEJyg1NzAxNDUyOA%3D%3D",
+        "content_type": "application/json;charset=UTF-8"
+      },
+      "total_reportado": 114,
+      "ids": [
+        "PPR:PPR1318039",
+        "MED:42527292",
+        "MED:43097719"
+      ],
+      "intersecao": 0
+    }
+  },
+  {
+    "fonte": "DOAJ",
+    "requisicao": {
+      "url": "https://doaj.org/api/search/articles/%28%22large%20language%20model%22%20OR%20%22generative%20AI%22%29%20AND%20%28chatbot%20OR%20conversational%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%29?page=1&pageSize=3",
+      "executado_utc": "2026-12-04T00:34:01.712286+00:00",
+      "http": 200,
+      "final_url": "https://doaj.org/api/search/articles/%28%22large%20language%20model%22%20OR%20%22generative%20AI%22%29%20AND%20%28chatbot%20OR%20conversational%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%29?page=1&pageSize=3",
+      "content_type": "application/json"
+    },
+    "total_reportado": 101,
+    "ids_primeira_pagina": [
+      "012fda0da1414cedb5064a198f0c49b2",
+      "013ed62ceaff46dbbdfdba0b5ec2792f",
+      "119982a907b94772b2fbdff6621cf1ea"
+    ],
+    "observacao": null,
+    "pagina_2": {
+      "requisicao": {
+        "url": "https://doaj.org/api/search/articles/%28%22large%20language%20model%22%20OR%20%22generative%20AI%22%29%20AND%20%28chatbot%20OR%20conversational%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%29?page=2&pageSize=3",
+        "executado_utc": "2026-12-04T00:34:08.620030+00:00",
+        "http": 200,
+        "final_url": "https://doaj.org/api/search/articles/%28%22large%20language%20model%22%20OR%20%22generative%20AI%22%29%20AND%20%28chatbot%20OR%20conversational%29%20AND%20%28governance%20OR%20oversight%20OR%20audit%29?page=2&pageSize=3",
+        "content_type": "application/json"
+      },
+      "total_reportado": 101,
+      "ids": [
+        "1609cb0f20244e58b11c072634264c8a",
+        "1644f45179df4e698b1fada1f2522a30",
+        "16b08aefb3f74a479fae6e878f7f5a9d"
+      ],
+      "intersecao": 0
+    }
+  },
+  {
+    "fonte": "SciELO",
+    "requisicao": {
+      "url": "https://search.scielo.org/?q=%28%22large+language+model%22+OR+%22generative+AI%22%29+AND+%28chatbot+OR+conversational%29+AND+%28governance+OR+oversight+OR+audit%29&lang=pt",
+      "executado_utc": "2026-12-04T00:34:14.996497+00:00",
+      "http": 403
+    },
+    "total_reportado": null,
+    "ids_primeira_pagina": [],
+    "observacao": null
+  },
+  {
+    "fonte": "SciELO controle",
+    "requisicao": {
+      "url": "https://search.scielo.org/?q=%22intelig%C3%AAncia+artificial%22&lang=pt",
+      "executado_utc": "2026-12-04T00:34:21.140807+00:00",
+      "http": 403
+    },
+    "total_reportado": null,
+    "ids_primeira_pagina": [],
+    "observacao": null
+  },
+  {
+    "fonte": "DBLP",
+    "requisicao": {
+      "url": "https://dblp.org/search/publ/api?q=LLMOps&format=json&h=3&f=0",
+      "executado_utc": "2026-12-04T00:34:27.232343+00:00",
+      "http": 202,
+      "final_url": "https://dblp.org/search/publ/api?q=LLMOps&format=json&h=3&f=0",
+      "content_type": "text/html; charset=utf-8"
+    },
+    "total_reportado": null,
+    "ids_primeira_pagina": [],
+    "observacao": "string indices must be integers, not 'str'"
+  },
+  {
+    "fonte": "Crossref DOI",
+    "requisicao": {
+      "url": "https://api.crossref.org/works/10.2196/69006",
+      "executado_utc": "2026-12-04T00:34:33.804664+00:00",
+      "http": 200,
+      "final_url": "https://api.crossref.org/works/10.2196/69006",
+      "content_type": "application/json"
+    },
+    "total_reportado": 1,
+    "ids_primeira_pagina": [
+      "10.2196/69006"
+    ],
+    "observacao": "Standardizing and Scaffolding Health Care AI-Chatbot Evaluation: Systematic Review"
+  }
+]
