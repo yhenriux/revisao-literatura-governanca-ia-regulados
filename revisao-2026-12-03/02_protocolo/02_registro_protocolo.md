@@ -8,8 +8,11 @@
 | Data de referência | 03/12/2026, horário de Brasília, ciclo aberto nesse dia |
 | Documento de referência | [Protocolo da revisão](02_protocolo_rsl.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
-| Registro formal externo | Não realizado; rascunho privado não é registro |
+| Registro formal externo | Enviado ao OSF em 03/12/2026 (horário de Brasília); aprovação pendente, DOI não atribuído |
 | Verificação metodológica final | Prevista após a síntese; não integra a seleção |
+| Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview); visibilidade pública solicitada, ainda não confirmada |
+| Licença no OSF | CC BY 4.0 |
+| Commit de referência do depósito | [`070d1e9`](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169) |
 | Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
 
 ## R2. Preparação para registro prospectivo
@@ -63,7 +66,7 @@ Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.
 | 33 | Definir armazenamento e versões | Documentado | Plano de dados D1–D3 |
 | 34 | Regrar alterações | Documentado | R3 e CSV de alterações |
 | 35 | Declarar financiamento e conflitos | Declarações na seção editorial ou em campos próprios do registro, quando exigidas | Relato editorial |
-| 36 | Registrar ou depositar o protocolo | Não realizado; Git não equivale a registro formal | R2 |
+| 36 | Registrar ou depositar o protocolo | Enviado ao OSF; aprovação da plataforma pendente | R2 |
 | 37 | Verificação metodológica final | Após a síntese; não condiciona busca ou depósito | R3 |
 
 A matriz de relato mapeia os subitens do PRISMA-P. A documentação das regras não comprova que a revisão já foi executada.
