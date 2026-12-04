@@ -1,0 +1,45 @@
+# Etapa 05 | Fechamento ainda pendente
+
+**Escopo executado:** enriquecimento de metadados, priorização computacional integral e auditoria estrutural. Não equivale a leitura qualitativa completa, a triagem formal, nem a decisões verificadas de elegibilidade.
+
+## Reconciliação
+
+7.209 ocorrências de bases + 228 de citações = 7.437 ocorrências. Após as 2.121 remoções da Etapa 04 foram recebidos **5.316 IDs**. A auditoria de pré-triagem vinculou **13 IDs redundantes em 12 grupos de DOI**, conferindo título, autoria, ano e veículo e preservando cada ocorrência. O novo balanço é **7.437 - 2.134 = 5.303 relatos canônicos** para decisão. As 13 remoções são duplicatas, não exclusões científicas. Não se reescreveu o snapshot de origem. **0 decisões formais, 0 exclusões e 0 encaminhamentos formais**. A Etapa 06 não foi liberada.
+
+## Metadados
+
+Foram examinadas 1057 linhas com pelo menos um alerta inicial, abrangendo todos os 575 alertas de DOI. O procedimento cruza ocorrências da mesma publicação, retornos previamente preservados, respostas Europe PMC e lote PubMed pelo PMID. O DOI só é propagado com vínculo independente suficiente e sem já estar associado a outro relato da base.
+
+| Campo | Ausentes na entrada | Recuperados | Ausentes ou sem confirmação agora |
+|---|---:|---:|---:|
+| Título | 3 | 1 | 2 |
+| Resumo | 515 | 8 | 507 |
+| DOI confirmado | 575 | 0 | 575 |
+
+Europe PMC: 288 avaliações por registro com resposta completa e 228 com falha ou incompletude; um registro pode corresponder a mais de uma consulta. Falha de consulta não implica ausência. PubMed inclui recursos de Bookshelf: quando recuperado pelo identificador, o título do recurso não o torna artigo primário elegível. Nenhuma identidade duvidosa foi forçada, e nenhuma linha foi perdida. Foram preservados dossiês por ID e hashes dos arquivos brutos consultados. Resumos originais e revisados não são redistribuídos no repositório público.
+
+## Calibração, processamento e qualidade
+
+Os 30 relatos da calibração continuam cegos. Passagem assistida inicial realizada; **0/30 avaliações humanas recebidas**. Não foi possível estimar erros, concluir a calibração ou alterar critérios com base nela. As regras das filas são provisórias até essa comparação.
+
+As 5.316 linhas foram processadas por regras documentadas para sinalizar evidência textual, lacunas e tipos documentais. Propostas de exclusão exigem DOI confirmado e concordância de tipo entre catálogo e fonte, não ausência de palavras-chave. Indícios de LLM, governança, setor e regime não demonstram inclusão nem substituem análise de sentido do texto. A segunda passagem assistida examinou títulos e trechos de resumos de 12 relatos fora do piloto. A leitura mostrou que revisões secundárias e preprints podiam receber prioridade por força dos termos temáticos; a regra foi ajustada para preservar esses casos como incertos, e capítulos com possível vínculo a anais não recebem proposta de exclusão automática. A matriz guarda as 12 notas e uma amostra reprodutível mais ampla de 98 registros para auditoria. Foram verificados unicidade canônica, cobertura, pré-condições e partições. Não houve segundo avaliador independente.
+
+**Fila de apoio (não é PRISMA):**
+- incerto: 4005
+- metadados insuficientes: 1045
+- duplicata administrativa: 13
+- potencialmente elegivel: 62
+- piloto cego: 30
+- exclusao proposta: 161
+
+## Checklist (24 controles)
+
+- verificado: 8
+- parcial: 11
+- pendente: 3
+- condicional: 1
+- preparado: 1
+
+A auditoria estrutural passou; a leitura científica e a verificação das exclusões continuam abertas. O pesquisador mantém as decisões formais. Para concluir, comparar primeiro as 30 decisões cegas com as sugestões reservadas, ajustar o manual se a comparação justificar, revisar as propostas por registro e resolver ou encaminhar os metadados pendentes. Só depois gerar as disposições formais e os encaminhamentos.
+
+[Checklist](05_checklist_final.csv) · [Contagens](05_prisma_atualizado.json) · [Fluxo atual](05_prisma_flow.svg)

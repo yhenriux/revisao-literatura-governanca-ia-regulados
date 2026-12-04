@@ -1,0 +1,25 @@
+item,verificacao,estado,evidencia
+1,Importar todos os registros únicos,verificado,5316 IDs conferidos contra o aceite da Etapa 04
+2,Verificar títulos e resumos,verificado,Auditoria por ID e catálogo; 1 títulos e 8 resumos recuperados
+3,Identificar registros sem resumo,verificado,515 ausentes de origem; 507 permanecem sem resumo
+4,Definir categorias,verificado,Quatro valores documentados no manual
+5,Construir formulário,verificado,Matriz completa e piloto cego preparados
+6,Construir instruções,verificado,Manual com CI CE TR e prioridades
+7,Selecionar amostra,verificado,30 relatos com semente preservada e estratos 10/10/10
+8,Executar triagem piloto,parcial,Passagem assistida feita; 0/30 decisões humanas
+9,Analisar erros e divergências,parcial,Riscos observados; comparação depende das decisões humanas
+10,Ajustar instruções,pendente,Somente após comparar o piloto
+11,Registrar eventuais alterações,condicional,Nenhuma alteração de critérios aprovada nesta abertura
+12,Aplicar critérios a todos registros,parcial,5.316 relatos processados por regras; aplicação humana e leitura qualitativa integral pendentes
+13,Avaliar cada relato,parcial,Matriz de sinais e trechos; relevância científica não adjudicada
+14,Registrar decisão individual,pendente,Zero decisões humanas
+15,Justificar exclusões,parcial,161 propostas não cegas fundamentadas por tipo bibliográfico; sem exclusões formais
+16,Identificar potenciais,parcial,"Propostas de priorização registradas, sem encaminhamento formal"
+17,Encaminhar inconclusivos,parcial,Dossiê de metadados e fila de recuperação; disposições formais pendentes
+18,Identificar responsáveis,preparado,Campo obrigatório no validador
+19,Registrar ferramentas,verificado,"Regras, evidências e autoria das sugestões separadas das decisões humanas"
+20,Validar exclusões propostas,pendente,Nenhuma exclusão sugerida recebeu validação humana
+21,Auditar consistência,parcial,"Contagens, IDs, DOIs e pré-condições de exclusão checados; amostra de 98 para auditoria de conteúdo"
+22,Revisar contradições,parcial,Verificações de conflito de DOI e tipo executadas; confronto com decisões humanas pendente
+23,Reconciliar triagem e encaminhamentos,parcial,Conciliação da identificação e filas computacionais; disposições humanas pendentes
+24,Atualizar fluxo PRISMA,parcial,Fluxo PRISMA atualizado com contagens atuais; triagem formal ainda tem N=0

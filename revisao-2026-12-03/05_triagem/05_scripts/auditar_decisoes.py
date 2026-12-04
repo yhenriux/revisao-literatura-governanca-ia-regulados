@@ -37,11 +37,16 @@ def run_pilot(master,infile,suggestions,out):
     csvout(out/'05_divergencias_piloto.csv',list(diff[0]),diff)
     (out/'05_comparacao_piloto.json').write_text(json.dumps(dict(decisoes=len(ans),comparacao=counts,entra_no_prisma=False),ensure_ascii=False,indent=2))
 def run_formal(master,infile,prisma,out):
-    m=rs(master); r=validate(m,rs(infile),False); out.mkdir(parents=True,exist_ok=False)
+    full=rs(master); supplied=rs(infile)
+    aliases={x['record_id']:x['canonical_record_id'] for x in full if x.get('canonical_record_id') and x['canonical_record_id']!=x['record_id']}
+    if any(x.get('screening_decision','').strip() and x['record_id'] in aliases for x in supplied):
+        raise ValueError('Registrar decisão apenas no ID canônico, não na duplicata administrativa.')
+    m=[x for x in full if x['record_id'] not in aliases]
+    r=validate(m,[x for x in supplied if x['record_id'] not in aliases],False); out.mkdir(parents=True,exist_ok=False)
     f=['record_id']+DEC; idx={x['record_id']:x for x in r}
     for filename,values in [('05_registros_excluidos.csv',{'excluido'}),('05_registros_elegibilidade.csv',{'potencialmente_elegivel','incerto'}),('05_casos_inconclusivos.csv',{'incerto','metadados_insuficientes'})]:
         csvout(out/filename,f,[x for x in r if x['screening_decision'] in values])
-    fields=list(m[0]); csvout(out/'05_triagem_todos_registros.csv',fields,[x|idx.get(x['record_id'],{}) for x in m])
+    fields=list(full[0]); csvout(out/'05_triagem_todos_registros.csv',fields,[x|idx.get(x['record_id'],{}) for x in full])
     c=Counter(x['screening_decision'] for x in r);p=json.loads(prisma.read_text());assert p['registros_unicos']==len(m)
     forwarded=c['incerto']+c['potencialmente_elegivel'];closed=forwarded+c['excluido'];none=len(m)-len(r)
     assert len(m)==closed+c['metadados_insuficientes']+none

@@ -1,0 +1,35 @@
+{
+  "linhas": 5316,
+  "linhas_com_alerta_auditadas": 1057,
+  "estado_doi_5316": {
+    "DOI e título confirmado": 4708,
+    "sem DOI confirmado após busca delimitada": 386,
+    "não localizado em Crossref/DataCite": 29,
+    "DOI recuperado e confirmado": 14,
+    "título divergente; não confirmar": 54,
+    "título próximo; requer conferência": 55,
+    "DOI confirmado por título principal, autoria, ano e veículo": 19,
+    "DOI ainda não confirmado; evidência insuficiente": 30,
+    "metadados sem título": 3,
+    "sem DOI e sem metadados mínimos para comparação": 18
+  },
+  "consultas_por_registro": {
+    "consultas_recebidas": 288,
+    "consultas_falhas_ou_incompletas": 228
+  },
+  "title": {
+    "ausentes_antes": 3,
+    "ausentes_depois": 2,
+    "recuperados": 1
+  },
+  "abstract": {
+    "ausentes_antes": 515,
+    "ausentes_depois": 507,
+    "recuperados": 8
+  },
+  "doi_documentado": {
+    "ausentes_antes": 575,
+    "ausentes_depois": 575,
+    "recuperados": 0
+  }
+}
