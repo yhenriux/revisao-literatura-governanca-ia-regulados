@@ -15,7 +15,7 @@
 | Commit de referência do depósito | [`070d1e9`](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169) |
 | Emenda A03 | Preparada antes da coleta formal; publicada no GitHub e ainda não publicada no OSF. Ver [validação](../03_coleta/03_melhoria_cobertura.md). |
 | Regra de início da busca | Commit público anterior à execução contém protocolo, emenda e consultas; a publicação OSF é relatada separadamente. |
-| Execução formal | Não iniciada. Busca anterior e piloto divulgados somente como histórico/exploração |
+| Execução formal | Iniciada em 04/12/2026 às 01:34:24 UTC (03/12 às 22:34:24 em Brasília), após conferir o [commit público](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/43cfc7825456592dae265dfd4a529538d1e2987a) que fixa o protocolo e as 12 consultas; a coleta não está concluída. Pilotos permanecem fora do PRISMA. |
 
 ## R2. Preparação para registro prospectivo
 
