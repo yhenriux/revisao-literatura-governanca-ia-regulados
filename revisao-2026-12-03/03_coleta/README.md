@@ -12,3 +12,5 @@ A estratégia vive no [anexo do protocolo](../02_protocolo/03_estrategia_busca.m
 Cada rota guarda os retornos originais, suas URLs sem credenciais, hashes e um manifesto com total informado e efetivamente recuperado. IDs repetidos dentro de uma rota, alteração do total no meio da coleta, respostas inválidas e exportação truncada são erros, não totais reconciliados. Se uma consulta do PubMed ou OpenAlex ultrapassar 10.000 registros, a execução trava para particionamento documentado, em vez de aceitar um recorte. Manter dados brutos e resumos cuja redistribuição não esteja autorizada fora do GitHub público.
 
 A fila une registros por DOI ou PMID somente quando os identificadores não entram em conflito. As ocorrências e suas origens permanecem rastreáveis. Títulos iguais ou conflitos de identidade geram pares para conferência, não exclusões. Campos de triagem, leitura integral e sugestão começam vazios. A fila de bases não é o PRISMA final: a busca por citações precisa ser executada e vinculada separadamente, e só o pesquisador decide elegibilidade.
+
+Ver [verificação técnica](QA_etapa_03.md) para o escopo e os limites do ensaio de integração.
