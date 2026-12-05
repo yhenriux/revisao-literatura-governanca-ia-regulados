@@ -12,14 +12,14 @@ item,verificacao,estado,evidencia
 11,Registrar eventuais alterações,condicional,Nenhuma alteração de critérios aprovada nesta abertura
 12,Aplicar critérios a todos registros,parcial,5.316 relatos processados por regras; aplicação humana e leitura qualitativa integral pendentes
 13,Avaliar cada relato,parcial,Matriz de sinais e trechos; relevância científica não adjudicada
-14,Registrar decisão individual,pendente,Zero decisões humanas
+14,Registrar decisão individual,parcial,50/5303 decisões formais com critério e justificativa
 15,Justificar exclusões,parcial,161 propostas não cegas fundamentadas por tipo bibliográfico; sem exclusões formais
 16,Identificar potenciais,parcial,"Propostas de priorização registradas, sem encaminhamento formal"
 17,Encaminhar inconclusivos,parcial,Dossiê de metadados e fila de recuperação; disposições formais pendentes
 18,Identificar responsáveis,preparado,Campo obrigatório no validador
 19,Registrar ferramentas,verificado,"Regras, evidências e autoria das sugestões separadas das decisões humanas"
-20,Validar exclusões propostas,pendente,Nenhuma exclusão sugerida recebeu validação humana
+20,Validar exclusões propostas,parcial,32 exclusões humanas no primeiro lote; demais propostas não são decisões
 21,Auditar consistência,parcial,"Contagens, IDs, DOIs e pré-condições de exclusão checados; amostra de 98 para auditoria de conteúdo"
 22,Revisar contradições,parcial,Verificações de conflito de DOI e tipo executadas; confronto com decisões humanas pendente
-23,Reconciliar triagem e encaminhamentos,parcial,Conciliação da identificação e filas computacionais; disposições humanas pendentes
-24,Atualizar fluxo PRISMA,parcial,Fluxo PRISMA atualizado com contagens atuais; triagem formal ainda tem N=0
+23,Reconciliar triagem e encaminhamentos,parcial,50 registros triados; 32 excluídos e 18 encaminhados
+24,Atualizar fluxo PRISMA,parcial,PRISMA intermediário atualizado após Lote 01
