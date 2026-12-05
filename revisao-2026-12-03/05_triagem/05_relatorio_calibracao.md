@@ -1,5 +1,15 @@
-# Calibração de títulos e resumos
+# Calibração de títulos e resumos | 5 de dezembro de 2026
 
-Amostra intencional de 30 relatos, com 10 em cada estrato inicial. Houve passagem qualitativa assistida, sem efeito sobre a elegibilidade. Até o fechamento deste pacote não foi recebida nenhuma decisão humana do piloto.
+O único pesquisador responsável devolveu o parecer dos 30 registros do piloto cego antes de ter acesso às sugestões reservadas no formulário do piloto. A correspondência entre IDs da amostra e IDs canônicos foi conferida. Nesta fase de calibração: **4 potencialmente elegíveis, 3 incertos e 23 excluídos**. Entre as 23 exclusões, 13 foram justificadas pelo tipo documental, literatura cinzenta ou ausência de revisão por pares da versão examinada. Essas decisões não foram aplicadas automaticamente à triagem formal.
 
-Os rótulos do piloto foram omitidos dos materiais de leitura. Após receber as 30 primeiras avaliações humanas, comparar divergências de materialidade do LLM, nexo, tipo de publicação, justificativa e potencial exclusão indevida. Manter rastreio de ajustes nas instruções. Não extrapolar resultados da amostra para prevalência nem tratar comparação IA–pesquisador como concordância entre examinadores independentes.
+| Decisão humana \ Sugestão inicial | Exclusão | Incerto | Metadados insuficientes | Potencialmente elegível |
+|---|---:|---:|---:|---:|
+| Excluído | 10 | 9 | 3 | 1 |
+| Incerto | 0 | 1 | 0 | 2 |
+| Potencialmente elegível | 0 | 1 | 0 | 3 |
+
+Houve **14 correspondências de categoria e 16 diferenças**. Em 13 casos, o assistente não propôs exclusão e o pesquisador excluiu; em nenhum caso desta amostra o assistente propôs excluir um dos sete relatos que o pesquisador manteve como potencial ou incerto. Isso descreve a amostra intencional e não estima sensibilidade, taxa de erro na população ou concordância entre revisores humanos. Não foi calculado kappa.
+
+Ajustes incorporados ao [manual](05_manual_triagem.md): conferir tipo e versão primeiro na leitura, exigir materialidade do LLM e interação no objeto, tornar explícita a dúvida que motiva retenção e distinguir avaliação técnica de evidência de governança. Mantêm-se os critérios e os códigos do protocolo, a regra de DOI e a seleção por um pesquisador. Os rótulos auxiliares do parecer são preservados privadamente e não criam critérios novos. A categorização normativa e de contexto segue o protocolo, sem uma nova trilha ou exclusão por indexação ou taxa editorial. O parecer por ID e a trilha de transcrição permanecem privados.
+
+**Próximo marco:** primeiro lote de 50 relatos canônicos fora do piloto, preparados para avaliação formal. **0/5.303 decisões formais** na abertura do lote.
