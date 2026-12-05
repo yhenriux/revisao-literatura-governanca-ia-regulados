@@ -22,7 +22,7 @@ Europe PMC: 288 avaliações por registro com resposta completa e 228 com falha 
 
 ## Calibração, processamento e qualidade
 
-Os 30 relatos da calibração continuam cegos. Passagem assistida inicial realizada; **0/30 avaliações humanas recebidas**. Não foi possível estimar erros, concluir a calibração ou alterar critérios com base nela. As regras das filas são provisórias até essa comparação.
+Após o processamento inicial, os 30 relatos foram avaliados pelo pesquisador em piloto cego: quatro potenciais, três incertos e 23 exclusões. A [calibração de 5 de dezembro](05_relatorio_calibracao.md) registra a comparação por categoria e os ajustes operacionais. A fila computacional abaixo é um retrato da pré-triagem; o piloto não constitui decisão formal.
 
 As 5.316 linhas foram processadas por regras documentadas para sinalizar evidência textual, lacunas e tipos documentais. Propostas de exclusão exigem DOI confirmado e concordância de tipo entre catálogo e fonte, não ausência de palavras-chave. Indícios de LLM, governança, setor e regime não demonstram inclusão nem substituem análise de sentido do texto. A segunda passagem assistida examinou títulos e trechos de resumos de 12 relatos fora do piloto. A leitura mostrou que revisões secundárias e preprints podiam receber prioridade por força dos termos temáticos; a regra foi ajustada para preservar esses casos como incertos, e capítulos com possível vínculo a anais não recebem proposta de exclusão automática. A matriz guarda as 12 notas e uma amostra reprodutível mais ampla de 98 registros para auditoria. Foram verificados unicidade canônica, cobertura, pré-condições e partições. Não houve segundo avaliador independente.
 
@@ -36,12 +36,12 @@ As 5.316 linhas foram processadas por regras documentadas para sinalizar evidên
 
 ## Checklist (24 controles)
 
-- verificado: 8
-- parcial: 11
-- pendente: 3
+- verificado: 11
+- parcial: 9
+- pendente: 2
 - condicional: 1
 - preparado: 1
 
-A auditoria estrutural passou; a leitura científica e a verificação das exclusões continuam abertas. O pesquisador mantém as decisões formais. Para concluir, comparar primeiro as 30 decisões cegas com as sugestões reservadas, ajustar o manual se a comparação justificar, revisar as propostas por registro e resolver ou encaminhar os metadados pendentes. Só depois gerar as disposições formais e os encaminhamentos.
+A auditoria estrutural passou; a leitura científica e a verificação das exclusões continuam abertas. O pesquisador mantém as decisões formais. Para concluir, aplicar o manual calibrado ao primeiro lote formal, revisar as propostas por registro e resolver ou encaminhar os metadados pendentes. Só depois gerar as disposições formais e os encaminhamentos.
 
 [Checklist](05_checklist_final.csv) · [Contagens](05_prisma_atualizado.json) · [Fluxo atual](05_prisma_flow.svg)
