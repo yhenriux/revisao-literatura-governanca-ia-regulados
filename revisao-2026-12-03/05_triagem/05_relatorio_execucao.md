@@ -37,8 +37,7 @@ As 5.316 linhas foram processadas por regras documentadas para sinalizar evidên
 ## Checklist (24 controles)
 
 - verificado: 11
-- parcial: 9
-- pendente: 2
+- parcial: 11
 - condicional: 1
 - preparado: 1
 
