@@ -6,9 +6,9 @@ item,verificacao,estado,evidencia
 5,Construir formulário,verificado,Matriz completa e piloto cego preparados
 6,Construir instruções,verificado,Manual com CI CE TR e prioridades
 7,Selecionar amostra,verificado,30 relatos com semente preservada e estratos 10/10/10
-8,Executar triagem piloto,parcial,Passagem assistida feita; 0/30 decisões humanas
-9,Analisar erros e divergências,parcial,Riscos observados; comparação depende das decisões humanas
-10,Ajustar instruções,pendente,Somente após comparar o piloto
+8,Executar triagem piloto,verificado,30/30 decisões cegas conferidas por ID
+9,Analisar erros e divergências,verificado,14 categorias coincidentes e 16 divergentes; comparação descritiva
+10,Ajustar instruções,verificado,Manual revisado após calibração sem mudar elegibilidade
 11,Registrar eventuais alterações,condicional,Nenhuma alteração de critérios aprovada nesta abertura
 12,Aplicar critérios a todos registros,parcial,5.316 relatos processados por regras; aplicação humana e leitura qualitativa integral pendentes
 13,Avaliar cada relato,parcial,Matriz de sinais e trechos; relevância científica não adjudicada
