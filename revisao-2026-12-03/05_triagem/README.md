@@ -8,4 +8,4 @@
 - [Contagens reproduzíveis](05_prisma_atualizado.json) e [diagrama PRISMA](05_prisma_flow.svg)
 - [Scripts de preparação e auditoria](05_scripts/)
 
-O piloto cego de 30 relatos foi calibrado em 05/12/2026. O primeiro lote foi incorporado em 05/12/2026. O segundo lote privado está preparado para decisão pelo pesquisador. O repositório público não inclui matrizes individuais, identificadores de registros, resumos, respostas brutas nem sugestões privadas.
+O piloto cego de 30 relatos foi calibrado em 05/12/2026. O primeiro lote foi incorporado em 05/12/2026. Para os alinhamentos seguintes, a matriz privada única reúne os 5.303 relatos, separando decisões formais, pareceres de piloto e sugestões. A organização do arquivo não altera o PRISMA nem os critérios. O repositório público não inclui matrizes individuais, identificadores de registros, resumos, respostas brutas nem sugestões privadas.
