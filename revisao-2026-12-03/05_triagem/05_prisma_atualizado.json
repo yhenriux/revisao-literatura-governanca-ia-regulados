@@ -1,5 +1,5 @@
 {
-  "estado": "Etapa 05 aberta; piloto cego calibrado; triagem formal ainda sem decisões",
+  "estado": "Etapa 05 aberta: piloto concluído e Lote 01 incorporado",
   "formal": true,
   "identificados_bases": 7209,
   "identificados_citacoes": 228,
@@ -27,8 +27,8 @@
     "cit_W4416122040_cite": 44
   },
   "ocorrencias_sem_doi": 524,
-  "triados": 0,
-  "excluidos_titulo_resumo": 0,
+  "triados": 50,
+  "excluidos_titulo_resumo": 32,
   "textos_procurados": null,
   "textos_nao_obtidos": null,
   "textos_avaliados": null,
@@ -38,9 +38,9 @@
   "relatos_com_alerta_doi": 575,
   "protocolo_busca_commit": "43cfc7825456592dae265dfd4a529538d1e2987a",
   "registrados_para_triagem": 5303,
-  "encaminhados_texto_integral": 0,
+  "encaminhados_texto_integral": 18,
   "metadados_pendentes_de_decisao": 0,
-  "sem_decisao": 5303,
+  "sem_decisao": 5253,
   "piloto_decisoes_registradas": 30,
   "reconciliacao_pre_triagem": {
     "ids_recebidos_etapa04": 5316,
@@ -104,5 +104,15 @@
     "mesma_categoria": 14,
     "categoria_diferente": 16,
     "entra_no_prisma": false
-  }
+  },
+  "triagem_concluida": false,
+  "lotes_formais": [
+    {
+      "lote": "01",
+      "decisoes": 50,
+      "excluidos": 32,
+      "potencialmente_elegiveis": 11,
+      "incertos": 7
+    }
+  ]
 }
