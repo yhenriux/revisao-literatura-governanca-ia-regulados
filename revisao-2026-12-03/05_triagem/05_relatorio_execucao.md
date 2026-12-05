@@ -4,7 +4,7 @@
 
 ## Reconciliação
 
-7.209 ocorrências de bases + 228 de citações = 7.437 ocorrências. Após as 2.121 remoções da Etapa 04 foram recebidos **5.316 IDs**. A auditoria de pré-triagem vinculou **13 IDs redundantes em 12 grupos de DOI**, conferindo título, autoria, ano e veículo e preservando cada ocorrência. O novo balanço é **7.437 - 2.134 = 5.303 relatos canônicos** para decisão. As 13 remoções são duplicatas, não exclusões científicas. Não se reescreveu o snapshot de origem. **0 decisões formais, 0 exclusões e 0 encaminhamentos formais**. A Etapa 06 não foi liberada.
+7.209 ocorrências de bases + 228 de citações = 7.437 ocorrências. Após as 2.121 remoções da Etapa 04 foram recebidos **5.316 IDs**. A auditoria de pré-triagem vinculou **13 IDs redundantes em 12 grupos de DOI**, conferindo título, autoria, ano e veículo e preservando cada ocorrência. O novo balanço é **7.437 - 2.134 = 5.303 relatos canônicos** para decisão. As 13 remoções são duplicatas, não exclusões científicas. Não se reescreveu o snapshot de origem. No congelamento inicial eram **0 decisões formais, 0 exclusões e 0 encaminhamentos formais**. A Etapa 06 não foi liberada.
 
 ## Metadados
 
@@ -45,3 +45,8 @@ As 5.316 linhas foram processadas por regras documentadas para sinalizar evidên
 A auditoria estrutural passou; a leitura científica e a verificação das exclusões continuam abertas. O pesquisador mantém as decisões formais. Para concluir, aplicar o manual calibrado ao primeiro lote formal, revisar as propostas por registro e resolver ou encaminhar os metadados pendentes. Só depois gerar as disposições formais e os encaminhamentos.
 
 [Checklist](05_checklist_final.csv) · [Contagens](05_prisma_atualizado.json) · [Fluxo atual](05_prisma_flow.svg)
+
+
+## Progresso formal após o Lote 01 · 05/12/2026
+
+O pesquisador devolveu as 50 decisões do primeiro lote. Conferiram-se todos os IDs, metadados de origem e justificativas; não há sobreposição com o piloto. **32 exclusões** (23 CE-05, 8 CE-01 e 1 CE-02); **18 relatos encaminhados para futura leitura integral** (11 potencialmente elegíveis e 7 incertos). São **50/5.303 triados**, com **5.253 ainda sem decisão formal**. Encaminhamento não significa inclusão ou início da Etapa 06. A matriz nominal e a planilha recebida são privadas.
