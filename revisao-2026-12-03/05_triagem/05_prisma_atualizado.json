@@ -1,5 +1,5 @@
 {
-  "estado": "Etapa 05 aberta; enriquecimento e priorização concluídos; triagem formal não iniciada",
+  "estado": "Etapa 05 aberta; piloto cego calibrado; triagem formal ainda sem decisões",
   "formal": true,
   "identificados_bases": 7209,
   "identificados_citacoes": 228,
@@ -41,7 +41,7 @@
   "encaminhados_texto_integral": 0,
   "metadados_pendentes_de_decisao": 0,
   "sem_decisao": 5303,
-  "piloto_decisoes_registradas": 0,
+  "piloto_decisoes_registradas": 30,
   "reconciliacao_pre_triagem": {
     "ids_recebidos_etapa04": 5316,
     "grupos_doi": 12,
@@ -96,5 +96,13 @@
       "ausentes_depois": 575,
       "recuperados": 0
     }
+  },
+  "calibracao_piloto": {
+    "potencialmente_elegivel": 4,
+    "incerto": 3,
+    "excluido": 23,
+    "mesma_categoria": 14,
+    "categoria_diferente": 16,
+    "entra_no_prisma": false
   }
 }
