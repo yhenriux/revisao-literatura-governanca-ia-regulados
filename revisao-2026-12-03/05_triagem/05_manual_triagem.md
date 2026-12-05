@@ -29,3 +29,10 @@ O formulário privado apresenta títulos e resumos sem mostrar a classificação
 Rotina formal: ler, registrar decisão/critério/motivo/responsável/data; encaminhar potencial e incerto para texto integral; recuperar e adjudicar metadados insuficientes. Toda proposta de exclusão precisa de confirmação humana explícita. Emendas, se necessárias, entram com data no registro canônico, não são ajustes silenciosos. Para fechar a fase, reconciliar a base única, as decisões, a recuperação pendente e as listas de encaminhamento com o PRISMA, sem contar a Etapa 06 como iniciada.
 
 Os dados bibliográficos e as sugestões por registro ficam no pacote privado. No GitHub entram método, código, checklist e números agregados.
+
+## Ajustes operacionais após a calibração (05/12/2026)
+
+- Começar a leitura pelo tipo documental e pela versão. Confirmar com o depósito, a editora ou os anais quando houver ambiguidade; a etiqueta do índice ou o único DOI do preprint não demonstram revisão por pares. Não usar taxa, velocidade declarada ou ausência de indexação como motivo independente de exclusão.
+- Separar LLM material da IA genérica e interação conversacional de extração offline; só excluir por CE-01 quando inequívoco. Uma referência a um setor não demonstra nexo regulatório; citar a obrigação, autoridade ou regime aplicável e sua ligação com a função. Para aconselhamento escolar, aplicar CI-03 caso a caso, sem inclusão ou veto setorial automático.
+- Não excluir por ausência de menção a governança no resumo. Usar CE-02 quando o caráter exclusivamente técnico estiver claro; se a avaliação puder fundamentar controle, supervisão ou responsabilidade, manter e verificar no texto completo. Em cada classificação incerta, registrar o critério duvidoso e o que verificar.
+- A ordem de inspeção não altera a hierarquia oficial dos motivos; rótulos auxiliares não substituem os códigos CE e CI. Revisões secundárias e preprints isolados seguem TR-01 quando úteis como contexto. Vincular versões sem substituir identificadores ou duplicar o relato. Não aplicar regras novas de elegibilidade com base só no piloto.
