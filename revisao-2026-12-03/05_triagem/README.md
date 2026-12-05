@@ -8,4 +8,4 @@
 - [Contagens reproduzíveis](05_prisma_atualizado.json) e [diagrama PRISMA](05_prisma_flow.svg)
 - [Scripts de preparação e auditoria](05_scripts/)
 
-Começar pelo formulário privado dos 30 relatos do piloto. Somente depois da comparação cega é possível calibrar e concluir a validação científica. O repositório público não inclui matrizes individuais, identificadores de registros, resumos, respostas brutas nem sugestões privadas.
+O piloto cego de 30 relatos foi calibrado em 05/12/2026. O primeiro lote privado contém 50 novos relatos para decisão formal pelo pesquisador. O repositório público não inclui matrizes individuais, identificadores de registros, resumos, respostas brutas nem sugestões privadas.
