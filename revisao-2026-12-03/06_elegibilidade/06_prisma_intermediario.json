@@ -9,11 +9,29 @@
   "em_reserva_metadados": 348,
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
-    "rotas_oa_indicadas": 2892,
-    "documentos_com_tentativas_registradas": 120,
-    "recuperados_conferidos": 34,
-    "tentativas_pendentes_ou_sem_validacao": 86,
-    "documentos_ainda_sem_tentativa": 4490
+    "rotas_oa_indicadas": 3285,
+    "documentos_com_tentativas_registradas": 348,
+    "recuperados_conferidos": 139,
+    "tentativas_pendentes_ou_sem_validacao": 209,
+    "documentos_ainda_sem_tentativa": 4262,
+    "formatos_ou_versoes": {
+      "xml": 103,
+      "preprint": 33,
+      "pdf": 3
+    },
+    "respostas_por_tentativa": {
+      "TimeoutError": 94,
+      "URLError": 115,
+      "200": 210,
+      "403": 77,
+      "400": 7,
+      "202": 8,
+      "500": 3
+    },
+    "descoberta_complementar_Dois_consultados": 1190,
+    "descoberta_complementar_respostas": {
+      "200": 34
+    }
   },
   "documentos_nao_recuperados_definitivamente": null,
   "elegibilidade_formal": {
