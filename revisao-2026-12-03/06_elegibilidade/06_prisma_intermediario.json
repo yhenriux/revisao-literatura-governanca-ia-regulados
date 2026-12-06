@@ -10,27 +10,27 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1246,
-    "recuperados_conferidos": 619,
-    "tentativas_pendentes_ou_sem_validacao": 627,
-    "documentos_ainda_sem_tentativa": 3364,
+    "documentos_com_tentativas_registradas": 1249,
+    "recuperados_conferidos": 624,
+    "tentativas_pendentes_ou_sem_validacao": 625,
+    "documentos_ainda_sem_tentativa": 3361,
     "formatos_ou_versoes": {
       "xml": 374,
-      "pdf": 98,
+      "pdf": 103,
       "html": 1,
       "preprint": 146
     },
     "respostas_por_tentativa": {
       "TimeoutError": 341,
       "URLError": 207,
-      "200": 1460,
-      "403": 174,
+      "200": 1465,
+      "403": 175,
+      "301": 2,
       "400": 21,
       "303": 5,
       "202": 23,
       "500": 8,
-      "302": 13,
-      "301": 1,
+      "302": 14,
       "410": 2
     },
     "descoberta_complementar_Dois_consultados": 1190,
@@ -46,25 +46,25 @@
       }
     },
     "descoberta_openaire": {
-      "dois_consultados": 1572,
+      "dois_consultados": 1747,
       "respostas": {
-        "200": 61,
+        "200": 68,
         "URLError": 2
       },
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 98,
-      "relatos_em_aberto": 37,
-      "relatos_com_copia_conferida": 37,
-      "relatos_com_leitura_publica_sem_copia": 24
+      "relatos_checados": 105,
+      "relatos_em_aberto": 38,
+      "relatos_com_copia_conferida": 42,
+      "relatos_com_leitura_publica_sem_copia": 25
     },
     "descoberta_semantic_scholar": {
-      "dois_submetidos": 1600,
+      "dois_submetidos": 1800,
       "dois_em_lotes_aceitos": 1200,
       "respostas": {
         "200": 6,
-        "429": 2
+        "429": 3
       }
     },
     "identidade_crossref": {
@@ -89,10 +89,10 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 232,
-      "destinos_canonicos_localizados": 214,
+      "relatos_consultados": 235,
+      "destinos_canonicos_localizados": 217,
       "respostas": {
-        "302": 224,
+        "302": 227,
         "URLError": 8
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
@@ -117,13 +117,13 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-06T10:15:14.803964+00:00",
+    "auditado_utc": "2026-12-06T11:18:10.988550+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 2255,
-    "textos_hash_conferido": 619,
+    "tentativas_verificadas": 2263,
+    "textos_hash_conferido": 624,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1194,
@@ -133,31 +133,32 @@
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
-        "recuperado_conferido": 147,
-        "rota_oa_localizada_sem_recuperacao": 97,
-        "tentativa_em_aberto": 78
+        "recuperado_conferido": 152,
+        "rota_oa_localizada_sem_recuperacao": 94,
+        "tentativa_em_aberto": 76
       }
     }
   },
   "ultima_rodada_recuperacao": {
-    "inicio_utc": "2026-12-06T10:13:43Z",
-    "auditoria_utc": "2026-12-06T10:15:14.803964+00:00",
-    "relatos_com_tentativa_na_rodada": 30,
+    "inicio_utc": "2026-12-06T11:16:11Z",
+    "auditoria_utc": "2026-12-06T11:18:10.988550+00:00",
+    "relatos_com_tentativa_na_rodada": 8,
     "tentativas_de_obtencao_por_fonte": {
-      "PDF arXiv com identidade Atom (cópia privada)": 11,
-      "PDF editorial catalogado de versão publicada": 16,
       "PDF localizado por busca dirigida": 3,
-      "PDF público localizado por busca dirigida: repositório universitário aberto": 1
+      "PDF público localizado por busca dirigida: biblioteca nacional aberta": 1,
+      "PDF público localizado por busca dirigida: editora": 2,
+      "PDF público localizado por busca dirigida: repositório universitário aberto": 2
     },
     "novas_copias_por_fonte": {
-      "PDF arXiv com identidade Atom (cópia privada)": 4,
-      "PDF público localizado por busca dirigida: repositório universitário aberto": 1
+      "PDF público localizado por busca dirigida: biblioteca nacional aberta": 1,
+      "PDF público localizado por busca dirigida: editora": 2,
+      "PDF público localizado por busca dirigida: repositório universitário aberto": 2
     },
     "total_novas_copias": 5,
     "acumulados": {
-      "copias_privadas_conferidas": 619,
-      "somente_leitura": 24,
-      "sem_acesso_integral_confirmado": 3967
+      "copias_privadas_conferidas": 624,
+      "somente_leitura": 25,
+      "sem_acesso_integral_confirmado": 3961
     },
     "nota": "Não classifica elegibilidade nem esgotamento. Consultas de descoberta e metadados são relatadas separadamente nas contagens."
   }
