@@ -21,12 +21,14 @@ def hosts(rs):
 assert len(docs)==len({d['document_id'] for d in docs})
 table=[]
 counts=Counter()
+allowed_read={r['document_id'] for r in read('06_busca_dirigida.csv') if r['situacao_final']=='leitura_integral_publica_sem_copia'} if (v/'06_busca_dirigida.csv').exists() else set()
 for d in docs:
     k=d['document_id']
     history=attempts[k]
     tried={a['url'] for a in history}|{a['url_final'] for a in history}
     fresh=routes[k]-tried
     if d['estado_recuperacao']=='recuperado_conferido': decision='texto_recuperado_conferido'
+    elif k in allowed_read: decision='leitura_integral_publica_sem_copia'
     elif fresh: decision='ha_indicio_catalogado_nao_testado'
     elif not routes[k] and not history: decision='descoberta_de_rota_pendente'
     else: decision='sem_nova_rota_catalogada_auditoria_pendente'
