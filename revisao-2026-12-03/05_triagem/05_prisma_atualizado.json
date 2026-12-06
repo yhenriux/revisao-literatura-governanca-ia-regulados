@@ -1,5 +1,5 @@
 {
-  "estado": "Etapa 05 aberta: segunda passagem assistida concluída; adjudicação conforme protocolo pendente",
+  "estado": "Etapa 05 aberta: 335 exclusões aprovadas em bloco; fila preliminar e metadados pendentes",
   "formal": false,
   "identificados_bases": 7209,
   "identificados_citacoes": 228,
@@ -28,7 +28,7 @@
   },
   "ocorrencias_sem_doi": 524,
   "triados": null,
-  "excluidos_titulo_resumo": null,
+  "excluidos_titulo_resumo": 335,
   "textos_procurados": null,
   "textos_nao_obtidos": null,
   "textos_avaliados": null,
@@ -93,5 +93,16 @@
     },
     "amostra_estratificada_para_controle": 42,
     "releituras_assistidas": 12
-  }
+  },
+  "exclusoes_aprovadas": {
+    "total": 335,
+    "criterio": {
+      "CE-05": 335
+    },
+    "modo": "aprovação explícita em bloco pelo pesquisador; triagem assistida e auditoria documental",
+    "data_local": "2026-12-05",
+    "verificacao_individual_documentada": 0,
+    "reabertos_fora_do_aceite": 167
+  },
+  "nota_excluidos_titulo_resumo": "Subtotal vigente de exclusões autorizadas; não equivale a fluxo final nem a revisão humana individual dos registros."
 }

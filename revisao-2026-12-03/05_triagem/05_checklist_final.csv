@@ -13,12 +13,12 @@ item,controle,estado,evidencia
 12,Aplicar critérios em todos os registros,parcial,segunda passagem sobre a matriz inteira; não equivale a leitura semântica integral
 13,Avaliar relevância,parcial,12 releituras específicas; sinais por RQ auxiliares não são evidência de inclusão
 14,Registrar decisão individual,parcial,classificações e notas preenchidas por ID; adjudicação humana não documentada
-15,Justificar exclusões,parcial,335 propostas com evidência; sem resultado formal
+15,Justificar exclusões,aceite_em_bloco,335 exclusões justificadas e aprovadas em bloco; razões individuais preservadas no pacote privado
 16,Identificar potenciais,atendido_assistido,387 potencialmente elegíveis
 17,Encaminhar inconclusivos,parcial,4.223 incertos na fila preliminar; 356 dirigidos à recuperação
 18,Identificar responsáveis,atendido_assistido,autoria assistida identificada; nenhuma certificação humana presumida
 19,Registrar automação,atendido,"regra, origem, script e evidência identificados; não há revisor independente"
-20,Validar exclusões,pendente,335 aguardam confirmação conforme protocolo
+20,Validar exclusões,aceite_em_bloco,335 propostas CE-05 aprovadas em bloco pelo pesquisador; sem revisão individual documentada
 21,Auditar consistência,atendido_assistido,"IDs, categorias, razões, duplicatas e proveniência checados"
 22,Revisar contradições,parcial,167 propostas reabertas; alertas de identidade e versão não adjudicados
 23,Reconciliar contagens,atendido_assistido,"matriz, terminal e PRISMA reconciliados; formal ainda nulo"

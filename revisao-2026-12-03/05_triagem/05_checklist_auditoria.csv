@@ -8,4 +8,4 @@ AUD-06,Critério material,"Não excluir pela ausência de palavras-chave, setor,
 AUD-07,Contraprova amostral,"Estratificar por fonte, setor e categoria; identificar leitura assistida",atendido_assistido,42 estratos e 12 releituras qualitativas não independentes
 AUD-08,Responsabilidade,Autorização operacional não equivale a verificação humana por item,atendido,registro anterior formal não sustentado; campo de validação não preenchido por IA
 AUD-09,PRISMA,"Separar contabilização administrativa, triagem assistida e fluxo formal",atendido_intermediario,7.437 - 2.136 = 5.301; campos formais não fechados
-AUD-10,Aceite,Confirmar exclusões e encaminhamentos conforme protocolo; não relatar fechamento prematuro,pendente,a fila de texto integral continua preliminar
+AUD-10,Aceite,Confirmar exclusões e encaminhamentos conforme protocolo; não relatar fechamento prematuro,parcial,335 propostas aprovadas em bloco; fila preliminar e metadados ainda pendentes

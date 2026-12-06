@@ -1,5 +1,7 @@
 # Auditoria da triagem de títulos e resumos
 
+**Aceite registrado em 05/12/2026 (Brasília):** o pesquisador aprovou em bloco as 335 propostas documentais CE-05. O aceite autoriza excluir esses relatos; não documenta leitura individual nem revisão independente. Os 167 casos reabertos estão fora do aceite. A auditoria abaixo descreve a rodada anterior à aprovação.
+
 **Data local:** 05/12/2026. Segunda passagem assistida, com disposições provisórias. Os critérios de elegibilidade do protocolo não foram modificados.
 
 **Unidade:** relato bibliográfico, não estudo. Das 7.437 ocorrências (7.209 bases, 228 citações), 2.121 duplicações foram removidas na Etapa 04, 13 foram vinculadas antes da matriz integral e duas foram confirmadas nesta auditoria. As duas últimas são o mesmo artigo com e sem DOI, confirmado por título, autoria, ano, veículo e página institucional ou PubMed. Os IDs não foram apagados. Restam **5.301 relatos canônicos**.
