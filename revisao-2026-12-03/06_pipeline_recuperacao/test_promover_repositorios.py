@@ -19,6 +19,9 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://periodicos.newsciencepubl.com/arace/article/download/12683/13760'))
         self.assertTrue(accepts('https://ijsrcseit.com/home/article/download/CSEIT2612545/CSEIT2612545'))
         self.assertFalse(accepts('https://ijsrcseit.com/home/article/download/CSEIT2612545/profile'))
+        self.assertTrue(accepts('https://academica-e.unavarra.es/bitstreams/e844ddac-20cf-4239-bfd8-220a57d6d6ff/download'))
+        self.assertTrue(accepts('https://bovine-ojs-tamu.tdl.org/bovine/article/download/9511/9101'))
+        self.assertFalse(accepts('https://bovine-ojs-tamu.tdl.org/bovine/article/download/9511/9101?token=private'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

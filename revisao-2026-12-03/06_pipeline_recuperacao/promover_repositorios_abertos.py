@@ -3,6 +3,23 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'academic-publishing.org':r'/index[.]php/ejel/article/download/[0-9]+/[0-9]+',
+'academica-e.unavarra.es':r'/bitstreams/[0-9a-f-]{36}/download',
+'aemps.ewapub.com':r'/article/view/[0-9]+[.]pdf',
+'ai.nejm.org':r'/doi/pdf/10[.]1056/[a-z0-9]+',
+'aijcst.org':r'/index[.]php/aijcst/article/download/[0-9]+/[0-9]+',
+'aip.vse.cz':r'/doi/10[.]18267/j[.]aip[.][0-9]+[.]pdf',
+'api.eurokd.com':r'/Uploads/Article/[0-9]+/[a-z0-9.]+[.]pdf',
+'apospublications.com':r'/content/[0-9]+/[0-9]{4}/[0-9]+/[0-9]+/pdf/APOS-[0-9]+-[0-9]+[.]pdf',
+'archbreastcancer.com':r'/index[.]php/abc/article/download/[0-9]+/[0-9]+',
+'arhivzatehnickenauke.com':r'/article/[0-9]+/pdf/download',
+'bovine-ojs-tamu.tdl.org':r'/bovine/article/download/[0-9]+/[0-9]+',
+'brill.com':r'/downloadpdf/journals/[a-z0-9]+/[0-9]+/[0-9]+/article-[a-z0-9_]+[.]pdf',
+'jopir.in':r'/index[.]php/journals/article/download/[0-9]+/[0-9]+',
+'karger.com':r'/[a-z0-9]+/article-pdf/(?:doi/10[.]1159/[0-9]+|[0-9]+/[0-9]+/[0-9]+)/[0-9]+/[0-9]+[.]pdf',
+'swamivivekanandauniversitypress.com':r'/index[.]php/svup/article/download/[0-9]+/[0-9]+',
+'www.emerald.com':r'/[a-z0-9]+/article-pdf/(?:doi/10[.]1108/[a-z0-9-]+|[0-9]+/[0-9]+/[0-9]+)/[0-9]+/[a-z0-9-]+[.]pdf',
+'zealpress.com':r'/index[.]php/jaicde/article/download/[0-9]+/[0-9]+',
 'hrmars.com':r'/papers_submitted/[0-9]+/[a-z0-9-]+[.]pdf',
 'ijsrcseit.com':r'/(?:index[.]php/)?home/article/download/CSEIT[0-9]+/CSEIT[0-9]+',
 'irojournals.com':r'/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
