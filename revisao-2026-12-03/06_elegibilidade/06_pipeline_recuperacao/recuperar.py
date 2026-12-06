@@ -5,7 +5,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 from http.client import IncompleteRead, RemoteDisconnected
-import pmc_oai
+import pmc_oai, zenodo_publico
 
 TRUSTED = set("""academic.oup.com acm.org dl.acm.org aclanthology.org assets.cureus.com www.aimspress.com
 www.cambridge.org ceur-ws.org d-nb.info dergipark.org.tr digitalcollection.zhaw.ch
@@ -159,13 +159,14 @@ class Queue:
             if x["host"] in h or x["doc"] in d:continue
             selected.append(x); h.add(x["host"]);d.add(x["doc"])
         return selected
-    def ack(self,r,code,outcome,note,elapsed,retry_after=0):
+    def ack(self,r,code,outcome,note,elapsed,retry_after=0,receipt_pre_effected=False):
         f=self.p/"tentativas"/(r["doc"]+".json")
         old=json.loads(f.read_text()) if f.exists() else {"calls":[],"data":None}
         got=bool(old["data"])
         event=next((c for c in reversed(old["calls"]) if c["resultado"]=="recuperado_conferido"),None) if got else None
         same_event=bool(event and self.db.execute("SELECT 1 FROM attempt WHERE id=?",(attempt_id(r["doc"],event["url"],event["executado_utc"],event["http_status"],event["resultado"]),)).fetchone())
-        if not got or (got and not event):
+        if receipt_pre_effected and not event and old["calls"]:event=old["calls"][-1]
+        if not receipt_pre_effected and (not got or not event):
             d=json.loads(r["payload"])
             c=dict(record_id=d["record_id"],document_id=r["doc"],url=r["url"],url_final=r["url"],fonte="Pipeline OA em lote: "+r["source"],executado_utc=utc(),http_status=code,resultado=outcome,motivo=note,duracao_s=round(elapsed,3))
             old["calls"].append(c);save(f,old);event=c
@@ -234,7 +235,58 @@ class Queue:
                     resultado="recuperado_conferido",motivo=note,duracao_s=round(elapsed,3)))
                 old["data"]=info; save(receipt,old); ok=True
         self.ack(r,code,"recuperado_conferido" if ok else "tentativa_sem_validacao",note,elapsed,delay)
+    def write_receipt(self,r,code,note,elapsed,data=None,url=None):
+        d=json.loads(r["payload"]); addr=url or r["url"]
+        f=self.p/"tentativas"/(r["doc"]+".json")
+        old=json.loads(f.read_text()) if f.exists() else {"calls":[],"data":None}
+        old["calls"].append(dict(record_id=d["record_id"],document_id=r["doc"],url=addr,url_final=addr,
+            fonte=r["source"],executado_utc=utc(),http_status=code,
+            resultado="recuperado_conferido" if data else "tentativa_sem_validacao",
+            motivo=note,duracao_s=round(elapsed,3)))
+        if data:old["data"]=data
+        save(f,old)
+    async def one_zenodo(self,r,timeout):
+        d=json.loads(r["payload"])
+        assert r["url"]==zenodo_publico.record_url(d["doi"])
+        meta_path=(self.raw/r["id"]).with_suffix(".zenodo.json")
+        if meta_path.exists():
+            meta=json.loads(meta_path.read_text())
+        else:
+            code,note,body,delay,elapsed=await asyncio.to_thread(fetch,r["url"],2_000_000,timeout,"application/json")
+            meta=None
+            if code==200 and body:
+                try:meta=zenodo_publico.verify_record(json.loads(body),d)
+                except (TypeError,ValueError,KeyError,AttributeError):pass
+            if not meta:
+                self.ack(r,code,"tentativa_sem_validacao",note or "depósito sem PDF único e aberto vinculado ao relato",elapsed,delay)
+                return
+            self.write_receipt(r,code,"metadados do depósito e licença verificados; PDF ainda não validado",elapsed)
+            save(meta_path,meta)
+            await asyncio.sleep(1.25)
+        addr=meta["url"]
+        if urlsplit(addr).hostname!=zenodo_publico.HOST:raise ValueError("invalid repository host")
+        code,note,body,delay,elapsed=await asyncio.to_thread(fetch,addr,zenodo_publico.MAX,timeout,"application/pdf")
+        info=None
+        if code==200 and body and zenodo_publico.pdf_checksum(body,meta):
+            try:
+                result=await asyncio.to_thread(subprocess.run,["pdftotext","-layout","-","-"],input=body,capture_output=True,check=True,timeout=8)
+                text=result.stdout.decode("utf-8","replace")
+                page=pmc_oai.norm(text.split("\f")[0][:7000])
+                if (pmc_oai.norm(meta["titulo_conferido"]) in page
+                    and set(pmc_oai.norm(meta["autor_conferido"]).split()).intersection(page.split())
+                    and len(text.split())>=600):
+                    dest=self.p/"06_fulltext"/(r["doc"]+".pdf")
+                    tmp=dest.with_suffix(".zenodo-staging")
+                    tmp.write_bytes(body);tmp.replace(dest)
+                    info={k:v for k,v in meta.items() if k not in {"url","bytes","checksum"}}
+                    info.update(arquivo=dest.name,sha256=hashlib.sha256(body).hexdigest(),palavras_corpo=len(text.split()))
+            except (ValueError,subprocess.SubprocessError):pass
+        happened=note or ("PDF integral e checksum do depósito conferidos" if info else "PDF não confirmou identidade, integridade ou conteúdo")
+        self.write_receipt(r,code,happened,elapsed,info,addr)
+        self.ack(r,code,"recuperado_conferido" if info else "tentativa_sem_validacao",happened,elapsed,delay,receipt_pre_effected=True)
     async def one(self,r,cr_sem,timeout):
+        if r["kind"]==zenodo_publico.KIND:
+            return await self.one_zenodo(r,timeout)
         if r["kind"]==pmc_oai.KIND:
             return await self.one_xml(r,timeout)
         code,note,b,ra,dur=await asyncio.to_thread(fetch,r["url"],MAX_FILE,timeout)

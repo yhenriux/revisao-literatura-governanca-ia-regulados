@@ -44,3 +44,13 @@ de DOI, PMCID, título, autoria, ano, corpo e licença no JATS. Uma resposta
 negativa do OAI não implica exclusão nem ausência de texto noutra fonte. O
 adaptador entra em serviço na próxima partida do supervisor, sem interromper
 um worker saudável.
+
+### Zenodo
+
+Para DOI nativo de depósito, o executor usa a [API REST oficial](https://developers.zenodo.org/),
+sem acesso autenticado. O mesmo worker mantém o lease do relato e do domínio
+durante o estágio de metadados e a obtenção eventual do arquivo. Antes de
+baixar, exige DOI da versão, identidade bibliográfica, tipo publicação, licença
+aberta, acesso aberto e PDF único. Antes de contar, exige tamanho e checksum
+publicados, estrutura PDF, evidência de título e autoria no texto e SHA-256.
+O depósito não demonstra revisão por pares. Rotas negativas ficam no histórico.

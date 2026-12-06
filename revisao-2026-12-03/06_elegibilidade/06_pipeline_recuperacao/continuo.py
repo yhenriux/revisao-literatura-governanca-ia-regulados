@@ -3,7 +3,7 @@ import argparse, asyncio, collections, json, os, pathlib, re, signal, time
 from urllib.parse import urlsplit
 from recuperar import Queue, utc, digest, norm_url, rows, eligible_route, TEMP
 from escalonamento import Scale, distribute
-import pmc_oai
+import pmc_oai, zenodo_publico
 
 class Daemon(Queue):
     def __init__(self,root):
@@ -31,9 +31,9 @@ class Daemon(Queue):
         if old:self.log("leases_retomadas_apos_termino_do_exclusivo",quantidade=old)
     def log(self,event,**data):
         print(json.dumps(dict(evento=event,utc=utc(),pid=os.getpid(),**data),ensure_ascii=False),flush=True)
-    def ack(self,r,code,outcome,note,elapsed,retry_after=0):
+    def ack(self,r,code,outcome,note,elapsed,retry_after=0,receipt_pre_effected=False):
         old=self.metrics["copias"]
-        super().ack(r,code,outcome,note,elapsed,retry_after)
+        super().ack(r,code,outcome,note,elapsed,retry_after,receipt_pre_effected)
         copied=self.metrics["copias"]>old
         self.recent.append(code in TEMP)
         self.scale.completed(time.monotonic()-self.scale.started,copied,code in TEMP,elapsed)
@@ -119,6 +119,14 @@ class Daemon(Queue):
                 if not orig["doi"] or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I):continue
                 added+=self.db.execute("INSERT OR IGNORE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES(?,?,?,?,?,?,?,?,?)",
                     (digest(d+" "+u),d,u,pmc_oai.HOST,"PMC OAI-PMH oficial",pmc_oai.KIND,"a confirmar em JATS",1,"pendente")).rowcount
+        with self.db:
+            known_zenodo={x["doc"] for x in self.db.execute("SELECT doc FROM attempt WHERE url LIKE ?",("https://zenodo.org/%",))}
+            for d,r in states.items():
+                if d in known_zenodo or r["truth"]=="texto_recuperado_conferido" or (d,zenodo_publico.HOST) in denied:continue
+                orig=json.loads(r["payload"]); u=zenodo_publico.record_url(orig["doi"])
+                if not u or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I):continue
+                added+=self.db.execute("INSERT OR IGNORE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES(?,?,?,?,?,?,?,?,?)",
+                    (digest(d+" "+u),d,u,zenodo_publico.HOST,"Zenodo REST oficial",zenodo_publico.KIND,"depósito nativo a confirmar",1,"pendente")).rowcount
         self.catalog_seen=sig
         self.log("catalogo_reconciliado",checkpoint=sig,novas_rotas_diretas=added)
     async def loop(self,workers,timeout,discover):
