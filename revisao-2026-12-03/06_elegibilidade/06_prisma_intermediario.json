@@ -10,28 +10,28 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1491,
-    "recuperados_conferidos": 755,
-    "tentativas_pendentes_ou_sem_validacao": 736,
-    "documentos_ainda_sem_tentativa": 3119,
+    "documentos_com_tentativas_registradas": 1500,
+    "recuperados_conferidos": 761,
+    "tentativas_pendentes_ou_sem_validacao": 739,
+    "documentos_ainda_sem_tentativa": 3110,
     "formatos_ou_versoes": {
       "xml": 399,
-      "pdf": 209,
+      "pdf": 215,
       "html": 1,
       "preprint": 146
     },
     "respostas_por_tentativa": {
       "TimeoutError": 343,
       "URLError": 220,
-      "200": 1722,
-      "403": 213,
+      "200": 1729,
+      "403": 216,
       "301": 13,
       "400": 23,
       "303": 13,
       "202": 27,
-      "503": 15,
+      "503": 16,
       "500": 8,
-      "302": 41,
+      "302": 42,
       "404": 14,
       "307": 4,
       "410": 2
@@ -49,17 +49,17 @@
       }
     },
     "descoberta_openaire": {
-      "dois_consultados": 3347,
+      "dois_consultados": 3467,
       "respostas": {
-        "200": 130,
+        "200": 135,
         "URLError": 4
       },
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
       "relatos_checados": 169,
-      "relatos_em_aberto": 61,
-      "relatos_com_copia_conferida": 77,
+      "relatos_em_aberto": 60,
+      "relatos_com_copia_conferida": 78,
       "relatos_com_leitura_publica_sem_copia": 31
     },
     "descoberta_semantic_scholar": {
@@ -92,11 +92,11 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 563,
-      "destinos_canonicos_localizados": 520,
+      "relatos_consultados": 605,
+      "destinos_canonicos_localizados": 559,
       "respostas": {
-        "302": 539,
-        "URLError": 24
+        "302": 580,
+        "URLError": 25
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
     },
@@ -120,25 +120,25 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-06T16:18:14.218585+00:00",
+    "auditado_utc": "2026-12-06T16:49:04.592789+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 2658,
-    "textos_hash_conferido": 755,
+    "tentativas_verificadas": 2670,
+    "textos_hash_conferido": 761,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 585,
-        "rota_oa_localizada_sem_recuperacao": 1791,
-        "tentativa_em_aberto": 654
+        "recuperado_conferido": 591,
+        "rota_oa_localizada_sem_recuperacao": 1783,
+        "tentativa_em_aberto": 656
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
         "recuperado_conferido": 170,
-        "rota_oa_localizada_sem_recuperacao": 70,
-        "tentativa_em_aberto": 82
+        "rota_oa_localizada_sem_recuperacao": 69,
+        "tentativa_em_aberto": 83
       }
     }
   }
