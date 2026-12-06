@@ -25,6 +25,10 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://www.jstage.jst.go.jp/article/ipsjjip/34/0/34_322/_pdf'))
         self.assertTrue(accepts('https://www.cogitatiopress.com/mediaandcommunication/article/download/11337/4976'))
         self.assertFalse(accepts('https://www.jstage.jst.go.jp/article/ipsjjip/34/0/34_322/_article'))
+        self.assertTrue(accepts("https://proceedings.iclr.cc/paper_files/paper/2025/file/08dabd5345b37fffcbe335bd578b15a0-Paper-Conference.pdf"))
+        self.assertFalse(accepts("https://proceedings.iclr.cc/paper_files/paper/2025/file/08dabd5345b37fffcbe335bd578b15a0-Paper-Conference.pdf?token=private"))
+        self.assertTrue(accepts("https://doisrpska.nub.rs/index.php/ZJPF/article/download/12460/11951"))
+        self.assertFalse(accepts("https://doisrpska.nub.rs/index.php/ZJPF/article/view/12460"))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

@@ -3,6 +3,25 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'ijisae.org':r'/index[.]php/IJISAE/article/download/[0-9]+/[0-9]+',
+'journalwjarr.com':r'/sites/default/files/fulltext_pdf/WJARR-[0-9]{4}-[0-9]+[.]pdf',
+'wjarr.com':r'/sites/default/files/fulltext_pdf/WJARR-[0-9]{4}-[0-9]+[.]pdf',
+'journals.mriindia.com':r'/index[.]php/ijeecs/article/download/[0-9]+/[0-9]+',
+'lumarpub.com':r'/iilr/article/download/[0-9.S]+/[0-9.S]+',
+'proceedings.iclr.cc':r'/paper_files/paper/[0-9]{4}/file/[a-f0-9]{32}-Paper-Conference[.]pdf',
+'yettiafridacenter.com':r'/tatanan/article/download/[0-9]+/[0-9]+',
+'gjus.org':r'/index[.]php/gjus/article/download/[0-9]+/[0-9]+',
+'houghtonstreetreview.com':r'/index[.]php/hsr/article/download/[0-9]+/[0-9]+',
+'jecir.com':r'/index[.]php/jecir/article/download/[0-9]+/[0-9]+',
+'londonic.uk':r'/js/index[.]php/jis/article/download/[0-9]+/[0-9]+',
+'pdf.hanspub.org':r'/airr_[0-9]+[.]pdf',
+'ssaapublications.com':r'/index[.]php/sjaass/article/download/[0-9]+/[0-9]+',
+'vidhyayanaejournal.org':r'/index[.]php/journal/article/download/[0-9]+/[0-9]+',
+'africanscientificjournal.com':r'/index[.]php/AfricanScientificJournal/article/download/[0-9]+/[0-9]+',
+'ai.ageditor.ar':r'/index[.]php/ai/article/download/[0-9]+/[0-9]+',
+'cisse.info':r'/journal/index[.]php/cisse/article/download/[0-9]+/[0-9]+',
+'doisrpska.nub.rs':r'/index[.]php/ZJPF/article/download/[0-9]+/[0-9]+',
+
 'aijfr.com':r'/papers/[0-9]{4}/[0-9]+/[0-9]+[.]pdf',
 'ajaccm.com':r'/journal/index[.]php/ajaccm/article/download/[0-9]+/[0-9]+',
 'ajaronline.com':r'/index[.]php/AJAR/article/download/[0-9]+/[0-9]+',
