@@ -82,6 +82,7 @@ class Daemon(Queue):
                ("datacite",["06_pipeline_recuperacao/descobrir_datacite.py","--limite","100"],1800),
                ("europe_pmc",["descobrir_europe_pmc.py","90"],1800),
                ("pmc_idconv",["06_pipeline_recuperacao/descobrir_pmc_idconv.py"],120),
+               ("doaj_oai",["06_pipeline_recuperacao/descobrir_doaj_oai.py","--limite","22"],120),
                ("doi",["descobrir_editor_doi.py","40"],900),
                ("s2",["descobrir_s2_oa.py","200"],3600)]
         d=self.p/"06_descoberta_continua";d.mkdir(exist_ok=True)

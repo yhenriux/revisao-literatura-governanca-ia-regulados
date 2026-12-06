@@ -70,3 +70,7 @@ em consultas de até 100 DOIs. Só um pareamento com DOI exato abre uma nova tar
 OAI; o conteúdo continua exigindo verificação no arquivo. O conversor aguarda
 a disponibilidade do domínio, preserva os recibos e não chama a API ao mesmo
 tempo que um worker já estiver escrevendo por essa fonte.
+
+### Descoberta complementar de acesso aberto
+
+O [OAI-PMH de artigos do DOAJ](https://doaj.org/docs/oai-pmh/#article-feed) é consultado somente para identificadores de artigos já presentes no catálogo. O módulo `descobrir_doaj_oai.py` só encaminha uma URL direta de fonte autorizada quando o identificador OAI, o DOI e o título coincidem; recusas, limites e tentativas já registradas são preservados. O índice não é prova de licença, disponibilidade do texto nem decisão de elegibilidade. A URL encaminhada continua passando pelo mesmo controle de domínio e pela conferência do arquivo. Os recibos brutos ficam no acervo de trabalho e não são publicados automaticamente.
