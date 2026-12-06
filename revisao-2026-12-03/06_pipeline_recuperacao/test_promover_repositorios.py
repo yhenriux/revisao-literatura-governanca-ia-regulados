@@ -16,6 +16,9 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://petsymposium.org/popets/2026/popets-2026-0081.pdf'))
         self.assertTrue(accepts('https://openaccess-api.cms-conferences.org/articles/download/979-8-950676-08-6_20'))
         self.assertFalse(accepts('https://openaccess-api.cms-conferences.org/articles/download/979-8-950676-08-6_20#private'))
+        self.assertTrue(accepts('https://periodicos.newsciencepubl.com/arace/article/download/12683/13760'))
+        self.assertTrue(accepts('https://ijsrcseit.com/home/article/download/CSEIT2612545/CSEIT2612545'))
+        self.assertFalse(accepts('https://ijsrcseit.com/home/article/download/CSEIT2612545/profile'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

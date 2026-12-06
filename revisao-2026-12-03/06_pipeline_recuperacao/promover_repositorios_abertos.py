@@ -3,6 +3,17 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'hrmars.com':r'/papers_submitted/[0-9]+/[a-z0-9-]+[.]pdf',
+'ijsrcseit.com':r'/(?:index[.]php/)?home/article/download/CSEIT[0-9]+/CSEIT[0-9]+',
+'irojournals.com':r'/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
+'jidmis.org':r'/index[.]php/jidmis/article/download/[0-9]+/[0-9]+',
+'jklst.org':r'/index[.]php/home/article/download/[0-9]+/[0-9]+',
+'periodicos.newsciencepubl.com':r'/arace/article/download/[0-9]+/[0-9]+',
+'southam.pub':r'/journals/article/sai[0-9]+[.]pdf',
+'www.ijltemas.in':r'/submission/(?:index[.]php/)?online/article/download/[0-9]+/[0-9]+',
+'www.ijsat.org':r'/papers/[0-9]{4}/[0-9]+/[0-9]+[.]pdf',
+'www.irejournals.com':r'/formatedpaper/[0-9]+[.]pdf',
+'www.svedbergopen.com':r'/index[.]php/ijaiml/article/download/[0-9]+/[0-9]+',
 'adolescenciaesaude.com':r'/index[.]php/aes/article/download/[0-9]+/[0-9]+',
 'eajournals.org':r'/[a-z0-9]+/wp-content/uploads/sites/[0-9]+/[0-9]{4}/[0-9]{2}/[a-z0-9_-]+[.]pdf',
 'francis-press.com':r'/uploads/papers/[a-z0-9]+[.]pdf',
