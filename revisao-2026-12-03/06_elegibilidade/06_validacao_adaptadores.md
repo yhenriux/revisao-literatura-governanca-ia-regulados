@@ -24,3 +24,12 @@ conferido no acervo; duas não retornaram documento utilizável. Apenas o
 arquivo verificado entra na contagem de cópia. A auditoria das 13h52 UTC
 contabiliza 732 cópias e 31 leituras sem cópia; os três campos de elegibilidade
 permanecem sem decisões finais.
+
+### Corte das 14h16 UTC
+
+O executor registrou mais cinco XMLs pelo PMC. A busca por DOI no conversor
+abrangeu mais 600 identificadores consultados. Sete tentativas de HTML
+editorial devolveram redirecionamento, restrição ou HTTP 202, sem comprovar
+texto integral. Três páginas editoriais canônicas identificaram documentos
+como itens de suplementos de resumos; não foram contabilizadas como novos
+textos integrais e a decisão de elegibilidade permanece pendente.
