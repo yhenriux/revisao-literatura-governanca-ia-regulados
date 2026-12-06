@@ -3,7 +3,7 @@ import argparse, asyncio, collections, json, os, pathlib, re, signal, time
 from urllib.parse import urlsplit
 from recuperar import Queue, utc, digest, norm_url, rows, eligible_route, TEMP
 from escalonamento import Scale, distribute
-import pmc_oai, zenodo_publico
+import pmc_oai, zenodo_publico, html_oa
 
 class Daemon(Queue):
     def __init__(self,root):
@@ -43,6 +43,14 @@ class Daemon(Queue):
                 self.db.execute("INSERT INTO host VALUES (?,?,?) ON CONFLICT(name) DO UPDATE SET next_at=max(next_at,excluded.next_at),reason=excluded.reason",(r["host"],time.time()+3600,"quatro respostas não-PDF; investigar XML/HTML oficial"))
                 self.db.commit(); self.nonpdf[r["host"]]=0
                 self.log("gargalo_desviado",fonte=r["host"],motivo="respostas não PDF; domínio em espera, os demais continuam")
+        if r["kind"]==zenodo_publico.KIND and code in {301,302,303,307,308}:
+            recent=self.db.execute("SELECT code FROM attempt WHERE url LIKE ? ORDER BY at DESC LIMIT 3",
+                                   (zenodo_publico.BASE+"%",)).fetchall()
+            if len(recent)==3 and all(x[0] in {"301","302","303","307","308"} for x in recent):
+                self.db.execute("UPDATE host SET next_at=max(next_at,?),reason=? WHERE name=?",
+                    (time.time()+3600,"três redirecionamentos sem dados verificáveis",zenodo_publico.HOST))
+                self.db.commit()
+                self.log("gargalo_desviado",fonte=zenodo_publico.HOST,motivo="três redirecionamentos; pausa apenas nesta fonte")
         self.log("tarefa_persistida",id_rota=r["id"][:12],fonte=r["host"],http=code,recuperado=copied,segundos=round(elapsed,2),checados=self.metrics["checados"],copias=self.metrics["copias"])
     def ready(self):
         t=time.time()
@@ -127,6 +135,18 @@ class Daemon(Queue):
                 if not u or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I):continue
                 added+=self.db.execute("INSERT OR IGNORE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES(?,?,?,?,?,?,?,?,?)",
                     (digest(d+" "+u),d,u,zenodo_publico.HOST,"Zenodo REST oficial",zenodo_publico.KIND,"depósito nativo a confirmar",1,"pendente")).rowcount
+        with self.db:
+            # No request is made solely because the DOI resolver found a publisher.
+            tried={(x["doc"],x["url"]) for x in self.db.execute("SELECT doc,url FROM attempt")}
+            for a in rows(snap):
+                d=a["document_id"];u=norm_url(a["url"]);r=states.get(d)
+                if not r or r["truth"]=="texto_recuperado_conferido" or a["tipo_rota"] not in html_oa.KINDS or not html_oa.allowed(u):continue
+                h=urlsplit(u).hostname
+                if (d,u) in tried or (d,h) in denied:continue
+                orig=json.loads(r["payload"])
+                if not orig["doi"] or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I):continue
+                added+=self.db.execute("UPDATE route SET kind=?,source=?,allowed=1,state='pendente' WHERE id=? AND state='outra_estrategia' AND id NOT IN (SELECT route FROM lease_live)",
+                    (html_oa.KIND,"HTML editorial com pista OA: "+a["fonte_catalogo"],digest(d+" "+u))).rowcount
         self.catalog_seen=sig
         self.log("catalogo_reconciliado",checkpoint=sig,novas_rotas_diretas=added)
     async def loop(self,workers,timeout,discover):

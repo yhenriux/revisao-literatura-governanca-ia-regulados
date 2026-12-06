@@ -5,7 +5,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 from http.client import IncompleteRead, RemoteDisconnected
-import pmc_oai, zenodo_publico
+import pmc_oai, zenodo_publico, html_oa
 
 TRUSTED = set("""academic.oup.com acm.org dl.acm.org aclanthology.org assets.cureus.com www.aimspress.com
 www.cambridge.org ceur-ws.org d-nb.info dergipark.org.tr digitalcollection.zhaw.ch
@@ -284,7 +284,26 @@ class Queue:
         happened=note or ("PDF integral e checksum do depósito conferidos" if info else "PDF não confirmou identidade, integridade ou conteúdo")
         self.write_receipt(r,code,happened,elapsed,info,addr)
         self.ack(r,code,"recuperado_conferido" if info else "tentativa_sem_validacao",happened,elapsed,delay,receipt_pre_effected=True)
+    async def one_html(self,r,timeout):
+        assert html_oa.allowed(r["url"])
+        code,note,body,delay,elapsed=await asyncio.to_thread(fetch,r["url"],html_oa.MAX,timeout,"text/html,application/xhtml+xml")
+        if code==202:
+            note="HTTP 202 sem confirmação de artigo; aguardar fonte, sem seguir intersticial"
+            delay=max(delay,1800)
+        info=None
+        if code==200 and body:
+            info,note=await asyncio.to_thread(html_oa.verify,body,json.loads(r["payload"]))
+        if info:
+            dest=self.p/"06_fulltext"/(r["doc"]+".html")
+            tmp=dest.with_suffix(".html-staging")
+            tmp.write_bytes(body);tmp.replace(dest)
+            info.update(arquivo=dest.name,sha256=hashlib.sha256(body).hexdigest())
+            note="HTML editorial integral, DOI, título, autoria, ano e licença confirmados"
+            self.write_receipt(r,code,note,elapsed,info)
+        self.ack(r,code,"recuperado_conferido" if info else "tentativa_sem_validacao",note,elapsed,delay)
     async def one(self,r,cr_sem,timeout):
+        if r["kind"]==html_oa.KIND:
+            return await self.one_html(r,timeout)
         if r["kind"]==zenodo_publico.KIND:
             return await self.one_zenodo(r,timeout)
         if r["kind"]==pmc_oai.KIND:

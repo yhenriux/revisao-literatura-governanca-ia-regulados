@@ -1,0 +1,17 @@
+# Validação operacional da Etapa 06 · 6 de dezembro de 2026
+
+A trilha de auditoria confirmou 728 cópias de 4.610 relatos encaminhados, com
+277 arquivos de redistribuição autorizada. As 31 leituras públicas sem cópia
+permanecem separadas. Não houve decisão de elegibilidade.
+
+| Rota | Resultado observado no executor |
+| --- | --- |
+| PMC pela API OAI-PMH oficial | 17 tentativas em documentos ainda sem cópia validada: 6 textos completos em XML, 11 sem correspondência inequívoca entre DOI e PMCID. |
+| Verificação auxiliar de identidade PMC | Nos 10 PMCIDs distintos das 11 ocorrências rejeitadas, a consulta auxiliar retornou DOI diferente do esperado para cada candidato consultado. Não houve substituição de DOI, nem exclusão do relato. |
+| Zenodo REST | Três redirecionamentos sem metadados verificáveis; o domínio entrou em espera individual, com a fila restante preservada. |
+| HTML editorial | Adaptador integrado à fila, 13 testes automatizados no conjunto e nenhuma cópia nova atribuída ao adaptador neste corte. |
+
+Fontes: [serviço PMC OAI-PMH](https://pmc.ncbi.nlm.nih.gov/tools/oai/),
+[conversor oficial de identificadores PMC](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/),
+[API oficial do Zenodo](https://developers.zenodo.org/). O corte do acervo é
+13h48 UTC; verificações de diagnóstico posteriores não mudam as contagens do corte.

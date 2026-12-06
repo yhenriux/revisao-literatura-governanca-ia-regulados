@@ -54,3 +54,13 @@ baixar, exige DOI da versão, identidade bibliográfica, tipo publicação, lice
 aberta, acesso aberto e PDF único. Antes de contar, exige tamanho e checksum
 publicados, estrutura PDF, evidência de título e autoria no texto e SHA-256.
 O depósito não demonstra revisão por pares. Rotas negativas ficam no histórico.
+
+### HTML editorial
+
+Páginas indicadas como abertas no catálogo podem entrar na fila por domínio
+editorial conhecido. A resolução neutra de um DOI não abre uma rota por si só.
+O HTML só entra no acervo local se o próprio artigo comprovar DOI, título,
+primeira autoria, ano, licença clara e corpo substancial com introdução,
+resultados/discussão e referências. A validade da licença para depósito público
+é decidida em verificação separada. Redirecionamentos e restrições permanecem
+no histórico e não são contornados.
