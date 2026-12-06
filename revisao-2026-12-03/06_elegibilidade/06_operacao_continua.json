@@ -1,0 +1,24 @@
+{
+  "fotografia_prisma": {
+    "corte_utc": "2026-12-06T12:49:47.942761+00:00",
+    "fila": 4610,
+    "copias": 694,
+    "somente_leitura": 31,
+    "depositadas": 270,
+    "tentativas": 2430
+  },
+  "executor": {
+    "inicio_utc": "2026-12-06T12:49:47.874813+00:00",
+    "utc": "2026-12-06T12:51:16.347661+00:00",
+    "ativos": 8,
+    "workers_limite": 8,
+    "checados": 54,
+    "copias": 14,
+    "minutos": 1.474,
+    "documentos_por_minuto": 36.62
+  },
+  "notas": [
+    "O batimento é posterior ao corte, não deve ser somado ao PRISMA sem auditoria.",
+    "O vigia não define o intervalo entre tarefas."
+  ]
+}
