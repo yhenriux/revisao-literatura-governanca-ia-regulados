@@ -3,7 +3,7 @@ import argparse, asyncio, collections, json, os, pathlib, re, signal, time
 from urllib.parse import urlsplit
 from recuperar import Queue, utc, digest, norm_url, rows, eligible_route, TEMP
 from escalonamento import Scale, distribute
-import pmc_oai, zenodo_publico, html_oa
+import pmc_oai, zenodo_publico, html_oa, intech_html
 
 class Daemon(Queue):
     def __init__(self,root):
@@ -132,6 +132,7 @@ class Daemon(Queue):
                ("pmc_idconv",["06_pipeline_recuperacao/descobrir_pmc_idconv.py"],120),
                ("doaj_oai",["06_pipeline_recuperacao/descobrir_doaj_oai.py","--limite","22"],120),
                ("pmc_ano",["06_pipeline_recuperacao/reconciliar_pmc_ano.py"],180),
+               ("promover_pdf",["06_pipeline_recuperacao/ampliar_rotas.py"],180),
                ("doi",["descobrir_editor_doi.py","40"],900),
                ("s2",["descobrir_s2_oa.py","200"],3600)]
         d=self.p/"06_descoberta_continua";d.mkdir(exist_ok=True)
@@ -198,6 +199,23 @@ class Daemon(Queue):
                 if not orig["doi"] or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I):continue
                 added+=self.db.execute("UPDATE route SET kind=?,source=?,allowed=1,state='pendente' WHERE id=? AND state='outra_estrategia' AND id NOT IN (SELECT route FROM lease_live)",
                     (html_oa.KIND,"HTML editorial com pista OA: "+a["fonte_catalogo"],digest(d+" "+u))).rowcount
+        with self.db:
+            # A public PDF catalogue entry from IntechOpen also exposes the canonical chapter page.
+            # Do not requery hosts that denied access, and never treat a redirect as a recovered copy.
+            src=self.db.execute("""SELECT r.doc,r.url,d.payload FROM route r JOIN doc d ON r.doc=d.id
+                WHERE r.host=? AND r.kind='pdf_oa_indicado' AND r.version='publishedVersion'
+                AND d.truth!='texto_recuperado_conferido'""",(intech_html.HOST,)).fetchall()
+            for x in src:
+                d=x["doc"];u=intech_html.chapter_page(x["url"])
+                orig=json.loads(x["payload"])
+                if (not u or not intech_html.DOI.fullmatch(orig["doi"]) or (d,u) in tried or
+                    (d,intech_html.HOST) in denied or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I)):
+                    continue
+                added+=self.db.execute("""INSERT INTO route(id,doc,url,host,source,kind,version,allowed,state)
+                    VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET allowed=1,kind=excluded.kind,state='pendente'
+                    WHERE route.state='outra_estrategia' AND route.id NOT IN (SELECT route FROM lease_live)""",
+                    (digest(d+" "+u),d,u,intech_html.HOST,"Capítulo HTML editorial indicado no catálogo OA",
+                        html_oa.KIND,"publishedVersion",1,"pendente")).rowcount
         self.catalog_seen=sig
         self.log("catalogo_reconciliado",checkpoint=sig,novas_rotas_diretas=added)
     async def loop(self,workers,timeout,discover):

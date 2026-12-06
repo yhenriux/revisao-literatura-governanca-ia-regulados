@@ -4,6 +4,7 @@ from difflib import SequenceMatcher
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from pmc_oai import norm
+import intech_html
 
 HOSTS = frozenset("""www.mdpi.com www.frontiersin.org www.nature.com link.springer.com
 academic.oup.com www.jmir.org mental.jmir.org medinform.jmir.org ai.jmir.org formative.jmir.org
@@ -16,6 +17,7 @@ LICENSE = re.compile(r"creativecommons\.org/(?:licenses|publicdomain)/|creative 
 HEADING = re.compile(r"h[1-6]")
 
 def allowed(url):
+    if intech_html.allowed(url):return True
     p=urlsplit(url)
     return (p.scheme=="https" and p.netloc==p.hostname and p.hostname in HOSTS
             and p.path not in {"","/"} and not (p.fragment or p.query)
@@ -51,7 +53,8 @@ class Article(HTMLParser):
             self.content.append(s)
             if self.heading is not None:self.heading.append(s)
 
-def verify(body,doc):
+def verify(body,doc,url=None):
+    if url and intech_html.allowed(url):return intech_html.verify(body,doc,url)
     p=Article();p.feed(body.decode("utf-8","replace"))
     def meta(*keys):return next((p.meta[k] for k in keys if p.meta.get(k)),"")
     doi=meta("citation_doi","dc.identifier.doi","prism.doi").lower().removeprefix("https://doi.org/")

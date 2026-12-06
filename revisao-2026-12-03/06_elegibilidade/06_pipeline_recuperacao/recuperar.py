@@ -304,7 +304,7 @@ class Queue:
             delay=max(delay,1800)
         info=None
         if code==200 and body:
-            info,note=await asyncio.to_thread(html_oa.verify,body,json.loads(r["payload"]))
+            info,note=await asyncio.to_thread(html_oa.verify,body,json.loads(r["payload"]),r["url"])
         if info:
             dest=self.p/"06_fulltext"/(r["doc"]+".html")
             tmp=dest.with_suffix(".html-staging")
