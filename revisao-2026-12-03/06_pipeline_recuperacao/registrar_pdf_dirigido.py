@@ -80,7 +80,21 @@ walisongo_note=(doc=='DOC-ea47e8d54e346a1f' and label=='editora'
  and urlsplit(source).hostname=='journal.walisongo.ac.id' and row['doi'].lower() in pages[0].lower()
  and row['authors'].startswith('Antônio Carlos Picalho; Mateus Rebouças Nascimento; Luciane Maria Fadel')
  and all(a in first for a in ('antonio carlos picalho','mateus rebouças nascimento','luciane maria fadel')))
-auth=('Herbert Wanga' if rev_etj else (m['author'][0].get('given','')+' '+m['author'][0]['family']).strip())
+proof_pairs={
+ 'DOC-680d9d47e901589a':('https://francis-press.com/papers/15962','https://francis-press.com/uploads/papers/BLgXpbRwWQ2P58GDUwMwoD4SwljmuJiMudY6Y5OT.pdf','5caae9a177caa6d7d4f5b8223fdad644a4770552fb914b606ea79c4491a4b1fc'),
+ 'DOC-3319d8ea54d701c6':('https://adolescenciaesaude.com/index.php/aes/article/view/1430','https://adolescenciaesaude.com/index.php/aes/article/download/1430/1168','7cecd4d81a9008dd351e3642e50f0377a8b9f11b572c06306c633634ca34fbec')}
+editor_receipt={}
+if doc in proof_pairs and source==proof_pairs[doc][1] and (m.get('resource') or {}).get('primary',{}).get('URL')==proof_pairs[doc][0]:
+ anchor=D/'06_evidencias_editor_pistas'/(doc+'.html')
+ if anchor.exists() and hashlib.sha256(anchor.read_bytes()).hexdigest()==proof_pairs[doc][2]:
+  editor_receipt={'pagina':proof_pairs[doc][0],'sha256_html':proof_pairs[doc][2]}
+fer_note=(doc=='DOC-680d9d47e901589a' and editor_receipt and not m.get('author')
+  and row['authors']=='<p>Jia Peiqi</p>' and 'jia peiqi' in first and row['doi'].lower() in pages[0].lower()
+  and len(pages)==12 and '206-216' in pages[0])
+aes_note=(doc=='DOC-3319d8ea54d701c6' and editor_receipt and m.get('page')=='637-645' and len(pages)==10
+  and all('637-645' in p[-300:] for p in pages[:-1]) and all(a in first for a in (
+  'payal sharma','milan agravat','pranali mackwan','prateek kothari','amit vyas','moirangthem rebati devi','sumit padihar')))
+auth=('Herbert Wanga' if rev_etj else 'Jia Peiqi' if fer_note else 'Payal Sharma' if aes_note else (m['author'][0].get('given','')+' '+m['author'][0]['family']).strip())
 jcc_note=(doc=='DOC-0b56496eb7c1b483' and label=='editora'
  and source=='https://journal.parker.edu/article/78102.pdf'
  and m.get('resource',{}).get('primary',{}).get('URL')==context
@@ -98,7 +112,7 @@ cure_note=(doc=='DOC-9ec36dca4d0e53e8' and urlsplit(source).hostname=='assets.cu
 assert qj_note or (rvg_note and auth=='Anibal Altamirano') or jcc_note or norm(auth) in first or (jus_notes and auth=='Lavanya Anand' and 'lavanya ananda' in first) or (delft_note and 'yogesh k dwivedi' in norm(pages[1]))
 flag=''
 if row['authors']:
- same=set(norm(auth).split())==set(norm(row['authors'].split(';')[0]).split())
+ same=fer_note or set(norm(auth).split())==set(norm(row['authors'].split(';')[0]).split())
  reconcile=(doc=='DOC-3739ae426c078016' and label=='editora'
   and context=='https://rspublisher.org/index.php/ijitss/article/view/6484'
   and auth=='Kacper Wrzosek' and row['authors'].startswith('Karol Wrzosek;')
@@ -117,6 +131,8 @@ if row['authors']:
  initial_note=(doc=='DOC-ab3e3a13b0879c72' and auth=='S Hirides' and row['authors']=='Savvas Hirides'
   and 'corresponding author savvas hirides' in first and row['doi'].lower() in x.lower()
   and urlsplit(source).hostname=='www.stephypublishers.com')
+ if fer_note:flag='Autor omitido no depósito Crossref, confirmado na página oficial e no PDF paginado com DOI.'
+ if aes_note:flag='Honoríficos da autoria reconciliados; página editorial confirma os sete autores, DOI, PDF e páginas 637–645.'
  if initial_note:auth='Savvas Hirides'
  assert same or cam_note or cure_note or (qj_note and norm(row['authors'].split(';')[0])=='anuja chalke') or (rvg_note and auth=='Anibal Altamirano' and row['authors'].startswith('Aníbal Altamirano Salazar;')) or (walisongo_note and auth=='Antonio Carlos Picalho') or (uwl_note and auth=='Nevena K. Dicheva') or reconcile or finance_note or front_proof or uk_note or initial_note or (delft_note and auth=="Yogesh K. Dwivedi" and row["authors"].startswith("Yogesh Kumar Dwivedi;"))
  if cam_note or cure_note or qj_note:flag='Inicial, formato ou repetição na autoria de origem reconciliado com DOI e autoria no PDF e Crossref; matriz preservada.'
@@ -152,7 +168,7 @@ if uwl_note:
  new['versao']='versão publicada de resumo expandido, com capa do repositório UWL'
 call=dict(record_id=row['record_id'],document_id=doc,url=source,url_final=source,fonte='PDF público localizado por busca dirigida: '+label,executado_utc=datetime.now(timezone.utc).isoformat(),http_status=200,resultado='recuperado_conferido',motivo='Identidade verificada por DOI e metadados Crossref, fonte direta, título e autoria no PDF. Acesso não licencia redistribuição.')
 zh=D/'06_evidencias_editor_dirigido';zh.mkdir(exist_ok=True)
-(zh/(doc+'.json')).write_text(json.dumps({'pagina_fonte':context,'arquivo_pdf':source,'metadados_crossref':m},ensure_ascii=False))
+(zh/(doc+'.json')).write_text(json.dumps({'pagina_fonte':context,'arquivo_pdf':source,'metadados_crossref':m,**({'prova_editorial_adicional':editor_receipt} if editor_receipt else {})},ensure_ascii=False))
 (D/'06_fulltext'/new['arquivo']).write_bytes(b)
 if replay:
  original=old_found[0]
