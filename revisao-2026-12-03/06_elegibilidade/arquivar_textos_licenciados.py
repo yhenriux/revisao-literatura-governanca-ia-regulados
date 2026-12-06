@@ -198,6 +198,13 @@ for r in db:
     if r['doi']=='10.31243/jesse.uta.v2i1.2998.2026' and not auth and cr.get('DOI')==r['doi']:
         auth='Sebastián Camino-Moreno'
 
+    if r['doi']=='10.1088/1755-1315/1546/1/012027' and not auth and cr.get('DOI','').lower()==r['doi']:
+        names=['Shadaab Ghani','Anne Håkansson','Oleksii Pasichnyi','Hossein Shahrokni']
+        observed=[' '.join((a.get('given',''),a.get('family',''))).strip() for a in cr.get('author',[])]
+        front=' '.join(cover.split())
+        if observed==names and all(name in front for name in names):
+            auth='; '.join(names)
+
     if r['doi']=='10.7759/cureus.50729':
         assert cr.get('DOI','').lower()==r['doi']
         auth='Thomas F. Heston'

@@ -13,6 +13,9 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://www.e3s-conferences.org/articles/e3sconf/pdf/2026/10/e3sconf_ispes2026_03010.pdf'))
         self.assertFalse(accepts('https://publikationen.bibliothek.kit.edu/1000193939'))
         self.assertFalse(accepts('https://open-publishing.org/publications/index.php/APUB/user/login'))
+        self.assertTrue(accepts('https://petsymposium.org/popets/2026/popets-2026-0081.pdf'))
+        self.assertTrue(accepts('https://openaccess-api.cms-conferences.org/articles/download/979-8-950676-08-6_20'))
+        self.assertFalse(accepts('https://openaccess-api.cms-conferences.org/articles/download/979-8-950676-08-6_20#private'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

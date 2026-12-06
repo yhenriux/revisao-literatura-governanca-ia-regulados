@@ -3,6 +3,18 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'adolescenciaesaude.com':r'/index[.]php/aes/article/download/[0-9]+/[0-9]+',
+'eajournals.org':r'/[a-z0-9]+/wp-content/uploads/sites/[0-9]+/[0-9]{4}/[0-9]{2}/[a-z0-9_-]+[.]pdf',
+'francis-press.com':r'/uploads/papers/[a-z0-9]+[.]pdf',
+'its.iszzi.kpi.ua':r'/article/download/[0-9]+/[0-9]+',
+'jeet.ieet.org':r'/index[.]php/home/article/download/[0-9]+/[0-9]+',
+'jurnal.itscience.org':r'/index[.]php/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
+'lnep.ewapub.com':r'/article/view/[0-9]+[.]pdf',
+'openaccess-api.cms-conferences.org':r'/articles/download/[0-9-]+_[0-9]+',
+'petsymposium.org':r'/popets/[0-9]{4}/popets-[0-9]{4}-[0-9]+[.]pdf',
+'publicationsdrdo.in':r'/index[.]php/djlit/article/download/[0-9]+/[0-9]+',
+'thesai.org':r'/Downloads/Volume[0-9]+No[0-9]+/Paper_[0-9]+-[a-z0-9_-]+[.]pdf',
+'www.degruyterbrill.com':r'/document/doi/10[.]1515/[a-z0-9-]+/pdf',
 'publikationen.bibliothek.kit.edu':r'/[0-9]{10}/[0-9]{9}',
 'ccsenet.org':r'/journal/index[.]php/[a-z0-9]+/article/download/(?:[0-9]+/){3}[0-9]+',
 'editoraartemis.com.br':r'/catalogo/dowload-post/[0-9]+',
