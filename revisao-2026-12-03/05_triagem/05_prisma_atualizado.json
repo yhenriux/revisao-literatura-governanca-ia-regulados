@@ -104,5 +104,15 @@
     "verificacao_individual_documentada": 0,
     "reabertos_fora_do_aceite": 167
   },
-  "nota_excluidos_titulo_resumo": "Subtotal vigente de exclusões autorizadas; não equivale a fluxo final nem a revisão humana individual dos registros."
+  "nota_excluidos_titulo_resumo": "Subtotal vigente de exclusões autorizadas; não equivale a fluxo final nem a revisão humana individual dos registros.",
+  "recuperacao_complementar_356": {
+    "relatos_investigados": 356,
+    "resumos_recuperados": 8,
+    "titulos_recuperados": 0,
+    "encaminhados_retriagem": 8,
+    "metadados_ainda_insuficientes": 348,
+    "exclusoes_adicionais": 0,
+    "fila_preliminar_anterior_inalterada": 4610,
+    "registro": "05_recuperacao_metadados_356.md"
+  }
 }
