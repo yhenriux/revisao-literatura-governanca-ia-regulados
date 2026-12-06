@@ -11,6 +11,7 @@ class Daemon(Queue):
         self.stop=False
         self.created=utc()
         self.recent=collections.deque(maxlen=24)
+        self.last_minute=collections.deque()
         self.base_count=self.db.execute("SELECT count(*) FROM attempt").fetchone()[0]
         self.follow={}
         self.ident=digest(self.created)
@@ -36,6 +37,7 @@ class Daemon(Queue):
         super().ack(r,code,outcome,note,elapsed,retry_after,receipt_pre_effected)
         copied=self.metrics["copias"]>old
         self.recent.append(code in TEMP)
+        self.last_minute.append((time.monotonic(),copied))
         self.scale.completed(time.monotonic()-self.scale.started,copied,code in TEMP,elapsed)
         if code==200 and not copied and note.startswith("resposta não é PDF íntegro"):
             self.nonpdf[r["host"]]+=1
@@ -96,12 +98,30 @@ class Daemon(Queue):
         except (OSError,ValueError,KeyError,UnicodeError) as ex:
             self.log("falha_isolada",id_rota=r["id"][:12],classe=type(ex).__name__)
             self.ack(r,"FalhaLocal","tentativa_sem_validacao","revisar falha local; não determina acesso",0)
+    def claim(self,r):
+        # Readiness may have changed since scheduling; acquire only a fresh exclusive lease.
+        now=time.time()
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            check=self.db.execute("""SELECT 1 FROM route r JOIN doc d ON r.doc=d.id
+                LEFT JOIN host h ON r.host=h.name WHERE r.id=? AND r.allowed=1
+                AND r.state IN ('pendente','aguardar') AND r.retry_at<=?
+                AND coalesce(h.next_at,0)<=? AND d.truth!='texto_recuperado_conferido'""",(r["id"],now,now)).fetchone()
+            if not check:return False
+            return bool(self.db.execute("INSERT OR IGNORE INTO lease_live VALUES(?,?,?,?,?)",
+                (r["id"],r["doc"],r["host"],self.ident,utc())).rowcount)
     def heartbeat(self,active,budget,elapsed):
         state=dict(self.db.execute("SELECT state,count(*) FROM route GROUP BY state"))
         p=self.p/"06_continuo_heartbeat.json"; tmp=p.with_suffix(".tmp")
+        tick=time.monotonic()
+        while self.last_minute and self.last_minute[0][0] <= tick-60:
+            self.last_minute.popleft()
         data=dict(pid=os.getpid(),inicio_utc=self.created,utc=utc(),ativos=len(active),workers_limite=budget,
                   checados=self.metrics["checados"],copias=self.metrics["copias"],rotas=state,
-                  minutos=round(elapsed/60,3),documentos_por_minuto=round(60*self.metrics["checados"]/max(elapsed,1),2))
+                  minutos=round(elapsed/60,3),documentos_por_minuto=round(60*self.metrics["checados"]/max(elapsed,1),2),
+                  tentativas_ultimos_60s=len(self.last_minute),
+                  copias_confirmadas_ultimos_60s=sum(x[1] for x in self.last_minute),
+                  copias_confirmadas_por_hora=round(3600*self.metrics["copias"]/elapsed,2) if elapsed>=60 else None)
         tmp.write_text(json.dumps(data,ensure_ascii=False)); tmp.replace(p)
         self.log("heartbeat",**{k:v for k,v in data.items() if k not in {"pid","utc"}})
     async def feed_discovery(self):
@@ -111,6 +131,7 @@ class Daemon(Queue):
                ("europe_pmc",["descobrir_europe_pmc.py","90"],1800),
                ("pmc_idconv",["06_pipeline_recuperacao/descobrir_pmc_idconv.py"],120),
                ("doaj_oai",["06_pipeline_recuperacao/descobrir_doaj_oai.py","--limite","22"],120),
+               ("pmc_ano",["06_pipeline_recuperacao/reconciliar_pmc_ano.py"],180),
                ("doi",["descobrir_editor_doi.py","40"],900),
                ("s2",["descobrir_s2_oa.py","200"],3600)]
         d=self.p/"06_descoberta_continua";d.mkdir(exist_ok=True)
@@ -209,8 +230,7 @@ class Daemon(Queue):
                     tmp.write_text(json.dumps(self.scale.results,ensure_ascii=False,indent=2));tmp.replace(dest)
                 if len(active)<budget:
                     for r in distribute(ready,list(active.values()),budget):
-                        with self.db:
-                            self.db.execute("INSERT INTO lease_live VALUES(?,?,?,?,?)",(r["id"],r["doc"],r["host"],self.ident,utc()))
+                        if not self.claim(r):continue
                         t=asyncio.create_task(self.protect(r,sem,timeout))
                         active[t]=r
             if active:

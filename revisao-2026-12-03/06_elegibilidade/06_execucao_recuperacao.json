@@ -1,0 +1,26 @@
+{
+  "inicio_utc": "2026-12-06T17:44:20.962852+00:00",
+  "corte_utc": "2026-12-06T17:46:27.774109+00:00",
+  "mecanismo": "supervisor com fila persistente; auditoria em paralelo",
+  "limite_de_workers_observado": 8,
+  "limite_por_dominio": 1,
+  "limite_por_documento": 1,
+  "adaptacao": {
+    "notas": "8, 16 e 32 são tetos possíveis. Sem fontes independentes suficientes para comparar os tetos neste corte."
+  },
+  "fontes": {
+    "pmc.ncbi.nlm.nih.gov": {
+      "tentativas": 32,
+      "copias_confirmadas": 21
+    },
+    "cspub-ijcisim.org": {
+      "tentativas": 1,
+      "copias_confirmadas": 1
+    },
+    "www.ijfmr.com": {
+      "tentativas": 1,
+      "copias_confirmadas": 0
+    }
+  },
+  "contagem_cobre": "Apenas eventos do supervisor no intervalo. A contagem auditada também incorpora reconciliações offline e pode divergir. Não corresponde ao corpus incluído."
+}
