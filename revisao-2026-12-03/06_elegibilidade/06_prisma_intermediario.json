@@ -10,22 +10,22 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1551,
-    "recuperados_conferidos": 874,
-    "tentativas_pendentes_ou_sem_validacao": 677,
-    "documentos_ainda_sem_tentativa": 3059,
+    "documentos_com_tentativas_registradas": 1558,
+    "recuperados_conferidos": 880,
+    "tentativas_pendentes_ou_sem_validacao": 678,
+    "documentos_ainda_sem_tentativa": 3052,
     "formatos_ou_versoes": {
       "xml": 473,
-      "pdf": 251,
+      "pdf": 257,
       "html": 4,
       "preprint": 146
     },
     "respostas_por_tentativa": {
       "TimeoutError": 344,
       "URLError": 220,
-      "200": 1851,
-      "403": 218,
-      "301": 13,
+      "200": 1857,
+      "403": 219,
+      "301": 16,
       "400": 23,
       "303": 13,
       "202": 27,
@@ -58,10 +58,10 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 169,
+      "relatos_checados": 170,
       "relatos_em_aberto": 59,
       "relatos_com_copia_conferida": 81,
-      "relatos_com_leitura_publica_sem_copia": 29
+      "relatos_com_leitura_publica_sem_copia": 30
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 2000,
@@ -93,11 +93,11 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 804,
-      "destinos_canonicos_localizados": 752,
+      "relatos_consultados": 833,
+      "destinos_canonicos_localizados": 779,
       "respostas": {
-        "302": 779,
-        "URLError": 25
+        "302": 806,
+        "URLError": 27
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
     },
@@ -121,19 +121,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-06T19:20:07.748703+00:00",
+    "auditado_utc": "2026-12-06T19:57:14.066617+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 2802,
-    "textos_hash_conferido": 874,
+    "tentativas_verificadas": 2812,
+    "textos_hash_conferido": 880,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 696,
-        "rota_oa_localizada_sem_recuperacao": 1734,
-        "tentativa_em_aberto": 600
+        "recuperado_conferido": 702,
+        "rota_oa_localizada_sem_recuperacao": 1727,
+        "tentativa_em_aberto": 601
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
