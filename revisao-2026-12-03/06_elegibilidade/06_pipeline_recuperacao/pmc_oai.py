@@ -61,10 +61,18 @@ def validate(data, doc, pmcid):
     if pid.upper().removeprefix("PMC") != pmcid or doi != doc["doi"].casefold():
         return None,"DOI ou PMCID não conferem"
     title=txt(meta.find("./title-group/article-title"))
-    surname=txt(meta.find(".//contrib[@contrib-type='author']/name/surname"))
+    surnames=[txt(x) for x in meta.findall(".//contrib[@contrib-type='author']/name/surname")]
+    surname=surnames[0] if surnames else ""
+    authors=doc["authors"]
+    ordered = bool(surname and f" {norm(surname)} " in f" {norm(authors.split(';')[0].split(',')[0])} ")
+    # Reordered or abbreviated author lists are accepted only with a full surname match.
+    # Exact DOI/PMCID, title, publication year, body and license checks remain mandatory.
+    tokens = " " + norm(authors) + " "
+    distinct = {norm(name) for name in surnames if norm(name)}
+    all_confirmed = len(distinct)>=2 and all(f" {name} " in tokens for name in distinct)
     years=[txt(e) for e in meta.findall("./pub-date/year")]
     if (not title or SequenceMatcher(None,norm(title),norm(doc["title"])).ratio()<.98
-        or not surname or f" {norm(surname)} " not in f" {norm(doc['authors'].split(';')[0])} "
+        or not (ordered or all_confirmed)
         or doc["publication_year"] not in years):
         return None,"identidade exige conferência de título, autoria ou ano"
     body=txt(a.find("./body"))
@@ -76,5 +84,6 @@ def validate(data, doc, pmcid):
         return None,"licença aberta não demonstrada no JATS"
     alert="aviso editorial no JATS" if a.get("article-type") in {"retraction","correction","expression-of-concern"} or meta.find('related-article[@related-article-type="retracted-article"]') is not None else ""
     return dict(titulo_conferido=title,doi_conferido=doi,autor_conferido=surname,anos_jats='|'.join(years),
-                licenca=url or txt(lic)[:240], palavras_corpo=len(body.split()),versao="artigo JATS; versão editorial a conferir",
+                licenca=url or txt(lic)[:240], palavras_corpo=len(body.split()),
+                verificacao_autoria="primeiro autor" if ordered else "todos os sobrenomes",versao="artigo JATS; versão editorial a conferir",
                 alerta=alert,sha256=hashlib.sha256(data).hexdigest()),""

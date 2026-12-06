@@ -22,3 +22,10 @@ class PmcChecks(unittest.TestCase):
         self.assertFalse(pmc_oai.validate(JATS.replace(b"example phrase ",b""),DOC,"1234")[0])
         self.assertFalse(pmc_oai.validate(JATS.replace(b"Creative Commons Attribution",b"Unknown"),DOC,"1234")[0])
         self.assertFalse(pmc_oai.validate(JATS[:100],DOC,"1234")[0])
+
+    def test_reordered_requires_every_cited_surname(self):
+        multi=JATS.replace(b'</contrib-group>',b'<contrib contrib-type="author"><name><surname>Smith-Jones</surname></name></contrib></contrib-group>')
+        info, _ = pmc_oai.validate(multi,{**DOC,'authors':'Smith-Jones A, Example B'},'1234')
+        self.assertEqual(info['verificacao_autoria'],'todos os sobrenomes')
+        self.assertFalse(pmc_oai.validate(multi,{**DOC,'authors':'Smith-Jones A, Unrelated B'},'1234')[0])
+        self.assertFalse(pmc_oai.validate(multi,{**DOC,'authors':'Smith-Jones A, Example B','publication_year':'2024'},'1234')[0])

@@ -52,6 +52,34 @@ class Daemon(Queue):
                 self.db.commit()
                 self.log("gargalo_desviado",fonte=zenodo_publico.HOST,motivo="três redirecionamentos; pausa apenas nesta fonte")
         self.log("tarefa_persistida",id_rota=r["id"][:12],fonte=r["host"],http=code,recuperado=copied,segundos=round(elapsed,2),checados=self.metrics["checados"],copias=self.metrics["copias"])
+    def reconcile_pmc_authorship(self):
+        """Queue each legacy identity rejection once after the validator was corrected."""
+        self.db.execute("""CREATE TABLE IF NOT EXISTS pmc_authorship_replay(
+            doc TEXT, url TEXT, queued TEXT, PRIMARY KEY(doc,url))""")
+        candidates=self.db.execute("""SELECT DISTINCT a.doc,a.url,d.payload FROM attempt a
+            JOIN doc d ON d.id=a.doc
+            WHERE a.code='200' AND a.detail='identidade exige conferência de título/autoria/ano'
+            AND a.url LIKE ? AND d.truth!='texto_recuperado_conferido'
+            AND NOT EXISTS (SELECT 1 FROM pmc_authorship_replay p WHERE p.doc=a.doc AND p.url=a.url)
+            AND NOT EXISTS (SELECT 1 FROM attempt h WHERE h.doc=a.doc
+                AND h.url LIKE ? AND h.code IN ('401','403','429','503'))""",
+            (pmc_oai.BASE+"%","https://"+pmc_oai.HOST+"/%")).fetchall()
+        n=0
+        with self.db:
+            for a in candidates:
+                doc,url=a["doc"],a["url"]
+                d=json.loads(a["payload"])
+                if (not pmc_oai.valid_url(url) or not d["doi"] or not d["authors"]
+                    or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",d["title"],re.I)):
+                    continue
+                self.db.execute("""INSERT INTO route(id,doc,url,host,source,kind,version,allowed,state)
+                    VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET allowed=1,state='pendente'
+                    WHERE route.state IN ('tentado','tentado_anteriormente','outra_estrategia')""",
+                    (digest(doc+" "+url),doc,url,pmc_oai.HOST,"PMC OAI-PMH oficial; rever autoria",
+                    pmc_oai.KIND,"a confirmar em JATS",1,"pendente"))
+                self.db.execute("INSERT INTO pmc_authorship_replay VALUES(?,?,?)",(doc,url,utc()))
+                n+=1
+        if n:self.log("pmc_revalidacao_autoria_enfileirada",rotas=n,nota="Uma revalidação por rota; mesmas reservas e limites.")
     def ready(self):
         t=time.time()
         return self.db.execute("""SELECT r.*,d.priority,d.payload FROM route r JOIN doc d ON d.id=r.doc LEFT JOIN host h ON h.name=r.host
@@ -154,6 +182,7 @@ class Daemon(Queue):
     async def loop(self,workers,timeout,discover):
         trace_start=time.monotonic(); pulse=0;check=0; active={}; sem=asyncio.Semaphore(1); last_discovery=-1e9; self.scale.started=trace_start
         self.log("processo_iniciado",inicio_utc=self.created,limite_workers=workers,inventario=self.ingest())
+        self.reconcile_pmc_authorship()
         while not self.stop or active:
             now=time.monotonic();elapsed=now-trace_start
             target=min(workers,self.scale.level())

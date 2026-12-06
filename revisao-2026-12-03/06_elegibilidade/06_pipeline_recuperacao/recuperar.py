@@ -241,6 +241,11 @@ class Queue:
                     url_final=r["url"],fonte="PMC OAI-PMH oficial",executado_utc=utc(),http_status=code,
                     resultado="recuperado_conferido",motivo=note,duracao_s=round(elapsed,3)))
                 old["data"]=info; save(receipt,old); ok=True
+            elif note == "identidade exige conferência de título, autoria ou ano":
+                # Keep bounded, acquired bytes only in private quarantine for offline reconciliation.
+                scratch = (self.raw/r["id"]).with_suffix(".pmc-candidato")
+                staging = scratch.with_suffix(".staging")
+                staging.write_bytes(body); staging.replace(scratch)
         self.ack(r,code,"recuperado_conferido" if ok else "tentativa_sem_validacao",note,elapsed,delay)
     def write_receipt(self,r,code,note,elapsed,data=None,url=None):
         d=json.loads(r["payload"]); addr=url or r["url"]
