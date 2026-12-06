@@ -3,6 +3,7 @@ import argparse, asyncio, collections, json, os, pathlib, re, signal, time
 from urllib.parse import urlsplit
 from recuperar import Queue, utc, digest, norm_url, rows, eligible_route, TEMP
 from escalonamento import Scale, distribute
+import pmc_oai
 
 class Daemon(Queue):
     def __init__(self,root):
@@ -47,7 +48,8 @@ class Daemon(Queue):
         t=time.time()
         return self.db.execute("""SELECT r.*,d.priority,d.payload FROM route r JOIN doc d ON d.id=r.doc LEFT JOIN host h ON h.name=r.host
             WHERE r.allowed=1 AND r.state IN ('pendente','aguardar') AND r.retry_at<=? AND coalesce(h.next_at,0)<=?
-            AND d.truth!='texto_recuperado_conferido' ORDER BY d.priority,(r.version!='publishedVersion'),r.n,r.id""",(t,t)).fetchall()
+            AND d.truth!='texto_recuperado_conferido' AND (r.kind!=? OR ?)
+            ORDER BY d.priority,(r.version!='publishedVersion'),r.n,r.id""",(t,t,pmc_oai.KIND,pmc_oai.eligible_now())).fetchall()
     def next_time(self):
         v=self.db.execute("""SELECT min(max(r.retry_at,coalesce(h.next_at,0))) FROM route r LEFT JOIN host h ON r.host=h.name
             JOIN doc d ON d.id=r.doc WHERE r.allowed=1 AND r.state IN ('pendente','aguardar')
@@ -107,6 +109,16 @@ class Daemon(Queue):
                 self.db.execute("INSERT OR IGNORE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES(?,?,?,?,?,?,?,?,?)",
                     (digest(d+" "+u),d,u,h,a["fonte_catalogo"],a["tipo_rota"],a["versao_catalogo"],int(allowed),st))
                 added+=int(st=="pendente")
+        with self.db:
+            l=list(self.db.execute("SELECT doc,url FROM route WHERE kind='pmc_xml' OR host=?", (pmc_oai.HOST,)))
+            tested={(x["doc"],norm_url(x["url"])) for x in self.db.execute("SELECT doc,url FROM attempt WHERE url LIKE ?",(pmc_oai.BASE+"%",))}
+            for x in l:
+                d=x["doc"]; u=pmc_oai.route_for(x["url"]); r=states.get(d)
+                if not u or not r or r["truth"]=="texto_recuperado_conferido" or (d,u) in tested or (d,pmc_oai.HOST) in denied:continue
+                orig=json.loads(r["payload"])
+                if not orig["doi"] or re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",orig["title"],re.I):continue
+                added+=self.db.execute("INSERT OR IGNORE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES(?,?,?,?,?,?,?,?,?)",
+                    (digest(d+" "+u),d,u,pmc_oai.HOST,"PMC OAI-PMH oficial",pmc_oai.KIND,"a confirmar em JATS",1,"pendente")).rowcount
         self.catalog_seen=sig
         self.log("catalogo_reconciliado",checkpoint=sig,novas_rotas_diretas=added)
     async def loop(self,workers,timeout,discover):

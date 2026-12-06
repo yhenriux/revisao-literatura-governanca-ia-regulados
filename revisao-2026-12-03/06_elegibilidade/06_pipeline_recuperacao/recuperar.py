@@ -5,6 +5,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 from http.client import IncompleteRead, RemoteDisconnected
+import pmc_oai
 
 TRUSTED = set("""academic.oup.com acm.org dl.acm.org aclanthology.org assets.cureus.com www.aimspress.com
 www.cambridge.org ceur-ws.org d-nb.info dergipark.org.tr digitalcollection.zhaw.ch
@@ -45,7 +46,7 @@ def norm_url(url):
 def eligible_route(url,kind):
     p=urlsplit(url)
     return (p.scheme=="https" and p.hostname and not p.username and not p.password
-            and p.netloc==p.hostname and kind in {"pdf_oa_indicado","pdf_indicado_s2"}
+            and p.netloc==p.hostname and p.hostname not in pmc_oai.NO_DIRECT and kind in {"pdf_oa_indicado","pdf_indicado_s2"}
             and (p.hostname in TRUSTED or SAFE_UNI.search(p.hostname))
             and bool(PDF_PATH.search(p.path)) and not p.fragment
             and not re.search(r"/(?:login|signin|sign-in|authorize|institutional-access)(?:/|$)",p.path,re.I))
@@ -65,9 +66,9 @@ def retry_delay(value):
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kw): return None
 
-def fetch(url,limit,timeout):
+def fetch(url,limit,timeout,accept="application/pdf,application/json;q=0.9"):
     start=time.monotonic()
-    r=Request(url,headers={"User-Agent":"CGCF scholarly full-text retrieval","Accept":"application/pdf,application/json;q=0.9"})
+    r=Request(url,headers={"User-Agent":"CGCF scholarly full-text retrieval","Accept":accept})
     try:
         with build_opener(NoRedirect()).open(r,timeout=timeout) as h:
             length=h.headers.get("Content-Length","")
@@ -104,13 +105,15 @@ class Queue:
         docs=rows(self.p/"06_fila_documentos.csv")
         cov={x["document_id"]:x["estado_cobertura"] for x in rows(self.p/"06_cobertura_por_documento.csv")}
         assert len(docs)==4610==len({x["document_id"] for x in docs})==len(cov)
-        attempts=collections.defaultdict(list)
+        attempts=collections.defaultdict(list); completed=set()
         for f in (self.p/"tentativas").glob("DOC-*.json"):
-            for a in json.loads(f.read_text())["calls"]:
+            receipt=json.loads(f.read_text())
+            if receipt.get("data"):completed.add(f.stem)
+            for a in receipt["calls"]:
                 attempts[a["document_id"]].append(a)
         with self.db:
             self.db.executemany("INSERT OR REPLACE INTO doc VALUES (?,?,?,?,?)",
-                [(d["document_id"],d["record_id"],cov[d["document_id"]],int(d["classificacao_pos_auditoria"]!="potencialmente_elegivel"),json.dumps(d,ensure_ascii=False)) for d in docs])
+                [(d["document_id"],d["record_id"],("texto_recuperado_conferido" if d["document_id"] in completed else cov[d["document_id"]]),int(d["classificacao_pos_auditoria"]!="potencialmente_elegivel"),json.dumps(d,ensure_ascii=False)) for d in docs])
             for d,ls in attempts.items():
                 for a in ls:
                     self.db.execute("INSERT OR IGNORE INTO attempt VALUES (?,?,?,?,?,?,?,?)",
@@ -130,13 +133,14 @@ class Queue:
                 allowed=bool(eligible_route(u,a["tipo_rota"]) and q[d]["doi"]
                              and not re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",q[d]["title"],re.I))
                 existing=self.db.execute("SELECT state,allowed FROM route WHERE id=?",(digest(d+" "+u),)).fetchone()
-                if q[d]["arquivo"] or cov[d]=="texto_recuperado_conferido":st="copia_existente"
+                if d in completed or q[d]["arquivo"] or cov[d]=="texto_recuperado_conferido":st="copia_existente"
                 elif denied:st="restricao_registrada"
-                elif existing and (existing[0] in {"aguardar","tentado","recuperado"} or existing[0]=="pendente" and existing[1] and not exact):continue
+                elif existing and (existing[0] in {"aguardar","tentado","recuperado"} or existing[0]=="pendente" and existing[1] and not exact and h not in pmc_oai.NO_DIRECT):continue
                 elif exact:st="tentado_anteriormente"
                 elif not allowed:st="outra_estrategia"
                 self.db.execute("INSERT OR REPLACE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES (?,?,?,?,?,?,?,?,?)",
                     (digest(d+" "+u),d,u,h,a["fonte_catalogo"],a["tipo_rota"],a["versao_catalogo"],int(allowed),st))
+            self.db.execute("UPDATE route SET allowed=0,state='outra_estrategia' WHERE host IN (?,?) AND kind!=? AND state IN ('pendente','aguardar')", (*sorted(pmc_oai.NO_DIRECT),pmc_oai.KIND))
             # No unbounded replay on session loss: URLs with receipts were reconciled above.
         return self.state()
     def state(self):
@@ -160,7 +164,8 @@ class Queue:
         old=json.loads(f.read_text()) if f.exists() else {"calls":[],"data":None}
         got=bool(old["data"])
         event=next((c for c in reversed(old["calls"]) if c["resultado"]=="recuperado_conferido"),None) if got else None
-        if not got:
+        same_event=bool(event and self.db.execute("SELECT 1 FROM attempt WHERE id=?",(attempt_id(r["doc"],event["url"],event["executado_utc"],event["http_status"],event["resultado"]),)).fetchone())
+        if not got or (got and not event):
             d=json.loads(r["payload"])
             c=dict(record_id=d["record_id"],document_id=r["doc"],url=r["url"],url_final=r["url"],fonte="Pipeline OA em lote: "+r["source"],executado_utc=utc(),http_status=code,resultado=outcome,motivo=note,duracao_s=round(elapsed,3))
             old["calls"].append(c);save(f,old);event=c
@@ -178,7 +183,7 @@ class Queue:
                 at=event["executado_utc"]; status=event["http_status"]; result=event["resultado"]
                 identity=attempt_id(r["doc"],event["url"],at,status,result)
                 self.db.execute("INSERT OR REPLACE INTO attempt VALUES (?,?,?,?,?,?,?,?)",(identity,r["doc"],norm_url(event["url"]),at,str(status),round(elapsed,3),result,note))
-        self.metrics["checados"]+=1; self.metrics["copias"]+=int(got)
+        self.metrics["checados"]+=1; self.metrics["copias"]+=int(got and not same_event)
     async def validate(self,r,body,cr_sem,timeout):
         d=json.loads(r["payload"]);r0=self.raw/r["id"];pdf=r0.with_suffix(".pdf"); cr=r0.with_suffix(".crossref.json")
         doc_cr=self.raw/(r["doc"]+".crossref.json")
@@ -209,7 +214,29 @@ class Queue:
         except subprocess.TimeoutExpired:return False,"tempo de validação excedido"
         if res.returncode!=0:return False,"PDF recebido; identidade, referências ou versão a conferir"
         return True,"PDF completo com identidade, DOI e SHA-256 verificados; licença checada separadamente"
+    async def one_xml(self,r,timeout):
+        assert pmc_oai.valid_url(r["url"]) and pmc_oai.eligible_now()
+        code,note,body,delay,elapsed=await asyncio.to_thread(fetch,r["url"],4_500_000,timeout,"application/xml")
+        ok=False
+        d=json.loads(r["payload"])
+        if code==200 and body:
+            info,note=pmc_oai.validate(body,d,re.search(r'%3A(\d+)&',r["url"])[1])
+            if info:
+                dest=self.p/"06_fulltext"/(r["doc"]+".xml")
+                tmp=dest.with_suffix(".staging")
+                tmp.write_bytes(body); tmp.replace(dest)
+                info["arquivo"]=dest.name
+                receipt=self.p/"tentativas"/(r["doc"]+".json")
+                old=json.loads(receipt.read_text()) if receipt.exists() else {"calls":[],"data":None}
+                note="OAI-PMH oficial: corpo, DOI, PMCID, título, autoria, ano e licença conferidos"
+                old["calls"].append(dict(record_id=d["record_id"],document_id=r["doc"],url=r["url"],
+                    url_final=r["url"],fonte="PMC OAI-PMH oficial",executado_utc=utc(),http_status=code,
+                    resultado="recuperado_conferido",motivo=note,duracao_s=round(elapsed,3)))
+                old["data"]=info; save(receipt,old); ok=True
+        self.ack(r,code,"recuperado_conferido" if ok else "tentativa_sem_validacao",note,elapsed,delay)
     async def one(self,r,cr_sem,timeout):
+        if r["kind"]==pmc_oai.KIND:
+            return await self.one_xml(r,timeout)
         code,note,b,ra,dur=await asyncio.to_thread(fetch,r["url"],MAX_FILE,timeout)
         if code==200 and b and b.startswith(b"%PDF-") and b"%%EOF" in b[-4096:]:
             check=self.db.execute("SELECT next_at FROM host WHERE name='api.crossref.org'").fetchone()

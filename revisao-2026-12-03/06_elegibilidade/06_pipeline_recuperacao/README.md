@@ -33,3 +33,14 @@ O executor hospedado no GitHub limitaria a jornada de cada job e não tem acesso
 O supervisor oferece tetos de 8, 16 e 32 trabalhadores, sem aumentar o limite individual de um download por domínio nem a serialização do validador Crossref. Os tetos são testados em janelas observacionais sobre trabalho real, não em novas solicitações repetidas. A fila repõe cada vaga liberada de imediato, priorizando fontes independentes. O aumento só é mantido se houver diversidade de fontes, amostra observável e ganho de cópias confirmadas. Picos de falha reduzem a simultaneidade global; respostas não PDF repetidas adiam a rota de um serviço sem suspender os demais. O arquivo de benchmark informa quando a pressão da fila ou da fonte impede comparação. Uma extrapolação de janela curta não é estimativa do desempenho até o fim da RSL.
 
 Cada tarefa tem lease com chave única de rota, relato e anfitrião. O bloqueio exclusivo do acervo impede dois escritores; após processo encerrado, o próximo dono remove as leases antigas e reimporta os recibos. O novo watchdog monitora batimentos de um grupo de processos local; solicita término gracioso e, se houver travamento persistente, termina o grupo antes de liberar a retomada. Testes não derrubam o trabalhador de produção.
+
+### PubMed Central
+
+A aquisição automatizada não usa URLs do portal de artigos. Para PMCID previamente
+identificado, usa o [PMC OAI-PMH](https://pmc.ncbi.nlm.nih.gov/tools/oai/) com
+`GetRecord` e `metadataPrefix=pmc`, uma solicitação por vez, fora do horário
+de pico, respeitando `Retry-After`. O XML só conta como cópia após confirmação
+de DOI, PMCID, título, autoria, ano, corpo e licença no JATS. Uma resposta
+negativa do OAI não implica exclusão nem ausência de texto noutra fonte. O
+adaptador entra em serviço na próxima partida do supervisor, sem interromper
+um worker saudável.

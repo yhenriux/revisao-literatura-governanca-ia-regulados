@@ -2,6 +2,7 @@
 import argparse,collections,json,re,sqlite3,time
 from pathlib import Path
 from urllib.parse import urlsplit
+from pmc_oai import NO_DIRECT
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raiz',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args()
  d=sqlite3.connect(a.raiz/'privado'/'06_operacao.sqlite',timeout=10);d.row_factory=sqlite3.Row
@@ -15,7 +16,7 @@ def main():
     WHERE r.state='outra_estrategia' AND r.kind='pdf_oa_indicado' AND r.version='publishedVersion'
     AND d.truth!='texto_recuperado_conferido' AND coalesce(h.next_at,0)<=?""",(time.time(),)):
     u=urlsplit(r['url']); key=(r['doc'],r['url']); payload=json.loads(r['payload'])
-    if not hosts[r['host']] or (r['doc'],r['host']) in denied or key in previous or not payload['doi']:continue
+    if r['host'] in NO_DIRECT or not hosts[r['host']] or (r['doc'],r['host']) in denied or key in previous or not payload['doi']:continue
     if u.scheme!='https' or u.netloc!=u.hostname or not re.search(r'\.pdf$|/article/download/|/article-pdf/|/fulltext-pdf/',u.path,re.I):continue
     if re.search(r'jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon',payload['title'],re.I):continue
     c.append((r['id'],r['host']))
