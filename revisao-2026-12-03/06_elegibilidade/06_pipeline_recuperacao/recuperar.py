@@ -204,7 +204,14 @@ class Queue:
                     if code in BLOCK:
                         self.db.execute("INSERT OR REPLACE INTO host VALUES(?,?,?)",("api.crossref.org",time.time()+max(ra,3600),str(code)));self.db.commit()
                     await asyncio.sleep(1.1)
-        if not doc_cr.exists():return False,"Crossref indisponível ou identidade não confirmada"
+        if not doc_cr.exists():
+            # Preserve a successfully acquired PDF for offline identity reconciliation
+            # (e.g. a DataCite DOI). It is not a verified copy or a publishable asset.
+            quarantined=r0.with_suffix(".unverified.pdf")
+            staging=r0.with_suffix(".unverified.staging")
+            staging.write_bytes(body)
+            staging.replace(quarantined)
+            return False,"Crossref indisponível ou identidade não confirmada; PDF bruto separado"
         pdf.write_bytes(body)
         cr.write_bytes(doc_cr.read_bytes())
         h=r["host"]; label="biblioteca nacional aberta" if h in {"d-nb.info","pmc.ncbi.nlm.nih.gov"} else "repositório universitário aberto" if not h.startswith(("journal","journals","revista","ojs")) and ("repository" in h or "digitalcollection" in h or "research" in h) else "editora"
