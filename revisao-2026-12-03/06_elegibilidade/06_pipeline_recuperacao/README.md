@@ -64,3 +64,9 @@ primeira autoria, ano, licença clara e corpo substancial com introdução,
 resultados/discussão e referências. A validade da licença para depósito público
 é decidida em verificação separada. Redirecionamentos e restrições permanecem
 no histórico e não são contornados.
+
+A descoberta complementar usa o [conversor oficial PMC DOI–PMCID](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/),
+em consultas de até 100 DOIs. Só um pareamento com DOI exato abre uma nova tarefa
+OAI; o conteúdo continua exigindo verificação no arquivo. O conversor aguarda
+a disponibilidade do domínio, preserva os recibos e não chama a API ao mesmo
+tempo que um worker já estiver escrevendo por essa fonte.

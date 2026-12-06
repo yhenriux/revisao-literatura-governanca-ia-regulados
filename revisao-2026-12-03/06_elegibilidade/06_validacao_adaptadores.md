@@ -15,3 +15,12 @@ Fontes: [serviço PMC OAI-PMH](https://pmc.ncbi.nlm.nih.gov/tools/oai/),
 [conversor oficial de identificadores PMC](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/),
 [API oficial do Zenodo](https://developers.zenodo.org/). O corte do acervo é
 13h48 UTC; verificações de diagnóstico posteriores não mudam as contagens do corte.
+
+### Busca complementar de identificadores
+
+Após o corte de 13h48, consultas em blocos ao conversor identificaram seis rotas
+novas DOI–PMCID com correspondência exata. Quatro resultaram em XML completo
+conferido no acervo; duas não retornaram documento utilizável. Apenas o
+arquivo verificado entra na contagem de cópia. A auditoria das 13h52 UTC
+contabiliza 732 cópias e 31 leituras sem cópia; os três campos de elegibilidade
+permanecem sem decisões finais.
