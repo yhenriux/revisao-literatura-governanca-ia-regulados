@@ -5,7 +5,7 @@ A fila foi aberta com 4.610 relatos da triagem de títulos e resumos: 387 potenc
 | Indicador intermediário | Número |
 |---|---:|
 | Relatos na fila inicial | 4.610 |
-| Relatos com ao menos uma rota OA indicada pelo catálogo | 3.285 |
+| Relatos com ao menos uma rota OA indicada pelo catálogo | 3.294 |
 | Documentos com tentativa de obtenção acumulada | 931 |
 | Textos obtidos com identidade e licença verificadas | 285 |
 | Tentativas sem obtenção validada, ainda em aberto | 646 |
@@ -18,6 +18,6 @@ A avaliação registra localizador de evidência e distingue proposta assistida 
 
 **Corpus histórico:** comparação preliminar com o inventário atual dos 62 relatos históricos, sem forçar reentrada. Seis têm DOI coincidente com título não idêntico; os outros 56 não tiveram correspondência exata por DOI verificado ou título normalizado. Os seis têm títulos históricos abreviados ou variantes; pelo menos dois se apresentam como revisões, um como artigo de opinião e um já tem conflito de identidade assinalado no legado. Ausência de correspondência exata não é evidência de exclusão. A comparação com o corpus final só será possível após as decisões de elegibilidade.
 
-**Fechamento:** ainda faltam recuperação complementar, verificação de versão, leitura individual dos recuperados, decisão do pesquisador, vinculação por estudo e reconciliação final. Não usar meta de quantidade como critério de inclusão. O repositório público contém método e agregados; os PDFs/XML, IDs e registros brutos permanecem privados.
+**Fechamento:** ainda faltam recuperação complementar, verificação de versão, leitura individual dos recuperados, decisão do pesquisador, vinculação por estudo e reconciliação final. Não usar meta de quantidade como critério de inclusão. O repositório público contém método, agregados e [textos integrais com redistribuição verificada](06_fulltext/), acompanhados de atribuição. Todas as cópias recuperadas permanecem no acervo privado de trabalho; materiais com direitos restritos ou inconclusivos, identificadores internos e registros brutos não são publicados.
 
 [Contagens intermediárias](06_prisma_intermediario.json) · [Fluxo](06_prisma_flow.svg) · [Checklist](06_checklist.csv)
