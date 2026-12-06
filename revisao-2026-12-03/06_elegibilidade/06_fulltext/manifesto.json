@@ -1,7 +1,7 @@
 {
-  "publicados": 136,
-  "mantidos_no_acervo_de_trabalho": 285,
-  "sem_deposito_publico": 149,
+  "publicados": 154,
+  "mantidos_no_acervo_de_trabalho": 315,
+  "sem_deposito_publico": 161,
   "pacotes": [
     {
       "pacote": "textos-licenciados-a14f2fa2c083.zip",
@@ -158,6 +158,30 @@
       "quantidade": 1,
       "bytes": 2377704,
       "sha256": "326f8439f1c96ad6261ecce666b12c02522a0a273e430bf9dce4d9141897aaff"
+    },
+    {
+      "pacote": "textos-licenciados-28037d669426.zip",
+      "quantidade": 7,
+      "bytes": 154573,
+      "sha256": "7557d05525b024828a186145f100347acd779b0b612a8ab92fe92ea08ad5706f"
+    },
+    {
+      "pacote": "textos-licenciados-8231bb87f141.zip",
+      "quantidade": 5,
+      "bytes": 166515,
+      "sha256": "5c737643d13e92de8ffabfb958c58be6b9965822d925e6b57b81f36875afee70"
+    },
+    {
+      "pacote": "textos-licenciados-53111e040a1e.zip",
+      "quantidade": 4,
+      "bytes": 146716,
+      "sha256": "adc1d3309a2d7de8a12cba519a47057dd80740a630d0bd27dde68acc59b25da7"
+    },
+    {
+      "pacote": "textos-licenciados-d183b86e0e12.zip",
+      "quantidade": 2,
+      "bytes": 97062,
+      "sha256": "f160e4ede02337395f3512934b9af309630f5893037373885ae01e57fc1a9023"
     }
   ]
 }

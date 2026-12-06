@@ -9,22 +9,22 @@
   "em_reserva_metadados": 348,
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
-    "rotas_oa_indicadas": 3294,
+    "rotas_oa_indicadas": 3345,
     "documentos_com_tentativas_registradas": 931,
-    "recuperados_conferidos": 285,
-    "tentativas_pendentes_ou_sem_validacao": 646,
+    "recuperados_conferidos": 315,
+    "tentativas_pendentes_ou_sem_validacao": 616,
     "documentos_ainda_sem_tentativa": 3679,
     "formatos_ou_versoes": {
-      "xml": 197,
+      "xml": 227,
       "pdf": 55,
       "preprint": 33
     },
     "respostas_por_tentativa": {
       "TimeoutError": 338,
-      "URLError": 176,
-      "200": 460,
+      "URLError": 180,
+      "200": 508,
       "403": 157,
-      "400": 9,
+      "400": 10,
       "202": 15,
       "500": 8
     },
@@ -33,20 +33,24 @@
       "200": 34
     },
     "descoberta_europe_pmc": {
-      "dois_consultados": 594,
+      "dois_consultados": 797,
       "respostas": {
-        "200": 25,
-        "TimeoutError": 6,
-        "URLError": 2
+        "200": 30,
+        "TimeoutError": 12,
+        "URLError": 3
       }
     },
     "descoberta_openaire": {
-      "dois_consultados": 250,
+      "dois_consultados": 797,
       "respostas": {
-        "200": 9,
-        "URLError": 1
+        "200": 30,
+        "URLError": 2
       },
       "lotes_possivelmente_truncados": 0
+    },
+    "busca_dirigida": {
+      "relatos_checados": 4,
+      "relatos_em_aberto": 4
     }
   },
   "documentos_nao_recuperados_definitivamente": null,
@@ -61,19 +65,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-06T02:14:35.476817+00:00",
+    "auditado_utc": "2026-12-06T02:20:50.950822+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 1163,
-    "textos_hash_conferido": 285,
+    "tentativas_verificadas": 1216,
+    "textos_hash_conferido": 315,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 1246,
-        "recuperado_conferido": 208,
-        "rota_oa_localizada_sem_recuperacao": 2219,
-        "tentativa_em_aberto": 550
+        "fila_sem_rota_oa_confirmada": 1195,
+        "recuperado_conferido": 238,
+        "rota_oa_localizada_sem_recuperacao": 2270,
+        "tentativa_em_aberto": 520
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 70,
