@@ -1,0 +1,29 @@
+{
+  "estado": "Etapa 06 aberta; recuperação parcial, elegibilidade e corpus não encerrados",
+  "identificados_bases": 7209,
+  "identificados_citacoes": 228,
+  "duplicatas_removidas": 2136,
+  "relatos_canonicos_apos_deduplicacao": 5301,
+  "exclusoes_triagem_autorizadas_em_bloco": 335,
+  "fila_inicial_texto_integral": 4610,
+  "em_reserva_metadados": 348,
+  "em_retriagem": 8,
+  "recuperacao_em_andamento": {
+    "rotas_oa_indicadas": 2892,
+    "documentos_com_tentativas_registradas": 120,
+    "recuperados_conferidos": 34,
+    "tentativas_pendentes_ou_sem_validacao": 86,
+    "documentos_ainda_sem_tentativa": 4490
+  },
+  "documentos_nao_recuperados_definitivamente": null,
+  "elegibilidade_formal": {
+    "avaliados": null,
+    "excluidos_texto_integral": null,
+    "relatos_incluidos": null,
+    "estudos_incluidos": null
+  },
+  "historico": {
+    "sem_correspondencia_exata_no_inventario": 56,
+    "DOI_coincide_titulo_nao_exato": 6
+  }
+}

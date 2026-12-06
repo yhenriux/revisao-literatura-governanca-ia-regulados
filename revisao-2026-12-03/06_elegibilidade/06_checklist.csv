@@ -1,0 +1,29 @@
+item,controle,estado
+1,Identificar encaminhados,atendido
+2,Localizar textos por fontes legítimas,parcial
+3,Consultar repositórios e versões OA,parcial
+4,Usar acesso institucional quando disponível,não utilizado nesta rodada
+5,Registrar tentativas,parcial
+6,Registrar definitivamente não recuperados,pendente; tentativas em aberto em arquivo separado
+7,Verificar identidade,parcial
+8,Conferir título/autores/DOI/ano,parcial
+9,Verificar integridade,parcial
+10,Identificar correções e retratações,parcial
+11,Atribuir ID a cada documento,atendido
+12,Ler integralmente os documentos,pendente; dois casos com leitura dirigida
+13,Aplicar critérios individuais,parcial; leitura dirigida não adjudicada
+14,Registrar evidências de decisões,parcial; notas preliminares
+15,Definir motivo principal de cada exclusão integral,pendente
+16,Registrar motivos adicionais,pendente
+17,Mapear elegíveis aparentes excluídos,pendente
+18,Documentar referências e razões,pendente
+19,Relacionar publicações de um mesmo estudo,pendente
+20,Atribuir ID de estudo,pendente
+21,Verificar relação com questões,pendente
+22,Consolidar corpus final,pendente
+23,Caracterizar corpus,pendente
+24,Verificar duplicações no corpus,pendente
+25,Reconciliar fluxo de recuperação e inclusão,parcial; contagens operacionais verificadas
+26,Comparar com 62 históricos,"parcial; comparado ao inventário, não ao corpus"
+27,Explicar divergências,parcial; diferenças de identidade já registradas
+28,Gerar PRISMA consolidado,parcial; fluxo intermediário
