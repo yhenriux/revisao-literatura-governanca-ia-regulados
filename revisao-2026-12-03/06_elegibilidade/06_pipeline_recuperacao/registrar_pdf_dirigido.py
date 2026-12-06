@@ -4,7 +4,8 @@ from datetime import datetime,timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 D=Path(__file__).resolve().parent/'privado'
-doc,pdf,cr,source,context,label=sys.argv[1:]
+replay=sys.argv[-1:]==["--revalidar-http-200"]
+doc,pdf,cr,source,context,label=sys.argv[1:-1] if replay else sys.argv[1:]
 assert re.fullmatch(r'DOC-[a-f0-9]{16}',doc)
 assert urlsplit(source).scheme==urlsplit(context).scheme=='https'
 assert label in ('organização do congresso','página pública do primeiro autor','editora','depósito público do autor','repositório universitário aberto','biblioteca nacional aberta')
@@ -18,7 +19,14 @@ first=norm(pages[0])
 if label=='editora' and row['doi'].lower() in pages[0].lower() and len(pages)>2:
  first=norm(' '.join(pages[:2]))
 m=json.loads(Path(cr).read_text())['message']
-assert m['DOI'].lower()==row['doi'].lower() and norm(row['title']) in map(norm,m['title'])
+candidate_titles=m['title']+[t+': '+v for t in m['title'] for v in m.get('subtitle',[])]
+assert m['DOI'].lower()==row['doi'].lower() and norm(row['title']) in map(norm,candidate_titles)
+# Item-specific correction of the publisher's PDF glyph mapping, with bounded page and author evidence.
+if (doc=='DOC-b33b5567f092a536' and source=='https://ph01.tci-thaijo.org/index.php/ecticit/article/download/265957/176485'
+        and row['doi'].lower() in x.lower() and m.get('page')=='643-657' and len(pages)==16
+        and all(re.search(r'(?<!\d)'+str(i)+r'(?!\d)',pg[:230]) for i,pg in enumerate(pages[:-1],643))
+        and all(a in first for a in ('tongjai yampaka','duangjai noolek','orawan chunhapran'))):
+ first=norm(pages[0].replace('Veri\x1ccation','Verification'))
 # Alguns periódicos de Direito citam exclusivamente em notas, sem seção "References".
 if row['doi'].lower().startswith('10.3389/') and row['doi'].lower() in x.lower() and norm(row['title']) not in first:
  alternate=subprocess.run(['pdftotext','-f','1','-l','1',pdf,'-'],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
@@ -131,7 +139,11 @@ if rev_etj:
 p=D/'tentativas'/(doc+'.json'); old=json.loads(p.read_text()) if p.exists() else dict(calls=[],data=None)
 if old['data']:
  print('Texto já preservado',doc);raise SystemExit
-assert not any(source in (a['url'],a['url_final']) for a in old['calls'])
+old_found=[a for a in old['calls'] if source in (a['url'],a['url_final'])]
+if replay:
+ assert len(old_found)==1 and old_found[0]['url']==source and old_found[0]['http_status']==200 and old_found[0]['resultado']=='tentativa_sem_validacao'
+else:
+ assert not old_found
 rights='Acesso público sem autenticação na fonte; licença de redistribuição não demonstrada; somente acervo privado'
 new=dict(arquivo=doc+'.pdf',sha256=hashlib.sha256(b).hexdigest(),titulo_conferido=row['title'],doi_conferido=row['doi'],autor_conferido=auth,anos_jats=yr,licenca=rights,versao='PDF integral oferecido pelo '+label+'; vínculo com relato Crossref por identidade; edição final a verificar na fonte quando não declarada',palavras_corpo=len(x.split()),alerta=flag,pagina_autorizada=context)
 if ulster_note:
@@ -142,5 +154,11 @@ call=dict(record_id=row['record_id'],document_id=doc,url=source,url_final=source
 zh=D/'06_evidencias_editor_dirigido';zh.mkdir(exist_ok=True)
 (zh/(doc+'.json')).write_text(json.dumps({'pagina_fonte':context,'arquivo_pdf':source,'metadados_crossref':m},ensure_ascii=False))
 (D/'06_fulltext'/new['arquivo']).write_bytes(b)
-temp=p.with_suffix('.dirigido.tmp');temp.write_text(json.dumps(dict(calls=old['calls']+[call],data=new),ensure_ascii=False));temp.replace(p)
+if replay:
+ original=old_found[0]
+ call=dict(original,resultado='recuperado_conferido',motivo='Revalidação local do HTTP 200 original sem nova transferência: '+call['motivo'])
+ calls=[call if a is original else a for a in old['calls']]
+else:
+ calls=old['calls']+[call]
+temp=p.with_suffix('.dirigido.tmp');temp.write_text(json.dumps(dict(calls=calls,data=new),ensure_ascii=False));temp.replace(p)
 print('PDF conferido',doc,len(b),new['sha256'])

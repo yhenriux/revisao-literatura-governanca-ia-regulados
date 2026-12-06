@@ -86,3 +86,7 @@ por domínio. Se a validação automática não conciliar variantes de autoria,
 requisição: confere DOI, título, ano, autores, paginação integral e referências.
 Confirmação de recuperação não significa elegibilidade nem autorização para
 publicar o PDF. A política conservadora do projeto mantém CC BY-NC-ND no acervo privado.
+
+### Revalidar uma cópia já recebida
+
+`python 06_pipeline_recuperacao/revalidar_pdfs.py` verifica apenas os PDFs em quarentena cujo DOI já foi confirmado no cache Crossref do próprio acervo. Com `--doc DOC-…` repetível, também verifica arquivos brutos anteriormente analisados dos relatos nomeados. Use o `registrar_pdf_dirigido.py` desta pasta na raiz de execução. O procedimento substitui o desfecho do mesmo HTTP 200, preservando data e rota, e não consulta a editora nem cria uma nova tentativa. Cópias sem prova documental continuam não confirmadas. A validação de uma cópia não concede licença de redistribuição.
