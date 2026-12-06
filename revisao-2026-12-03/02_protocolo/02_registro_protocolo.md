@@ -8,14 +8,14 @@
 | Data de referência | 03/12/2026, horário de Brasília, ciclo aberto nesse dia |
 | Documento de referência | [Protocolo da revisão](02_protocolo_rsl.md) |
 | Localização no GitHub | `revisao-2026-12-03/02_protocolo/`; o histórico Git registra a data UTC do commit |
-| Registro formal externo | Enviado ao OSF em 03/12/2026 (horário de Brasília); aprovação/publicação ainda não confirmada; DOI ainda não verificável |
+| Registro formal externo | Registrado no OSF em 03/12/2026 às 21h50 de Brasília (04/12 às 00h50 UTC); acesso público confirmado em 06/12/2026 |
 | Verificação metodológica final | Prevista após a síntese; não integra a seleção |
-| Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview); visibilidade pública solicitada; na última checagem sem autenticação o registro não estava acessível pela API |
+| Identificador do OSF | [zv3ar](https://osf.io/zv3ar/overview), DOI [10.17605/OSF.IO/ZV3AR](https://doi.org/10.17605/OSF.IO/ZV3AR) |
 | Licença no OSF | CC BY 4.0 |
 | Commit de referência do depósito | [`070d1e9`](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/070d1e9b4ff78c3bfbe8f13dcfcdc7653f3f3169) |
-| Emendas no GitHub | A03 (cobertura) e A04-01 (marco de início) anteriores à busca; A04-02 (critério DOI) após a identificação em bases e antes da triagem. Atualização do mesmo registro OSF ainda pendente. |
+| Emendas no GitHub | A03 (cobertura) e A04-01 (marco de início) anteriores à busca; A04-02 (critério DOI) após a identificação em bases e antes da triagem. Emendas publicadas no mesmo registro OSF em 06/12/2026, com a cronologia real e o risco de subcobertura por DOI. O registro original permanece acessível no histórico. |
 | Regra de início da busca | Commit público anterior à execução contém protocolo, emenda e consultas; a publicação OSF é relatada separadamente. |
-| Execução formal | Iniciada em 04/12/2026 às 01:34:24 UTC (03/12 às 22:34:24 em Brasília), após conferir o [commit público](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/43cfc7825456592dae265dfd4a529538d1e2987a) que fixa o protocolo e as 12 consultas. As 12 rotas em bases e as seis rotas de citações estão concluídas, com 7.437 ocorrências, 2.121 duplicações e 5.316 relatos únicos. [Aceite da Etapa 04](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/ca99d97014141a4190b83c1a6b3eb7d204b4b565). Triagem não iniciada; pilotos fora do PRISMA. |
+| Execução formal | Iniciada em 04/12/2026 às 01:34:24 UTC (03/12 às 22:34:24 em Brasília), após conferir o [commit público](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/43cfc7825456592dae265dfd4a529538d1e2987a) que fixa o protocolo e as 12 consultas. As 12 rotas em bases foram reconciliadas em 04/12 às 02:03:04 UTC (03/12 às 23:03:04 em Brasília). A rodada contextual de citações também foi executada. Naquele aceite inicial, constavam 7.437 ocorrências, 2.121 duplicações e 5.316 relatos únicos. [Aceite da Etapa 04](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/ca99d97014141a4190b83c1a6b3eb7d204b4b565). A triagem não havia começado naquele aceite; na atualização de 06/12 a recuperação de textos completos estava em andamento, sem corpus final. Para as contagens correntes, consultar o [fluxo reconciliado](../06_elegibilidade/06_prisma_intermediario.json). |
 
 ## R2. Preparação para registro prospectivo
 
@@ -68,7 +68,7 @@ Antes de depositar, usar a [estratégia formal documentada](03_estrategia_busca.
 | 33 | Definir armazenamento e versões | Documentado | Plano de dados D1–D3 |
 | 34 | Regrar alterações | Documentado | R3 e CSV de alterações |
 | 35 | Declarar financiamento e conflitos | Declarações na seção editorial ou em campos próprios do registro, quando exigidas | Relato editorial |
-| 36 | Registrar ou depositar o protocolo | Depositado no OSF; acesso público e DOI ainda não confirmados | R2 |
+| 36 | Registrar ou depositar o protocolo | Publicado no OSF com DOI; emendas disponíveis no mesmo registro | R2 |
 | 37 | Verificação metodológica final | Após a síntese; não condiciona busca ou depósito | R3 |
 
 A matriz de relato mapeia os subitens do PRISMA-P. A documentação das regras não comprova que a revisão já foi executada.
