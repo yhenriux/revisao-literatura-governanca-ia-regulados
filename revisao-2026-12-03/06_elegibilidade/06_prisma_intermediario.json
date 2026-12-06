@@ -10,21 +10,21 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1167,
-    "recuperados_conferidos": 571,
-    "tentativas_pendentes_ou_sem_validacao": 596,
-    "documentos_ainda_sem_tentativa": 3443,
+    "documentos_com_tentativas_registradas": 1200,
+    "recuperados_conferidos": 591,
+    "tentativas_pendentes_ou_sem_validacao": 609,
+    "documentos_ainda_sem_tentativa": 3410,
     "formatos_ou_versoes": {
       "xml": 374,
-      "pdf": 76,
+      "pdf": 85,
       "html": 1,
-      "preprint": 120
+      "preprint": 131
     },
     "respostas_por_tentativa": {
-      "TimeoutError": 340,
+      "TimeoutError": 341,
       "URLError": 206,
-      "200": 1379,
-      "403": 168,
+      "200": 1410,
+      "403": 169,
       "400": 21,
       "303": 5,
       "202": 16,
@@ -45,24 +45,24 @@
       }
     },
     "descoberta_openaire": {
-      "dois_consultados": 1072,
+      "dois_consultados": 1247,
       "respostas": {
-        "200": 41,
+        "200": 48,
         "URLError": 2
       },
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 73,
+      "relatos_checados": 85,
       "relatos_em_aberto": 37,
-      "relatos_com_copia_conferida": 21,
-      "relatos_com_leitura_publica_sem_copia": 15
+      "relatos_com_copia_conferida": 30,
+      "relatos_com_leitura_publica_sem_copia": 18
     },
     "descoberta_semantic_scholar": {
-      "dois_submetidos": 1000,
-      "dois_em_lotes_aceitos": 600,
+      "dois_submetidos": 1200,
+      "dois_em_lotes_aceitos": 800,
       "respostas": {
-        "200": 3,
+        "200": 4,
         "429": 2
       }
     },
@@ -116,50 +116,49 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-06T07:24:39.436722+00:00",
+    "auditado_utc": "2026-12-06T08:22:26.998809+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 2146,
-    "textos_hash_conferido": 571,
+    "tentativas_verificadas": 2179,
+    "textos_hash_conferido": 591,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1194,
-        "recuperado_conferido": 439,
-        "rota_oa_localizada_sem_recuperacao": 2066,
-        "tentativa_em_aberto": 524
+        "recuperado_conferido": 450,
+        "rota_oa_localizada_sem_recuperacao": 2044,
+        "tentativa_em_aberto": 535
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
-        "recuperado_conferido": 132,
-        "rota_oa_localizada_sem_recuperacao": 118,
-        "tentativa_em_aberto": 72
+        "recuperado_conferido": 141,
+        "rota_oa_localizada_sem_recuperacao": 107,
+        "tentativa_em_aberto": 74
       }
     }
   },
   "ultima_rodada_recuperacao": {
-    "inicio_utc": "2026-12-06T07:19:51Z",
-    "auditoria_utc": "2026-12-06T07:24:39.436722+00:00",
-    "relatos_com_tentativa_na_rodada": 25,
+    "inicio_utc": "2026-12-06T08:19:36Z",
+    "auditoria_utc": "2026-12-06T08:22:26.998809+00:00",
+    "relatos_com_tentativa_na_rodada": 33,
     "tentativas_de_obtencao_por_fonte": {
       "Europe PMC após identificar PMCID em PubMed": 1,
-      "PDF arXiv com identidade Atom (cópia privada)": 8,
-      "PDF localizado por busca dirigida": 3,
-      "PDF localizado via Semantic Scholar": 8,
-      "PDF público localizado por busca dirigida: editora": 5,
+      "PDF arXiv com identidade Atom (cópia privada)": 22,
+      "PDF localizado por busca dirigida": 1,
+      "PDF público localizado por busca dirigida: editora": 8,
       "PDF público localizado por busca dirigida: repositório universitário aberto": 1
     },
     "novas_copias_por_fonte": {
-      "PDF arXiv com identidade Atom (cópia privada)": 6,
-      "PDF público localizado por busca dirigida: editora": 5,
+      "PDF arXiv com identidade Atom (cópia privada)": 11,
+      "PDF público localizado por busca dirigida: editora": 8,
       "PDF público localizado por busca dirigida: repositório universitário aberto": 1
     },
-    "total_novas_copias": 12,
+    "total_novas_copias": 20,
     "acumulados": {
-      "copias_privadas_conferidas": 571,
-      "somente_leitura": 15,
-      "sem_acesso_integral_confirmado": 4024
+      "copias_privadas_conferidas": 591,
+      "somente_leitura": 18,
+      "sem_acesso_integral_confirmado": 4001
     },
     "nota": "Não classifica elegibilidade nem esgotamento. Consultas de descoberta e metadados são relatadas separadamente nas contagens."
   }
