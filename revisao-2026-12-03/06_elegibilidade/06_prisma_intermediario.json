@@ -10,19 +10,19 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1026,
-    "recuperados_conferidos": 480,
-    "tentativas_pendentes_ou_sem_validacao": 546,
-    "documentos_ainda_sem_tentativa": 3584,
+    "documentos_com_tentativas_registradas": 1058,
+    "recuperados_conferidos": 497,
+    "tentativas_pendentes_ou_sem_validacao": 561,
+    "documentos_ainda_sem_tentativa": 3552,
     "formatos_ou_versoes": {
       "xml": 374,
-      "pdf": 56,
-      "preprint": 50
+      "pdf": 60,
+      "preprint": 63
     },
     "respostas_por_tentativa": {
       "TimeoutError": 338,
-      "URLError": 202,
-      "200": 1246,
+      "URLError": 203,
+      "200": 1279,
       "403": 158,
       "400": 21,
       "202": 15,
@@ -50,8 +50,8 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 24,
-      "relatos_em_aberto": 22,
+      "relatos_checados": 37,
+      "relatos_em_aberto": 31,
       "relatos_com_leitura_publica_sem_copia": 2
     },
     "descoberta_semantic_scholar": {
@@ -63,15 +63,15 @@
       }
     },
     "identidade_crossref": {
-      "relatos_submetidos": 110,
+      "relatos_submetidos": 146,
       "respostas": {
-        "200": 109,
-        "URLError": 1
+        "200": 144,
+        "URLError": 2
       },
       "resultados": {
-        "sem correspondência exata demonstrada": 108,
+        "sem correspondência exata demonstrada": 143,
         "DOI candidato exato; aplicar reconciliação antes de uso": 1,
-        "conflito ou candidato já registrado": 1
+        "conflito ou candidato já registrado": 2
       }
     },
     "descoberta_HAL": {
@@ -84,11 +84,11 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 102,
-      "destinos_canonicos_localizados": 93,
+      "relatos_consultados": 120,
+      "destinos_canonicos_localizados": 110,
       "respostas": {
-        "302": 99,
-        "URLError": 3
+        "302": 116,
+        "URLError": 4
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
     },
@@ -112,48 +112,50 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-06T03:25:42.786871+00:00",
+    "auditado_utc": "2026-12-06T03:31:51.780259+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 1990,
-    "textos_hash_conferido": 480,
+    "tentativas_verificadas": 2024,
+    "textos_hash_conferido": 497,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1194,
-        "recuperado_conferido": 369,
-        "rota_oa_localizada_sem_recuperacao": 2177,
-        "tentativa_em_aberto": 483
+        "recuperado_conferido": 382,
+        "rota_oa_localizada_sem_recuperacao": 2149,
+        "tentativa_em_aberto": 498
       },
       "potencialmente_elegivel": {
-        "fila_sem_rota_oa_confirmada": 68,
-        "recuperado_conferido": 111,
-        "rota_oa_localizada_sem_recuperacao": 145,
+        "fila_sem_rota_oa_confirmada": 66,
+        "recuperado_conferido": 115,
+        "rota_oa_localizada_sem_recuperacao": 143,
         "tentativa_em_aberto": 63
       }
     }
   },
   "ultima_rodada_recuperacao": {
-    "inicio_utc": "2026-12-06T03:15:00",
-    "auditoria_utc": "2026-12-06T03:25:42.786871+00:00",
-    "relatos_com_tentativa_na_rodada": 93,
+    "inicio_utc": "2026-12-06T03:28:00",
+    "auditoria_utc": "2026-12-06T03:31:51.780259+00:00",
+    "relatos_com_tentativa_na_rodada": 34,
     "tentativas_de_obtencao_por_fonte": {
-      "HTML editorial canônico (resolução DOI com destino verificado)": 3,
-      "PDF OA indicado pelo catálogo": 37,
-      "PMC Article Datasets (NLM AWS): JATS com licença": 35,
-      "PMC Article Datasets (NLM AWS): inventário por PMCID": 53,
-      "PMC Article Datasets (NLM AWS): metadados por versão": 41
+      "HTML editorial canônico (resolução DOI com destino verificado)": 2,
+      "PDF OA indicado pelo catálogo": 29,
+      "PDF público localizado por busca dirigida: editora": 1,
+      "PDF público localizado por busca dirigida: organização do congresso": 1,
+      "PDF público localizado por busca dirigida: página pública do primeiro autor": 1
     },
     "novas_copias_por_fonte": {
-      "PDF OA indicado pelo catálogo": 18,
-      "PMC Article Datasets (NLM AWS): JATS com licença": 1
+      "PDF OA indicado pelo catálogo": 14,
+      "PDF público localizado por busca dirigida: editora": 1,
+      "PDF público localizado por busca dirigida: organização do congresso": 1,
+      "PDF público localizado por busca dirigida: página pública do primeiro autor": 1
     },
-    "total_novas_copias": 19,
+    "total_novas_copias": 17,
     "acumulados": {
-      "copias_privadas_conferidas": 480,
+      "copias_privadas_conferidas": 497,
       "somente_leitura": 2,
-      "sem_acesso_integral_confirmado": 4128
+      "sem_acesso_integral_confirmado": 4111
     },
     "nota": "Não classifica elegibilidade nem esgotamento. Consultas de descoberta e metadados são relatadas separadamente nas contagens."
   }
