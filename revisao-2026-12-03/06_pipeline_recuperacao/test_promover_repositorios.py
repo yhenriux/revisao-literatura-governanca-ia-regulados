@@ -9,6 +9,10 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://deepscienceresearch.com/dsr/catalog/download/495/2238/4223'))
         self.assertTrue(accepts('https://iopscience.iop.org/article/10.1088/1742-6596/3301/1/012001/pdf'))
         self.assertFalse(accepts('https://iopscience.iop.org/article/10.1088/1742-6596/3301/1/012001'))
+        self.assertTrue(accepts('https://publikationen.bibliothek.kit.edu/1000193939/182818846'))
+        self.assertTrue(accepts('https://www.e3s-conferences.org/articles/e3sconf/pdf/2026/10/e3sconf_ispes2026_03010.pdf'))
+        self.assertFalse(accepts('https://publikationen.bibliothek.kit.edu/1000193939'))
+        self.assertFalse(accepts('https://open-publishing.org/publications/index.php/APUB/user/login'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

@@ -71,6 +71,14 @@ for r in db:
                 found={m.group(1).lower() for m in LICENSE.finditer(ann)}
                 if found=={'licenses/by/4.0'} and len(re.findall(r'creativecommons[.]org/licenses/by/4[.]0/',ann))>=2:
                     licensing='https://creativecommons.org/licenses/by/4.0/'
+            if (not licensing and r['doi'].startswith('10.1088/') and crosslic=={'licenses/by/4.0'}
+                and a['url_final']=='https://iopscience.iop.org/article/'+r['doi']+'/pdf'
+                and cr.get('DOI','').lower()==r['doi'] and r['doi'] in cover.lower()):
+                first=subprocess.run(['pdftotext','-layout','-f','1','-l','2',str(f),'-'],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
+                ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
+                notice=re.search(r'(?i)content from this work may be used under the terms of the creative commons attribution 4[.]0 licen[cs]e', ' '.join(first.split()))
+                if notice and {m.group(1).lower() for m in LICENSE.finditer(ann)}=={'licenses/by/4.0'}:
+                    licensing='https://creativecommons.org/licenses/by/4.0/'
             if not licensing and r['doi'].startswith('10.3389/') and crosslic=={'licenses/by/4.0'} and cr.get('DOI','').lower()==r['doi'] and r['doi'] in cover.lower():
                 ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
                 msg=re.search(r'(?i)(?:open.access article distributed under the terms of|distributed under the terms of) the creative commons attribution licen[cs]e \(cc by\)', ' '.join(cover.split()))

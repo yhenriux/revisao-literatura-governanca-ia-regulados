@@ -3,6 +3,15 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'publikationen.bibliothek.kit.edu':r'/[0-9]{10}/[0-9]{9}',
+'ccsenet.org':r'/journal/index[.]php/[a-z0-9]+/article/download/(?:[0-9]+/){3}[0-9]+',
+'editoraartemis.com.br':r'/catalogo/dowload-post/[0-9]+',
+'open-publishing.org':r'/publications/index[.]php/APUB/article/download/[0-9]+/[0-9]+',
+'ph01.tci-thaijo.org':r'/index[.]php/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
+'reference-global.com':r'/(?:2/v2/)?download/article/10[.]2478/[a-z0-9-]+[.]pdf',
+'www.ceccarbusinessreview.ro':r'/public/store/documente/articole/[0-9]{4}/[0-9]{1,2}/[a-z0-9-]+[.]pdf',
+'www.e3s-conferences.org':r'/articles/e3sconf/pdf/[0-9]{4}/[0-9]{1,2}/e3sconf_[a-z0-9_]+[.]pdf',
+'www.ijiet.org':r'/vol[0-9]+/IJIET-V[0-9]+N[0-9]+-[0-9]+[.]pdf',
 'peer.asee.org':r'/[0-9]+[.]pdf',
 'nottingham-repository.worktribe.com':r'/file/[0-9]+/[0-9]+/[a-z0-9._%()-]+',
 'deepscienceresearch.com':r'/(?:index[.]php/)?dsr/catalog/download/[0-9]+/[0-9]+/[0-9]+',
