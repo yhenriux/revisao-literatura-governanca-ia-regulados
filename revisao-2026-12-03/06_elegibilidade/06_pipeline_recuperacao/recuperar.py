@@ -178,7 +178,7 @@ class Queue:
                 self.db.execute("UPDATE route SET state='copia_existente' WHERE doc=? AND id!=? AND state IN ('pendente','aguardar')",(r["doc"],r["id"]))
                 self.db.execute("UPDATE doc SET truth='texto_recuperado_conferido' WHERE id=?",(r["doc"],))
             if code in {401,403}:self.db.execute("UPDATE route SET state='restricao_registrada' WHERE host=? AND doc=? AND state IN ('pendente','aguardar')",(r["host"],r["doc"]))
-            delay=max(retry_after,3600) if code in BLOCK else 1.25
+            delay=max(retry_after,3600 if code in BLOCK else 1.25)
             self.db.execute("INSERT OR REPLACE INTO host VALUES (?,?,?)",(r["host"],time.time()+delay,str(code)))
             if event:
                 at=event["executado_utc"]; status=event["http_status"]; result=event["resultado"]
