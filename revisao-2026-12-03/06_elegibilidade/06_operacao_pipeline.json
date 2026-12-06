@@ -1,0 +1,39 @@
+{
+  "reserva_etapa05_sem_movimentacao": {
+    "retriagem_assistida_metadados_recuperados": {
+      "registros": 8,
+      "com_doi_informado_na_matriz": 2
+    },
+    "recuperar_metadados": {
+      "registros": 348,
+      "com_doi_informado_na_matriz": 319
+    }
+  },
+  "relatos": 4610,
+  "copias": 667,
+  "depositadas": 269,
+  "somente_leitura": 28,
+  "tentativas": 2374,
+  "pendencias_por_prioridade": {
+    "potencialmente_elegivel": 193,
+    "incerto": 3722
+  },
+  "estado_operacional": {
+    "aguardar": 9,
+    "copia_existente": 2610,
+    "outra_estrategia": 5812,
+    "pendente": 216,
+    "restricao_registrada": 222,
+    "tentado": 25,
+    "tentado_anteriormente": 388
+  },
+  "janelas_historicas_pipeline": [
+    {
+      "inicio": "2026-12-06T12:41:13.835965+00:00",
+      "fim": "2026-12-06T12:44:01.420300+00:00",
+      "checados": 56,
+      "copias": 15
+    }
+  ],
+  "nota": "Uma tentativa não significa acesso. Métricas operacionais não determinam elegibilidade nem encerramento."
+}
