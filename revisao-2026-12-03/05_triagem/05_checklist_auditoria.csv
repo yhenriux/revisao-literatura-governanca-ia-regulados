@@ -1,0 +1,11 @@
+id,controle,criterio_de_aceite,estado,evidencia
+AUD-01,Proveniência,Um ID original contabilizado uma vez; aliases mantêm vínculo e fonte,atendido,"5.316 IDs da Etapa 04; 15 aliases, 5.301 canônicos"
+AUD-02,Identidade do DOI,Título e outros dados congruentes; DOI resolvido por si só não basta,parcial,575 alertas revistos; 2 vinculados; 573 canônicos restantes
+AUD-03,Ausência de metadados,"Consultar fonte disponível; preservar ausência, resposta e ação",parcial,29 resumos recuperados; 478 ainda ausentes; 2 títulos ausentes
+AUD-04,Tipo e versão,"Dupla evidência documental ou autodeclaração, sem conflito não resolvido",atendido_assistido,"335 propostas sustentadas, não formais"
+AUD-05,Fronteira,"Reabrir sinal de pertinência, versão relacionada ou evidência insuficiente",atendido_assistido,167 propostas reabertas
+AUD-06,Critério material,"Não excluir pela ausência de palavras-chave, setor, resumo ou DOI não resolvido",atendido_assistido,nenhuma das propostas sustentadas depende apenas de ausência lexical
+AUD-07,Contraprova amostral,"Estratificar por fonte, setor e categoria; identificar leitura assistida",atendido_assistido,42 estratos e 12 releituras qualitativas não independentes
+AUD-08,Responsabilidade,Autorização operacional não equivale a verificação humana por item,atendido,registro anterior formal não sustentado; campo de validação não preenchido por IA
+AUD-09,PRISMA,"Separar contabilização administrativa, triagem assistida e fluxo formal",atendido_intermediario,7.437 - 2.136 = 5.301; campos formais não fechados
+AUD-10,Aceite,Confirmar exclusões e encaminhamentos conforme protocolo; não relatar fechamento prematuro,pendente,a fila de texto integral continua preliminar

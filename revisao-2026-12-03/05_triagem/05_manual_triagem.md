@@ -1,5 +1,7 @@
 # Manual de triagem de títulos e resumos
 
+> **Situação atual:** consultar [a auditoria e a correção de proveniência](05_auditoria_triagem.md). As contagens deste manual registram a preparação anterior; o total corrente está no PRISMA. Nenhuma nova regra de elegibilidade foi adotada.
+
 **Fase do protocolo:** Etapa 05. **Unidade:** um relato bibliográfico por `record_id`, não um estudo independente. Aplicar a matriz oficial de elegibilidade, sem introduzir novos critérios. O congelamento da identificação está no commit `ca99d97014141a4190b83c1a6b3eb7d204b4b565`.
 
 ## Como decidir

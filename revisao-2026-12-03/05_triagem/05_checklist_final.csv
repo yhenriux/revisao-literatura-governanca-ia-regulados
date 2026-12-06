@@ -1,25 +1,25 @@
-item,verificacao,estado,evidencia
-1,Importar todos os registros únicos,verificado,5316 IDs conferidos contra o aceite da Etapa 04
-2,Verificar títulos e resumos,verificado,Auditoria por ID e catálogo; 1 títulos e 8 resumos recuperados
-3,Identificar registros sem resumo,verificado,515 ausentes de origem; 507 permanecem sem resumo
-4,Definir categorias,verificado,Quatro valores documentados no manual
-5,Construir formulário,verificado,Matriz completa e piloto cego preparados
-6,Construir instruções,verificado,Manual com CI CE TR e prioridades
-7,Selecionar amostra,verificado,30 relatos com semente preservada e estratos 10/10/10
-8,Executar triagem piloto,verificado,30/30 decisões cegas conferidas por ID
-9,Analisar erros e divergências,verificado,14 categorias coincidentes e 16 divergentes; comparação descritiva
-10,Ajustar instruções,verificado,Manual revisado após calibração sem mudar elegibilidade
-11,Registrar eventuais alterações,condicional,Nenhuma alteração de critérios aprovada nesta abertura
-12,Aplicar critérios a todos registros,parcial,5.316 relatos processados por regras; aplicação humana e leitura qualitativa integral pendentes
-13,Avaliar cada relato,parcial,Matriz de sinais e trechos; relevância científica não adjudicada
-14,Registrar decisão individual,parcial,50/5303 decisões formais com critério e justificativa
-15,Justificar exclusões,parcial,161 propostas não cegas fundamentadas por tipo bibliográfico; sem exclusões formais
-16,Identificar potenciais,parcial,"Propostas de priorização registradas, sem encaminhamento formal"
-17,Encaminhar inconclusivos,parcial,Dossiê de metadados e fila de recuperação; disposições formais pendentes
-18,Identificar responsáveis,preparado,Campo obrigatório no validador
-19,Registrar ferramentas,verificado,"Regras, evidências e autoria das sugestões separadas das decisões humanas"
-20,Validar exclusões propostas,parcial,32 exclusões humanas no primeiro lote; demais propostas não são decisões
-21,Auditar consistência,parcial,"Contagens, IDs, DOIs e pré-condições de exclusão checados; amostra de 98 para auditoria de conteúdo"
-22,Revisar contradições,parcial,Verificações de conflito de DOI e tipo executadas; confronto com decisões humanas pendente
-23,Reconciliar triagem e encaminhamentos,parcial,50 registros triados; 32 excluídos e 18 encaminhados
-24,Atualizar fluxo PRISMA,parcial,PRISMA intermediário atualizado após Lote 01
+item,controle,estado,evidencia
+1,Importar registros,atendido,5.316 IDs de entrada reconciliados: 15 vínculos e 5.301 canônicos
+2,Verificar títulos e resumos,atendido,"presença, correspondência bibliográfica e recuperação rastreadas"
+3,Identificar registros sem resumo,atendido,478 canônicos sem resumo; 2 sem título
+4,Definir categorias,atendido,quatro categorias no manual; duplicata é disposição administrativa
+5,Construir formulário,atendido,matriz e campos únicos para validação
+6,Definir instruções,atendido,CI/CE/TR originais e regras de verificação separadas
+7,Selecionar amostra,atendido,30 no piloto; auditoria estratificada por fonte/setor/categoria
+8,Executar piloto,atendido_assistido,30 classificações recebidas; autoria humana independente não demonstrada
+9,Analisar divergências,atendido_assistido,parecer recebido e IA comparados descritivamente; sem kappa
+10,Ajustar instruções,atendido,separar evidência operacional de decisão final; sem novos critérios de elegibilidade
+11,Registrar alteração de protocolo,condicional,não houve mudança neste critério de elegibilidade nem delegação formal das exclusões
+12,Aplicar critérios em todos os registros,parcial,segunda passagem sobre a matriz inteira; não equivale a leitura semântica integral
+13,Avaliar relevância,parcial,12 releituras específicas; sinais por RQ auxiliares não são evidência de inclusão
+14,Registrar decisão individual,parcial,classificações e notas preenchidas por ID; adjudicação humana não documentada
+15,Justificar exclusões,parcial,335 propostas com evidência; sem resultado formal
+16,Identificar potenciais,atendido_assistido,387 potencialmente elegíveis
+17,Encaminhar inconclusivos,parcial,4.223 incertos na fila preliminar; 356 dirigidos à recuperação
+18,Identificar responsáveis,atendido_assistido,autoria assistida identificada; nenhuma certificação humana presumida
+19,Registrar automação,atendido,"regra, origem, script e evidência identificados; não há revisor independente"
+20,Validar exclusões,pendente,335 aguardam confirmação conforme protocolo
+21,Auditar consistência,atendido_assistido,"IDs, categorias, razões, duplicatas e proveniência checados"
+22,Revisar contradições,parcial,167 propostas reabertas; alertas de identidade e versão não adjudicados
+23,Reconciliar contagens,atendido_assistido,"matriz, terminal e PRISMA reconciliados; formal ainda nulo"
+24,Atualizar PRISMA,atendido_intermediario,JSON e SVG corrigidos; exportação final condicionada ao fechamento

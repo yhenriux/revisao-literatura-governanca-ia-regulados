@@ -1,5 +1,7 @@
 # Calibração de títulos e resumos | 5 de dezembro de 2026
 
+> **Registro histórico.** A atribuição humana das classificações do piloto e do Lote 01 não está demonstrada por registro. As classificações são preservadas como material assistido, não como adjudicação formal nem como referência humana independente. Ver [auditoria corrente](05_auditoria_triagem.md).
+
 O único pesquisador responsável devolveu o parecer dos 30 registros do piloto cego. O formulário separado não continha sugestões; a comparação com as sugestões reservadas foi realizada após o recebimento do parecer. A correspondência entre IDs da amostra e IDs canônicos foi conferida. Nesta fase de calibração: **4 potencialmente elegíveis, 3 incertos e 23 excluídos**. Entre as 23 exclusões, 13 foram justificadas pelo tipo documental, literatura cinzenta ou ausência de revisão por pares da versão examinada. Essas decisões não foram aplicadas automaticamente à triagem formal.
 
 | Decisão humana \ Sugestão inicial | Exclusão | Incerto | Metadados insuficientes | Potencialmente elegível |

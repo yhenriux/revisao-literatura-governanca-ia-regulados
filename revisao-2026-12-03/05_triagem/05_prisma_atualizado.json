@@ -1,11 +1,11 @@
 {
-  "estado": "Etapa 05 aberta: piloto concluído e Lote 01 incorporado",
-  "formal": true,
+  "estado": "Etapa 05 aberta: segunda passagem assistida concluída; adjudicação conforme protocolo pendente",
+  "formal": false,
   "identificados_bases": 7209,
   "identificados_citacoes": 228,
   "ocorrencias_consolidadas": 7437,
-  "duplicatas_removidas": 2134,
-  "pares_pendentes": 0,
+  "duplicatas_removidas": 2136,
+  "pares_pendentes": null,
   "por_rota": {
     "pubmed_nucleo": 496,
     "europe_pmc_nucleo": 536,
@@ -27,92 +27,71 @@
     "cit_W4416122040_cite": 44
   },
   "ocorrencias_sem_doi": 524,
-  "triados": 50,
-  "excluidos_titulo_resumo": 32,
+  "triados": null,
+  "excluidos_titulo_resumo": null,
   "textos_procurados": null,
   "textos_nao_obtidos": null,
   "textos_avaliados": null,
   "incluidos": null,
-  "registros_unicos": 5303,
+  "registros_unicos": 5301,
   "relatos_com_doi_confirmado": 4728,
-  "relatos_com_alerta_doi": 575,
+  "relatos_com_alerta_doi": 573,
   "protocolo_busca_commit": "43cfc7825456592dae265dfd4a529538d1e2987a",
-  "registrados_para_triagem": 5303,
-  "encaminhados_texto_integral": 18,
-  "metadados_pendentes_de_decisao": 0,
-  "sem_decisao": 5253,
+  "registrados_para_triagem": 5301,
+  "encaminhados_texto_integral": null,
   "piloto_decisoes_registradas": 30,
-  "reconciliacao_pre_triagem": {
-    "ids_recebidos_etapa04": 5316,
-    "grupos_doi": 12,
-    "ajuste_duplicatas": 13,
-    "duplicatas_totais_ajustadas": 2134,
-    "ids_canonicos": 5303,
-    "canônicos_com_doi": 4728,
-    "escopo": "IDs originais preservados; nenhum excluído por elegibilidade"
-  },
-  "fila_computacional_nao_prisma": {
-    "incerto": 4005,
-    "metadados_insuficientes": 1045,
-    "duplicata_administrativa": 13,
-    "potencialmente_elegivel": 62,
-    "piloto_cego": 30,
-    "exclusao_proposta": 161,
-    "total_processados": 5316,
-    "amostra_qa_selecionada": 98,
-    "leitura_qualitativa_assistida_amostral": 12
-  },
-  "enriquecimento_etapa05": {
-    "linhas": 5316,
-    "linhas_com_alerta_auditadas": 1057,
-    "estado_doi_5316": {
-      "DOI e título confirmado": 4708,
-      "sem DOI confirmado após busca delimitada": 386,
-      "não localizado em Crossref/DataCite": 29,
-      "DOI recuperado e confirmado": 14,
-      "título divergente; não confirmar": 54,
-      "título próximo; requer conferência": 55,
-      "DOI confirmado por título principal, autoria, ano e veículo": 19,
-      "DOI ainda não confirmado; evidência insuficiente": 30,
-      "metadados sem título": 3,
-      "sem DOI e sem metadados mínimos para comparação": 18
-    },
-    "consultas_por_registro": {
-      "consultas_recebidas": 288,
-      "consultas_falhas_ou_incompletas": 228
-    },
-    "title": {
-      "ausentes_antes": 3,
-      "ausentes_depois": 2,
-      "recuperados": 1
-    },
-    "abstract": {
-      "ausentes_antes": 515,
-      "ausentes_depois": 507,
-      "recuperados": 8
-    },
-    "doi_documentado": {
-      "ausentes_antes": 575,
-      "ausentes_depois": 575,
-      "recuperados": 0
-    }
-  },
   "calibracao_piloto": {
     "potencialmente_elegivel": 4,
     "incerto": 3,
     "excluido": 23,
     "mesma_categoria": 14,
     "categoria_diferente": 16,
-    "entra_no_prisma": false
+    "entra_no_prisma": false,
+    "proveniencia": "Parecer encaminhado com classificação compatível com saída assistida; não constitui padrão humano independente."
   },
   "triagem_concluida": false,
-  "lotes_formais": [
-    {
-      "lote": "01",
-      "decisoes": 50,
-      "excluidos": 32,
-      "potencialmente_elegiveis": 11,
-      "incertos": 7
-    }
-  ]
+  "reconciliacao_pre_triagem": {
+    "ids_etapa_04": 5316,
+    "duplicatas_etapa_04": 2121,
+    "duplicatas_ligadas_antes_da_matriz_integral": 13,
+    "duplicatas_vinculadas_na_auditoria": 2,
+    "total_duplicatas": 2136,
+    "relatos_canonicos": 5301
+  },
+  "correção_proveniência": {
+    "lote_01_classificacoes_importadas": 50,
+    "propostas_exclusao_lote_01": 32,
+    "nenhuma_contabilizada_como_verificada_por_humano": "Há evidência de autoria assistida por IA e não há registro de verificação humana por item. O snapshot anterior não constitui resultado formal."
+  },
+  "auditoria_operacional_nao_formal": {
+    "linhas_auditadas": 5303,
+    "relatos_classificados_por_triagem_assistida": 5301,
+    "potencialmente_elegiveis": 387,
+    "incertos": 4223,
+    "metadados_insuficientes": 356,
+    "propostas_exclusao_sustentadas_documentalmente": 335,
+    "propostas_reabertas": 167,
+    "fila_preliminar_para_texto_integral": 4610,
+    "validacoes_humanas_individuais_documentadas": 0,
+    "resumos_recuperados_nesta_auditoria": 29,
+    "titulos_ausentes": 2,
+    "resumos_ausentes": 478,
+    "alertas_doi_disposicoes": {
+      "sem DOI na fonte; evidência arquivada reavaliada, sem nova consulta direta por DOI": 417,
+      "alerta mantido; não exclui": 54,
+      "identidade divergente; não atribuir DOI": 102,
+      "duplicata confirmada; DOI registrado no relato canônico": 2
+    },
+    "contagens_http": {
+      "bib:429": 15,
+      "bib:200": 25,
+      "bib:URLError": 8,
+      "crossref:200": 11,
+      "crossref:URLError": 4,
+      "crossref:429": 6,
+      "datacite:200": 20
+    },
+    "amostra_estratificada_para_controle": 42,
+    "releituras_assistidas": 12
+  }
 }

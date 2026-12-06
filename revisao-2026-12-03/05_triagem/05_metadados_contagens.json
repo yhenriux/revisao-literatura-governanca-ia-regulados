@@ -31,5 +31,6 @@
     "ausentes_antes": 575,
     "ausentes_depois": 575,
     "recuperados": 0
-  }
+  },
+  "nota_de_escopo": "Contagens históricas de enriquecimento. Para o estado atual, usar 05_prisma_atualizado.json e 05_auditoria_triagem.md."
 }

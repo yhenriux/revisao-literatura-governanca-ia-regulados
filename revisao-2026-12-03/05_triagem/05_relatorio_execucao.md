@@ -1,5 +1,7 @@
 # Etapa 05 | Fechamento ainda pendente
 
+> **Registro histórico.** A atribuição humana das classificações do piloto e do Lote 01 não está demonstrada por registro. As classificações são preservadas como material assistido, não como adjudicação formal nem como referência humana independente. Ver [auditoria corrente](05_auditoria_triagem.md).
+
 **Escopo executado:** enriquecimento de metadados, priorização computacional integral e auditoria estrutural. Não equivale a leitura qualitativa completa, a triagem formal, nem a decisões verificadas de elegibilidade.
 
 ## Reconciliação
