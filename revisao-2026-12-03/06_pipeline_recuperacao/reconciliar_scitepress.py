@@ -14,7 +14,7 @@ def verify(pages,doi,doc,cr):
     if (len(full.split())<900 or not m or doi not in pages[0].lower() or doi!=cr.get('DOI','').lower()
         or title not in front or title not in [words(a) for a in cr.get('title',[])]
         or year not in pages[0] or cr.get('published',{}).get('date-parts',[[None]])[0][0]!=int(year)
-        or not re.search(r'(?im)(?:^\s*| {8,})references\s*$',full)
+        or not re.search(r'(?im)^(?:[ \t]*references(?:[ \t]{8,}[^\n]+)?|.+?[ \t]{8,}references)[ \t]*$',full)
         or not re.search(r'(?i)CC BY-NC-ND 4\.0',pages[0])):return False
     first,last=map(int,m.groups())
     if len(pages)!=last-first+1 or not re.search(r'[, ]'+str(first)+r'[–-]'+str(last)+r'\b',pages[0]):return False

@@ -1,0 +1,16 @@
+import unittest
+from promover_repositorios_abertos import accepts
+class OpenRepositories(unittest.TestCase):
+    def test_public_file_with_explicit_identity(self):
+        self.assertTrue(accepts('https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf'))
+        self.assertTrue(accepts('https://repository.isls.org//bitstream/1/11085/1/ICLS2024_2495-2496.pdf'))
+        self.assertTrue(accepts('https://peer.asee.org/54698.pdf'))
+        self.assertTrue(accepts('https://nottingham-repository.worktribe.com/file/47118516/1/Zapataetal%202025'))
+        self.assertTrue(accepts('https://deepscienceresearch.com/dsr/catalog/download/495/2238/4223'))
+        self.assertTrue(accepts('https://iopscience.iop.org/article/10.1088/1742-6596/3301/1/012001/pdf'))
+        self.assertFalse(accepts('https://iopscience.iop.org/article/10.1088/1742-6596/3301/1/012001'))
+        for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
+                  'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
+                  'https://digibug.ugr.es/signin/version.pdf',
+                  'http://digibug.ugr.es/bitstream/10481/10000/1/version.pdf']:
+            self.assertFalse(accepts(u),u)

@@ -216,7 +216,11 @@ class Queue:
             return False,"Crossref indisponível ou identidade não confirmada; PDF bruto separado"
         pdf.write_bytes(body)
         cr.write_bytes(doc_cr.read_bytes())
-        h=r["host"]; label="biblioteca nacional aberta" if h in {"d-nb.info","pmc.ncbi.nlm.nih.gov"} else "repositório universitário aberto" if not h.startswith(("journal","journals","revista","ojs")) and ("repository" in h or "digitalcollection" in h or "research" in h) else "editora"
+        h=r["host"]
+        uni={"biblio.ugent.be","digibug.ugr.es","iris.unito.it","repositum.tuwien.at"}
+        label="biblioteca nacional aberta" if h in {"d-nb.info","pmc.ncbi.nlm.nih.gov"} else "repositório universitário aberto" if (
+            h in uni or (h!="repository.isls.org" and not h.startswith(("journal","journals","revista","ojs")) and
+                         any(x in h for x in ("repository","digitalcollection","research")))) else "editora"
         page="https://doi.org/"+d["doi"]
         def run():
             return subprocess.run(["python","registrar_pdf_dirigido.py",d["document_id"],str(pdf),str(cr),r["url"],page,label],cwd=self.root,capture_output=True,text=True,timeout=20)

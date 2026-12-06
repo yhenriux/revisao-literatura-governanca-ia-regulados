@@ -142,6 +142,7 @@ class Daemon(Queue):
                ("doaj_oai",["06_pipeline_recuperacao/descobrir_doaj_oai.py","--limite","22"],120),
                ("pmc_ano",["06_pipeline_recuperacao/reconciliar_pmc_ano.py"],180),
                ("promover_pdf",["06_pipeline_recuperacao/ampliar_rotas.py"],180),
+               ("repositorios_abertos",["06_pipeline_recuperacao/promover_repositorios_abertos.py"],180),
                ("doi",["descobrir_editor_doi.py","40"],900),
                ("s2",["descobrir_s2_oa.py","200"],3600)]
         d=self.p/"06_descoberta_continua";d.mkdir(exist_ok=True)
