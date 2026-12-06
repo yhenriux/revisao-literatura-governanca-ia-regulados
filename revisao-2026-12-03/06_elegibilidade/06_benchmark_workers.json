@@ -1,0 +1,67 @@
+{
+  "benchmark": [
+    {
+      "teto": 8,
+      "segundos": 41.9,
+      "tentativas": 7,
+      "copias": 3,
+      "copias_hora_observadas": 257.5,
+      "fonte_ou_fila_limitou": true,
+      "taxa_erros_temporarios": 0.0,
+      "latencia_mediana_s": 2.47,
+      "comparacao_suficiente": false
+    },
+    {
+      "teto": 16,
+      "segundos": 40.5,
+      "tentativas": 9,
+      "copias": 5,
+      "copias_hora_observadas": 445.0,
+      "fonte_ou_fila_limitou": true,
+      "taxa_erros_temporarios": 0.0,
+      "latencia_mediana_s": 3.8,
+      "comparacao_suficiente": false
+    },
+    {
+      "teto": 32,
+      "segundos": 40.1,
+      "tentativas": 8,
+      "copias": 4,
+      "copias_hora_observadas": 358.7,
+      "fonte_ou_fila_limitou": true,
+      "taxa_erros_temporarios": 0.0,
+      "latencia_mediana_s": 3.26,
+      "comparacao_suficiente": false,
+      "escolhido": 8,
+      "comparavel": false
+    }
+  ],
+  "controle": {
+    "limite_por_dominio": 1,
+    "crossref": "serial",
+    "escolha_conservadora": 8,
+    "conclusao": "as três janelas foram limitadas pela disponibilidade de fontes independentes; não há vencedor estatístico"
+  },
+  "verificacao_watchdog": [
+    "watchdog_heartbeat_vencido",
+    "watchdog_grupo_encerrado"
+  ],
+  "auditoria": {
+    "corte_utc": "2026-12-06T12:55:34.332614+00:00",
+    "fila": 4610,
+    "copias": 720,
+    "somente_leitura": 31,
+    "tentativas": 2554
+  },
+  "observacao_live": {
+    "inicio_utc": "2026-12-06T12:53:28.713286+00:00",
+    "utc": "2026-12-06T12:56:27.299449+00:00",
+    "ativos": 0,
+    "workers_limite": 8,
+    "checados": 26,
+    "copias": 14,
+    "minutos": 2.976,
+    "documentos_por_minuto": 8.74
+  },
+  "nota": "Métricas operacionais não decidem elegibilidade nem demonstram esgotamento."
+}

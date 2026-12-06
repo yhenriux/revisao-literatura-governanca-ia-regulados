@@ -2,6 +2,7 @@
 import argparse, asyncio, collections, json, os, pathlib, re, signal, time
 from urllib.parse import urlsplit
 from recuperar import Queue, utc, digest, norm_url, rows, eligible_route, TEMP
+from escalonamento import Scale, distribute
 
 class Daemon(Queue):
     def __init__(self,root):
@@ -12,6 +13,21 @@ class Daemon(Queue):
         self.base_count=self.db.execute("SELECT count(*) FROM attempt").fetchone()[0]
         self.follow={}
         self.ident=digest(self.created)
+        self.scale=Scale()
+        self.last_scale=time.monotonic()
+        bm=self.p/"06_benchmark_workers.json"
+        if bm.exists():
+            try:
+                old=json.loads(bm.read_text())
+                if old and old[-1].get("escolhido") in (8,16,32):
+                    self.scale.chosen=old[-1]["escolhido"]
+            except (ValueError,TypeError):pass
+        self.nonpdf=collections.Counter()
+        self.db.execute("CREATE TABLE IF NOT EXISTS lease_live(route TEXT PRIMARY KEY,doc TEXT UNIQUE,host TEXT UNIQUE,owner TEXT,claimed TEXT)")
+        # Exclusive whole-acervo lock proves the previous writer is gone before reassigning stale leases.
+        old=self.db.execute("SELECT count(*) FROM lease_live").fetchone()[0]
+        self.db.execute("DELETE FROM lease_live");self.db.commit()
+        if old:self.log("leases_retomadas_apos_termino_do_exclusivo",quantidade=old)
     def log(self,event,**data):
         print(json.dumps(dict(evento=event,utc=utc(),pid=os.getpid(),**data),ensure_ascii=False),flush=True)
     def ack(self,r,code,outcome,note,elapsed,retry_after=0):
@@ -19,6 +35,13 @@ class Daemon(Queue):
         super().ack(r,code,outcome,note,elapsed,retry_after)
         copied=self.metrics["copias"]>old
         self.recent.append(code in TEMP)
+        self.scale.completed(time.monotonic()-self.scale.started,copied,code in TEMP,elapsed)
+        if code==200 and not copied and note.startswith("resposta não é PDF íntegro"):
+            self.nonpdf[r["host"]]+=1
+            if self.nonpdf[r["host"]]>=4:
+                self.db.execute("INSERT INTO host VALUES (?,?,?) ON CONFLICT(name) DO UPDATE SET next_at=max(next_at,excluded.next_at),reason=excluded.reason",(r["host"],time.time()+3600,"quatro respostas não-PDF; investigar XML/HTML oficial"))
+                self.db.commit(); self.nonpdf[r["host"]]=0
+                self.log("gargalo_desviado",fonte=r["host"],motivo="respostas não PDF; domínio em espera, os demais continuam")
         self.log("tarefa_persistida",id_rota=r["id"][:12],fonte=r["host"],http=code,recuperado=copied,segundos=round(elapsed,2),checados=self.metrics["checados"],copias=self.metrics["copias"])
     def ready(self):
         t=time.time()
@@ -87,11 +110,12 @@ class Daemon(Queue):
         self.catalog_seen=sig
         self.log("catalogo_reconciliado",checkpoint=sig,novas_rotas_diretas=added)
     async def loop(self,workers,timeout,discover):
-        trace_start=time.monotonic(); pulse=0;check=0; active={}; sem=asyncio.Semaphore(1); last_discovery=-1e9
+        trace_start=time.monotonic(); pulse=0;check=0; active={}; sem=asyncio.Semaphore(1); last_discovery=-1e9; self.scale.started=trace_start
         self.log("processo_iniciado",inicio_utc=self.created,limite_workers=workers,inventario=self.ingest())
         while not self.stop or active:
             now=time.monotonic();elapsed=now-trace_start
-            budget=max(2,workers//2) if len(self.recent)>=12 and sum(self.recent)/len(self.recent)>0.45 else workers
+            target=min(workers,self.scale.level())
+            budget=max(2,target//2) if len(self.recent)>=12 and sum(self.recent)/len(self.recent)>0.45 else target
             if now>=pulse:
                 self.db.execute("INSERT OR REPLACE INTO run VALUES(?,?,?,?,?,?)",(self.ident,self.created,None,self.metrics["checados"],self.metrics["checados"],self.metrics["copias"]));self.db.commit()
                 self.heartbeat(active,budget,elapsed);pulse=now+8
@@ -100,19 +124,31 @@ class Daemon(Queue):
                     await self.feed_discovery();last_discovery=now
                 if now>=check:
                     self.feed_catalog();check=now+10
+                ready=self.ready()
+                hosts={x["host"] for x in ready}|{x["host"] for x in active.values()}
+                # Rebenchmark when enough independent sources become runnable, not at every restart.
+                if self.scale.chosen and len(hosts)>=32 and now-self.last_scale>=300:
+                    self.scale=Scale(started=now);self.last_scale=now
+                    self.log("reavaliar_escala",dominios_prontos=len(hosts))
+                self.scale.observe(elapsed,len(hosts),len(ready),len(active))
+                step=self.scale.decide(now)
+                if step:
+                    self.log("benchmark_escala",**step)
+                    dest=self.p/"06_benchmark_workers.json";tmp=dest.with_suffix(".pending")
+                    tmp.write_text(json.dumps(self.scale.results,ensure_ascii=False,indent=2));tmp.replace(dest)
                 if len(active)<budget:
-                    used_h={r["host"] for r in active.values()};used_d={r["doc"] for r in active.values()}
-                    for r in self.ready():
-                        if r["host"] in used_h or r["doc"] in used_d:continue
+                    for r in distribute(ready,list(active.values()),budget):
+                        with self.db:
+                            self.db.execute("INSERT INTO lease_live VALUES(?,?,?,?,?)",(r["id"],r["doc"],r["host"],self.ident,utc()))
                         t=asyncio.create_task(self.protect(r,sem,timeout))
-                        active[t]=r;used_h.add(r["host"]);used_d.add(r["doc"])
-                        if len(active)>=budget:break
+                        active[t]=r
             if active:
                 done,_=await asyncio.wait(active,timeout=min(2,max(.01,pulse-time.monotonic())),return_when=asyncio.FIRST_COMPLETED)
                 for t in done:
-                    active.pop(t)
-                    # Stop and preserve state for supervisor only for a non-local failure.
+                    r=active.pop(t)
+                    # Never release a lease while a blocking download or validator can still commit.
                     t.result()
+                    self.db.execute("DELETE FROM lease_live WHERE route=? AND owner=?",(r["id"],self.ident));self.db.commit()
             else:
                 if self.stop:break
                 earliest=self.next_time()
@@ -130,12 +166,12 @@ class Daemon(Queue):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raiz",type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[1])
-    p.add_argument("--workers",type=int,default=8);p.add_argument("--timeout",type=int,default=14)
+    p.add_argument("--workers",type=int,default=32);p.add_argument("--timeout",type=int,default=14)
     p.add_argument("--sem-descoberta",action="store_true");a=p.parse_args()
     q=Daemon(a.raiz.resolve())
     async def run():
         loop=asyncio.get_running_loop()
         for s in (signal.SIGINT, signal.SIGTERM):loop.add_signal_handler(s,lambda:setattr(q,"stop",True))
-        await q.loop(max(2,min(a.workers,12)),a.timeout,not a.sem_descoberta)
+        await q.loop(max(2,min(a.workers,32)),a.timeout,not a.sem_descoberta)
     asyncio.run(run())
 if __name__=="__main__":main()

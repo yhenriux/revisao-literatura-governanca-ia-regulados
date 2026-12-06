@@ -129,10 +129,10 @@ class Queue:
                 denied=any(str(x["http_status"]) in {"401","403"} and h in {urlsplit(x[k]).hostname for k in ("url","url_final")} for x in prev)
                 allowed=bool(eligible_route(u,a["tipo_rota"]) and q[d]["doi"]
                              and not re.search(r"jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon",q[d]["title"],re.I))
-                existing=self.db.execute("SELECT state FROM route WHERE id=?",(digest(d+" "+u),)).fetchone()
+                existing=self.db.execute("SELECT state,allowed FROM route WHERE id=?",(digest(d+" "+u),)).fetchone()
                 if q[d]["arquivo"] or cov[d]=="texto_recuperado_conferido":st="copia_existente"
                 elif denied:st="restricao_registrada"
-                elif existing and existing[0] in {"aguardar","tentado","recuperado"}:continue
+                elif existing and (existing[0] in {"aguardar","tentado","recuperado"} or existing[0]=="pendente" and existing[1] and not exact):continue
                 elif exact:st="tentado_anteriormente"
                 elif not allowed:st="outra_estrategia"
                 self.db.execute("INSERT OR REPLACE INTO route(id,doc,url,host,source,kind,version,allowed,state) VALUES (?,?,?,?,?,?,?,?,?)",
