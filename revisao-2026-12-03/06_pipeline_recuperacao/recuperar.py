@@ -222,6 +222,9 @@ class Queue:
             h in uni or (h!="repository.isls.org" and not h.startswith(("journal","journals","revista","ojs")) and
                          any(x in h for x in ("repository","digitalcollection","research")))) else "editora"
         page="https://doi.org/"+d["doi"]
+        if h=="arxiv.org" and (v:=re.fullmatch(r"/pdf/(\d{4}\.\d{4,5}v[1-9]\d*)",urlsplit(r["url"]).path)):
+            label="depósito público do autor"
+            page="https://arxiv.org/abs/"+v[1]
         def run():
             return subprocess.run(["python","registrar_pdf_dirigido.py",d["document_id"],str(pdf),str(cr),r["url"],page,label],cwd=self.root,capture_output=True,text=True,timeout=20)
         try: res=await asyncio.to_thread(run)
