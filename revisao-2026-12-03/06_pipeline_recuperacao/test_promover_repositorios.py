@@ -47,3 +47,14 @@ class OpenRepositories(unittest.TestCase):
                   'https://digibug.ugr.es/signin/version.pdf',
                   'http://digibug.ugr.es/bitstream/10481/10000/1/version.pdf']:
             self.assertFalse(accepts(u),u)
+    def test_new_exact_published_files(self):
+        for url in (
+            'https://ijere.iaescore.com/index.php/IJERE/article/download/34428/14908',
+            'https://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.250381/6111682/rsos.250381.pdf',
+            'https://bdta.abcd.usp.br/directbitstream/16a9d9a9-8ec3-4be5-ac50-5223e10b6d2a/item.pdf',
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(accepts(url))
+                self.assertFalse(accepts(url+'?token=private'))
+                self.assertFalse(accepts(url+'#session'))
+        self.assertFalse(accepts('https://ijere.iaescore.com/index.php/IJERE/article/view/34428'))

@@ -201,10 +201,34 @@ for r in db:
                     and crosslic=={'licenses/by/4.0'}=={m.group(1).lower() for m in LICENSE.finditer(ann)}):
                     licensing='https://creativecommons.org/licenses/by/4.0/'
                 else:licensing=''
+            if r['doi']=='10.58536/j-hytel.224':
+                ep=proofdata.get('evidencia_licenca',{})
+                page='https://edutech-journals.org/index.php/j-hytel/article/view/224'
+                src='https://edutech-journals.org/index.php/j-hytel/article/download/224/111'
+                names=['Constance de Saint Laurent','Vlad Glaveanu','Ioana Literat','Ingunn Ness']
+                normalized=' '.join(full.split())
+                boilerplate=('If certain material is not covered by the article’s Creative Commons license and its intended use '
+                    'is not permitted by statutory regulation or exceeds the allowed usage, permission must be obtained directly '
+                    'from the copyright holder.')
+                ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
+                if (r['sha256']==ep.get('sha256')=='fe274b27a962fbadc5c15bd4f1f5b25ed5b1290bfdab6289295db4d2418ecb98'
+                    and ep.get('pagina_sha256')=='9580685de5ae9d9a08098a3d50a7e5853e837c5336f5c7ec0b878402eaa50789'
+                    and a['url_final']==src==proofdata.get('arquivo_pdf')
+                    and page==ep.get('fonte')==cr.get('resource',{}).get('primary',{}).get('URL')
+                    and cr.get('DOI')==r['doi'] and r['doi'] in cover
+                    and all(n in cover for n in names) and names==ep.get('autores')
+                    and ep.get('url')=='https://creativecommons.org/licenses/by/4.0/'
+                    and 'This is an open-access article under the CC BY 4.0 license.' in cover
+                    and normalized.count(boilerplate)==1
+                    and crosslic=={'licenses/by/4.0'}=={m.group(1).lower() for m in LICENSE.finditer(ann)}):
+                    licensing=ep['url']
+                    # This exact reviewed file has no separate credits; only its generic publisher disclaimer matches.
+                    full=normalized.replace(boilerplate,'',1)
+                else:licensing=''
             # Exact article-level license with no competing copyright/third-party notice.
             third=bool(CREDIT.search(full) or re.search(r'all rights reserved',cover,re.I))
             credits=' '.join(x.strip() for x in lines if re.search(r'(?i)^(?:copyright\s+)?©.{0,80}\b20[0-9]{2}\b',x.strip()))
-            if r['doi']=='10.56294/ai2025436' and licensing:
+            if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224'} and licensing:
                 credits=ep['titular']
             if a['fonte']=='DROPS oficial confirmado pelo DataCite':
                 layout=subprocess.run(['pdftotext','-layout',str(f),'-'],capture_output=True,check=True,timeout=12).stdout.decode('utf-8','replace')
@@ -221,7 +245,7 @@ for r in db:
     if len(lic)!=1 or not lic.issubset(ALLOWED) or third or (crosslic and crosslic!=lic):
         reasons['licenca_mista_restrita_ou_a_conferir']+=1;continue
     auth='; '.join(jats_authors) if jats_authors and all(jats_authors) else r['authors']
-    if r['doi']=='10.56294/ai2025436' and licensing:
+    if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224'} and licensing:
         auth='; '.join(ep['autores'])
     if r['doi']=='10.24818/ea/2024/s18/1241' and a['url_final']=='https://www.amfiteatrueconomic.ro/temp/Article_3369.pdf':
         auth='Marcel Ioan Boloș; Ștefan Rusu; Claudia Diana Sabău-Popa; Dana Simona Gherai; Adrian Negrea; Mihai-Ioan Crișan'
