@@ -17,8 +17,15 @@ if len(sys.argv)>1:
     with Path(sys.argv[1]).open(encoding='utf-8-sig',newline='') as f:
         existing={x['sha256'] for x in csv.DictReader(f)}
 eligible=[]; reasons=Counter()
+# Cópias preservadas: conteúdo com entrevistas qualitativas ou imagens de serviço requer inspeção individual.
+hold_file=V/'06_restricoes_redistribuicao.json'
+if not hold_file.is_file():
+    raise SystemExit("Falta a lista privada de restrições de redistribuição auditadas.")
+HOLD_PUBLIC=set(json.loads(hold_file.read_text(encoding='utf-8'))['dois_em_reserva'])
 for r in db:
     if not r['arquivo'] or r['sha256'] in existing:continue
+    if r['doi'].lower() in HOLD_PUBLIC:
+        reasons['privacidade_ou_direitos_terceiros_a_conferir']+=1;continue
     if r['licenca'].startswith('Cópia integral oferecida pelo arXiv; licença de redistribuição não demonstrada'):
         reasons['somente_acervo_privado_arxiv']+=1;continue
     f=V/'06_fulltext'/r['arquivo']; b=f.read_bytes(); assert hashlib.sha256(b).hexdigest()==r['sha256']
@@ -255,10 +262,24 @@ for r in db:
                     licensing='https://creativecommons.org/licenses/by/4.0/'
                 else:
                     licensing=''
+            if r['doi']=='10.54536/jeteli.v2i2.8642':
+                ep=proofdata.get('evidencia_licenca',{})
+                page='https://journals.e-palli.com/home/index.php/jeteli/article/view/8642'
+                src='https://journals.e-palli.com/home/index.php/jeteli/article/download/8642/4201'
+                names=['Ilias Vasileiou','Evangelos Mantsos','Zoe Krokou','Olga Kofa','Georgios Polydoros']
+                if (r['sha256']==ep.get('sha256')=='2b8521c379bbd7ac96e653d47cb2e7246fb8591ae4ac71a0281475ea392ffa38'
+                    and ep.get('pagina_sha256')=='81c20ca0d892578efcdbc7bf8d1865257b4e4d4200657182a3c7efe4e8fc2028'
+                    and a['url_final']==src==proofdata.get('arquivo_pdf')
+                    and page==ep.get('fonte')==cr.get('resource',{}).get('primary',{}).get('URL')
+                    and crosslic=={'licenses/by/4.0'} and cr.get('DOI')==r['doi'] and r['doi'] in cover
+                    and all(n in ' '.join(cover.split()) for n in names) and names==ep.get('autores')
+                    and ep.get('url')=='https://creativecommons.org/licenses/by/4.0/'):
+                    licensing=ep['url']
+                else:licensing=''
             # Exact article-level license with no competing copyright/third-party notice.
             third=bool(CREDIT.search(full) or re.search(r'all rights reserved',cover,re.I))
             credits=' '.join(x.strip() for x in lines if re.search(r'(?i)^(?:copyright\s+)?©.{0,80}\b20[0-9]{2}\b',x.strip()))
-            if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224'} and licensing:
+            if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224','10.54536/jeteli.v2i2.8642'} and licensing:
                 credits=ep['titular']
             if r['doi']=='10.14295/bjs.v6i2.943' and licensing:
                 credits='Copyright retained by the authors; first publication rights granted to the journal.'
@@ -277,7 +298,7 @@ for r in db:
     if len(lic)!=1 or not lic.issubset(ALLOWED) or third or (crosslic and crosslic!=lic):
         reasons['licenca_mista_restrita_ou_a_conferir']+=1;continue
     auth='; '.join(jats_authors) if jats_authors and all(jats_authors) else r['authors']
-    if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224'} and licensing:
+    if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224','10.54536/jeteli.v2i2.8642'} and licensing:
         auth='; '.join(ep['autores'])
     if r['doi']=='10.14295/bjs.v6i2.943' and licensing:
         auth='; '.join(names)

@@ -111,3 +111,11 @@ class OpenRepositories(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 main(root)
             self.assertEqual(db.execute("SELECT id FROM route WHERE allowed=1 ORDER BY id").fetchall(),[('2',),('3',)])
+    def test_openaire_institution_file_boundaries(self):
+        from promover_repositorios_abertos import official_openaire_file
+        self.assertTrue(official_openaire_file('https://escholarship.org/content/qt69q9m07s/qt69q9m07s.pdf'))
+        self.assertFalse(official_openaire_file('https://escholarship.org/content/qt69q9m07s/qt70q9m07s.pdf'))
+        self.assertTrue(official_openaire_file('https://repository.ubn.ru.nl//bitstream/handle/2066/304709/304709.pdf'))
+        self.assertFalse(official_openaire_file('https://repository.ubn.ru.nl//bitstream/handle/2066/304709/304710.pdf'))
+        self.assertFalse(official_openaire_file('https://backend.orbit.dtu.dk/ws/files/387238832/1-s2.0-S2666920X24001577-main.pdf?token=x'))
+        self.assertTrue(official_openaire_file('https://backend.orbit.dtu.dk/ws/files/387238832/1-s2.0-S2666920X24001577-main.pdf'))

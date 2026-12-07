@@ -3,6 +3,29 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'vidhyayanaejournal.org':r'/index[.]php/journal/article/download/[a-z0-9]+/pdf',
+'www.journalijar.com':r'/uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]+_IJAR-[0-9]+[.]pdf',
+'www.wahacademia.com':r'/index[.]php/Journal/article/download/[0-9]+/[0-9]+',
+'www.bricshealthjournal.com':r'/jour/article/download/[0-9]+/[0-9]+',
+'upubjournals.com':r'/erhd/article/download/[0-9]+/[0-9]+',
+'scipublication.com':r'/index[.]php/JACS/article/download/[0-9]+/[0-9]+',
+'malque.pub':r'/ojs/index[.]php/mr/article/download/[0-9]+/[0-9]+',
+'journals.csrpublisher.com':r'/index[.]php/JREFM/article/download/[0-9]+/[0-9]+',
+'induspublishers.com':r'/IJSS/article/download/[0-9]+/[0-9]+',
+'il.ippi.org.ua':r'/article/download/[0-9]+/[0-9]+',
+'ijssrr.com':r'/journal/article/download/[0-9]+/[0-9]+',
+'ijsse.salmaedusociety.com':r'/index[.]php/ijsse/article/download/[0-9]+/[0-9]+',
+'ijsrset.com':r'/home/article/download/IJSRSET[0-9]+/IJSRSET[0-9]+',
+'ijrt.org':r'/j/article/download/[0-9]+/[0-9]+',
+'ijmrr.online':r'/index[.]php/home/article/download/[0-9]+/[0-9]+',
+'ijeret.com':r'/index[.]php/ijeret/article/download/[0-9]+/[0-9]+',
+'ijarcs.info':r'/index[.]php/Ijarcs/article/download/[0-9]+/[0-9]+',
+'iessociety.org':r'/index[.]php/IJBM/article/download/[0-9]+/[0-9]+',
+'engineering.ifrel.org':r'/index[.]php/slrj/article/download/[0-9]+/[0-9]+',
+'ajates-scholarly.com':r'/index[.]php/ajates/article/download/[0-9]+/[0-9]+',
+'www.theeconomicsjournal.com':r'/archives/[0-9]{4}/vol[0-9]+issue[0-9]+/Part[A-Z]/[0-9-]+[.]pdf',
+'www.ijcttjournal.org':r'/Volume-[0-9]+%20Issue-[0-9]+/IJCTT-V[0-9]+I[0-9]+P[0-9]+[.]pdf',
+
 'edurj.com':r'/index[.]php/edurj/article/download/[0-9]+/[0-9]+',
 'www.communitynursing.net':r'/archives/[0-9]{4}/vol[0-9]+issue[0-9]+/Part[A-Z]/[0-9-]+[.]pdf',
 'ijimsr.org':r'/admin/uploads/[0-9]+/[0-9]+_pdf[.]pdf',
@@ -284,6 +307,17 @@ REPOS={
 'repository.isls.org':r'//?bitstream/1/[0-9]+/[0-9]+/ICLS[0-9_\-]+\.pdf',
 'iris.unito.it':r'/bitstream/2318/[0-9]+/[0-9]+/[^/]+\.pdf',
 'repositum.tuwien.at':r'/bitstream/20[.]500[.]12708/[0-9]+/[0-9]+/[^/]+\.pdf'}
+# Direct file links found in OpenAIRE records. The original item's version stays unspecified.
+OPENAIRE_PDF={
+ 'backend.orbit.dtu.dk':r'/ws/files/[0-9]+/1-s2[.]0-S[0-9X]+-main[.]pdf',
+ 'escholarship.org':r'/content/(qt[a-z0-9]+)/\1[.]pdf',
+ 'repository.ubn.ru.nl':r'//?bitstream/handle/2066/([0-9]+)/\1[.]pdf',
+ 'www.pure.ed.ac.uk':r'/ws/files/[0-9]+/PIIS[0-9]+[.]pdf',
+}
+def official_openaire_file(u):
+    p=urlsplit(u); rx=OPENAIRE_PDF.get(p.netloc)
+    return bool(p.scheme=='https' and rx and not p.fragment and not p.query and re.fullmatch(rx,p.path,re.I))
+
 def accepts(u):
     p=urlsplit(u); rx=REPOS.get(p.netloc)
     return bool(p.scheme=='https' and rx and not p.fragment and not p.query and re.fullmatch(rx,p.path,re.I))
@@ -291,19 +325,21 @@ def main(root):
     db=sqlite3.connect(root/'privado'/'06_operacao.sqlite',timeout=8);out=collections.Counter()
     with db:
         db.execute('BEGIN IMMEDIATE')
-        rows=db.execute("""SELECT r.id,r.doc,r.url,r.host,d.payload FROM route r JOIN doc d ON d.id=r.doc
-               WHERE r.state='outra_estrategia' AND r.kind='pdf_oa_indicado' AND r.version='publishedVersion'
+        rows=db.execute("""SELECT r.id,r.doc,r.url,r.host,d.payload,r.kind FROM route r JOIN doc d ON d.id=r.doc
+               WHERE r.state='outra_estrategia' AND ((r.kind='pdf_oa_indicado' AND r.version='publishedVersion')
+                    OR (r.kind='pagina_oa_indicada_openaire' AND r.source='06_descoberta_openaire'))
                AND d.truth!='texto_recuperado_conferido'""").fetchall()
-        for k,d,u,h,doc in rows:
+        for k,d,u,h,doc,kind in rows:
             m=json.loads(doc)
-            if not m['doi'] or not accepts(u) or re.search(r'jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon|ballistic|intrusion',m['title'],re.I):continue
+            candidate=official_openaire_file(u) if kind=='pagina_oa_indicada_openaire' else accepts(u)
+            if not m['doi'] or not candidate or re.search(r'jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon|ballistic|intrusion|FermBench',m['title'],re.I):continue
             canonical_host=h.removeprefix('www.')
             if db.execute("SELECT 1 FROM attempt WHERE doc=? AND (url=? OR ((url LIKE ? OR url LIKE ?) AND code IN ('401','403')))",
                           (d,u,'https://'+canonical_host+'/%','https://www.'+canonical_host+'/%')).fetchone():continue
             alias='www.'+canonical_host if h==canonical_host else canonical_host
             if db.execute("SELECT 1 FROM host WHERE name=? AND next_at>CAST(strftime('%s','now') AS INTEGER) AND reason!='200'",
                           (alias,)).fetchone():continue
-            out[h]+=db.execute("""UPDATE route SET state='pendente',allowed=1,source=source||' / fonte pública oficial'
+            out[h]+=db.execute("""UPDATE route SET state='pendente',allowed=1,kind='pdf_oa_indicado',source=source||' / arquivo direto em fonte pública oficial'
                                WHERE id=? AND state='outra_estrategia' AND id NOT IN (SELECT route FROM lease_live)""",(k,)).rowcount
     print(json.dumps(dict(promovidas=sum(out.values()),dominios=dict(out)),ensure_ascii=False))
 if __name__=='__main__':
