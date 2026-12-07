@@ -225,11 +225,28 @@ for r in db:
                     # This exact reviewed file has no separate credits; only its generic publisher disclaimer matches.
                     full=normalized.replace(boilerplate,'',1)
                 else:licensing=''
+            if r['doi']=='10.14295/bjs.v6i2.943':
+                page='https://periodicos.cerradopub.com.br/bjs/article/view/943'
+                src='https://periodicos.cerradopub.com.br/bjs/article/download/943/707'
+                notice=('Copyright for this article is retained by the author(s), with first publication rights granted to the journal. '
+                    'This is an open-access article distributed under the terms and conditions of the Creative Commons Attribution '
+                    'license (http://creativecommons.org/licenses/by/4.0/).')
+                final=' '.join(full.split())
+                names=['Pantelis Pergantis','Nikolaos Bardis','Charalabos Skianis','Athanasios Drigas']
+                observed=[' '.join((u.get('given',''),u.get('family',''))).strip() for u in cr.get('author',[])]
+                if (r['sha256']=='c01c8890018193f54e23e4af1a0d87d81fe3c7905f6f9993e7926b919e6eaf18'
+                    and a['url_final']==src==proofdata.get('arquivo_pdf') and crosslic=={'licenses/by/4.0'}
+                    and cr.get('resource',{}).get('primary',{}).get('URL')==page and cr.get('DOI')==r['doi'] and r['doi'] in cover
+                    and notice in final and names==observed and all(n in ' '.join(cover.split()) for n in names)):
+                    licensing='https://creativecommons.org/licenses/by/4.0/'
+                else:licensing=''
             # Exact article-level license with no competing copyright/third-party notice.
             third=bool(CREDIT.search(full) or re.search(r'all rights reserved',cover,re.I))
             credits=' '.join(x.strip() for x in lines if re.search(r'(?i)^(?:copyright\s+)?©.{0,80}\b20[0-9]{2}\b',x.strip()))
             if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224'} and licensing:
                 credits=ep['titular']
+            if r['doi']=='10.14295/bjs.v6i2.943' and licensing:
+                credits='Copyright retained by the authors; first publication rights granted to the journal.'
             if a['fonte']=='DROPS oficial confirmado pelo DataCite':
                 layout=subprocess.run(['pdftotext','-layout',str(f),'-'],capture_output=True,check=True,timeout=12).stdout.decode('utf-8','replace')
                 per_section=re.findall(r'(?im)^[ \t]*License[ \t]+([^\r\n]+)[ \t]*$',layout)
@@ -247,6 +264,8 @@ for r in db:
     auth='; '.join(jats_authors) if jats_authors and all(jats_authors) else r['authors']
     if r['doi'] in {'10.56294/ai2025436','10.58536/j-hytel.224'} and licensing:
         auth='; '.join(ep['autores'])
+    if r['doi']=='10.14295/bjs.v6i2.943' and licensing:
+        auth='; '.join(names)
     if r['doi']=='10.24818/ea/2024/s18/1241' and a['url_final']=='https://www.amfiteatrueconomic.ro/temp/Article_3369.pdf':
         auth='Marcel Ioan Boloș; Ștefan Rusu; Claudia Diana Sabău-Popa; Dana Simona Gherai; Adrian Negrea; Mihai-Ioan Crișan'
     if r['doi']=='10.31243/jesse.uta.v2i1.2998.2026' and not auth and cr.get('DOI')==r['doi']:

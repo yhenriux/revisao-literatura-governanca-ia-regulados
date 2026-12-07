@@ -50,6 +50,7 @@ class OpenRepositories(unittest.TestCase):
     def test_new_exact_published_files(self):
         for url in (
             'https://ijere.iaescore.com/index.php/IJERE/article/download/34428/14908',
+            'https://periodicos.cerradopub.com.br/bjs/article/download/943/707',
             'https://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.250381/6111682/rsos.250381.pdf',
             'https://bdta.abcd.usp.br/directbitstream/16a9d9a9-8ec3-4be5-ac50-5223e10b6d2a/item.pdf',
         ):

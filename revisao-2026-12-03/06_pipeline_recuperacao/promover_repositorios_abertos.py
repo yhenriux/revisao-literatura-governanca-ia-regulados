@@ -3,6 +3,15 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'deepscipub.com':r'/ijars/article/download/[0-9]+/[0-9]+',
+'ojs.acad-pub.com':r'/index[.]php/CAI/article/download/[0-9]+/[0-9]+',
+'pdf.hanspub.org':r'/csa_[0-9]+[.]pdf',
+'periodicos.cerradopub.com.br':r'/bjs/article/download/[0-9]+/[0-9]+',
+'ph.pollub.pl':r'/index[.]php/preko/article/download/[0-9]+/[0-9]+',
+'public.scnchub.com':r'/perm/index[.]php/perm/article/download/[0-9]+/[0-9]+',
+'vestsutmb.elpub.ru':r'/jour/article/download/[0-9]+/[0-9]+',
+'vovr.elpub.ru':r'/jour/article/download/[0-9]+/[0-9]+',
+
 'bdta.abcd.usp.br':r'/directbitstream/[a-f0-9-]{36}/[a-z0-9_-]+[.]pdf',
 'bereview.pk':r'/journal/index[.]php/ber/article/download/[0-9]+/[0-9]+/[0-9]+',
 'e-methodology.eu':r'/index[.]php/e-methodology/article/download/[0-9]+/[0-9]+',
