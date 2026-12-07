@@ -39,6 +39,9 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://isprs-archives.copernicus.org/articles/XLIX-B4-2026/671/2026/isprs-archives-XLIX-B4-2026-671-2026.pdf'))
         self.assertTrue(accepts('https://press.um.si/index.php/ump/catalog/download/1126/1770/6542'))
         self.assertFalse(accepts('https://press.um.si/index.php/ump/catalog/view/1126/1770/6542'))
+        self.assertTrue(accepts('https://ora.ox.ac.uk/objects/uuid:aadbf98a-1a6e-404d-b5ea-a7dc69cac2c5/files/r9880vt39w'))
+        self.assertFalse(accepts('https://ora.ox.ac.uk/objects/uuid:aadbf98a-1a6e-404d-b5ea-a7dc69cac2c5/files/r9880vt39w?token=private'))
+        self.assertTrue(accepts('https://research.aalto.fi/files/234893310/the_case_for_artificial_intelligence_in_qualitative_research.pdf'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',
