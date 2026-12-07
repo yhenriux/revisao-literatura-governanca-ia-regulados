@@ -36,6 +36,9 @@ class OpenRepositories(unittest.TestCase):
         self.assertTrue(accepts('https://www.dora.lib4ri.ch/eawag/dload/eawag:36969/PDF/view'))
         self.assertFalse(accepts('https://www.dora.lib4ri.ch/eawag/dload/eawag:36969/'))
         self.assertTrue(accepts('https://www.ije.ir/article_191729_3a0f1516da6656a58467ab6a55fdcbb9.pdf'))
+        self.assertTrue(accepts('https://isprs-archives.copernicus.org/articles/XLIX-B4-2026/671/2026/isprs-archives-XLIX-B4-2026-671-2026.pdf'))
+        self.assertTrue(accepts('https://press.um.si/index.php/ump/catalog/download/1126/1770/6542'))
+        self.assertFalse(accepts('https://press.um.si/index.php/ump/catalog/view/1126/1770/6542'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

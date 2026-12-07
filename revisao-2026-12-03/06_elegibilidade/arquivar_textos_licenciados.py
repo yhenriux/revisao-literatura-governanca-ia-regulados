@@ -190,6 +190,17 @@ for r in db:
                     licensing=ep['url']
                 else:
                     licensing=''
+            if r['doi']=='10.1007/s44217-026-01694-5':
+                ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
+                notice=re.search(r'(?i)open access this article is licensed under a creative commons attribution 4[.]0 international license', ' '.join(cover.split()))
+                if (notice and r['sha256']=='b179f14743fefa533769b6b1322a00350239147a08944dec9002878d4bba0fc3'
+                    and a['url_final']=='https://www.dora.lib4ri.ch/eawag/dload/eawag:36969/PDF/view'
+                    and cr.get('DOI','').lower()==r['doi'] and r['doi'] in cover.lower()
+                    and cr.get('resource',{}).get('primary',{}).get('URL')=='https://link.springer.com/10.1007/s44217-026-01694-5'
+                    and r['authors']=='Maryna Lakhno'
+                    and crosslic=={'licenses/by/4.0'}=={m.group(1).lower() for m in LICENSE.finditer(ann)}):
+                    licensing='https://creativecommons.org/licenses/by/4.0/'
+                else:licensing=''
             # Exact article-level license with no competing copyright/third-party notice.
             third=bool(CREDIT.search(full) or re.search(r'all rights reserved',cover,re.I))
             credits=' '.join(x.strip() for x in lines if re.search(r'(?i)^(?:copyright\s+)?©.{0,80}\b20[0-9]{2}\b',x.strip()))
