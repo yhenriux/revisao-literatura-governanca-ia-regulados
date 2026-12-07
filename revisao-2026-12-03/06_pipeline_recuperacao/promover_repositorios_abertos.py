@@ -3,6 +3,28 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'erepo.uef.fi':r'/bitstreams/[0-9a-f-]{36}/download',
+'hrcak.srce.hr':r'/file/[0-9]+',
+'www.ajol.info':r'/index[.]php/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
+'www.banglajol.info':r'/index[.]php/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
+'www.canjhealthtechnol.ca':r'/index[.]php/cjht/article/download/EH[0-9]+/EH[0-9]+',
+'www.ijcai.org':r'/proceedings/[0-9]{4}/[0-9]+[.]pdf',
+'www.isca-archive.org':r'/[a-z0-9_-]+_[0-9]{4}/[a-z0-9_-]+[.]pdf',
+'www.jair.org':r'/index[.]php/jair/article/download/[0-9]+/[0-9]+',
+'www.nepjol.info':r'/index[.]php/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
+'www.journals.ue.poznan.pl':r'/ebr/article/download/[0-9]+/[0-9]+',
+'techreg.org':r'/article/download/[0-9]+/[0-9]+',
+'ubiquityproceedings.com':r'/articles/[0-9]+/files/[0-9a-f]+[.]pdf',
+'econjournals.com':r'/index[.]php/ijefi/article/download/[0-9]+/[0-9]+',
+'eber.uek.krakow.pl':r'/index[.]php/eber/article/view/[0-9]+/[0-9]+',
+'www.ewadirect.com':r'/proceedings/chr/article/view/[0-9]+/pdf',
+'www.hope.uzh.ch':r'/doca/article/download/[0-9]+/[0-9]+',
+'www.deepscienceresearch.com':r'/dsr/catalog/download/[0-9]+/[0-9]+/[0-9]+',
+'www.baltijapublishing.lv':r'/omp/index[.]php/bp/catalog/download/[0-9]+/[0-9]+/[0-9]+-[0-9]+',
+'www.ijimai.org':r'/index[.]php/ijimai/article/download/[0-9]+/[0-9]+',
+'ejurnal.seminar-id.com':r'/index[.]php/bits/article/download/[0-9]+/[0-9]+',
+'www.annfammed.org':r'/content/annalsfm/[0-9]+/Supplement_[0-9]+/[0-9]+[.]full[.]pdf',
+
 'ijisae.org':r'/index[.]php/IJISAE/article/download/[0-9]+/[0-9]+',
 'journalwjarr.com':r'/sites/default/files/fulltext_pdf/WJARR-[0-9]{4}-[0-9]+[.]pdf',
 'wjarr.com':r'/sites/default/files/fulltext_pdf/WJARR-[0-9]{4}-[0-9]+[.]pdf',

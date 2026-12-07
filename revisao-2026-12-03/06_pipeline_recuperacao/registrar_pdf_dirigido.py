@@ -72,7 +72,17 @@ ro_note=(doc=='DOC-a16f9efb4dda02d0' and label=='editora'
  and urlsplit(source).hostname=='webbut.unitbv.ro' and row['doi'].lower() in pages[0].lower()
  and 'folosirea chatgpt în medicină using chatgpt in medicine' in first and 'carmen sarah dallago' in first)
 if ro_note:refs=refs or bool(re.search(r'(?im)\bBibliografie(?:\s|$)',x))
-assert (norm(row['title']) in first or delft_note or ro_note) and len(x.split())>=500 and (refs or turf_notes or jus_notes or jcu_note)
+tech_page='https://techreg.org/article/view/22651'
+tech_proof=D/'06_evidencias_editor_pistas'/(doc+'.html')
+tech_note=(doc=='DOC-36f9c6f7bebf6b34' and replay and label=='editora' and row['doi']=='10.71265/esg7cf11'
+ and source=='https://techreg.org/article/download/22651/27075' and m.get('resource',{}).get('primary',{}).get('URL')==tech_page
+ and tech_proof.exists() and hashlib.sha256(tech_proof.read_bytes()).hexdigest()=='0d8d513818fae61913e5ab703ee4205a8456414c849691db392312ee48a24791'
+ and row['doi'] in pages[0].lower() and m.get('page')=='18-37' and len(pages)==21
+ and 'risk regulation of generative ai a case study of microsoft copilot in the australian government' in norm(pages[0])
+ and all(n in norm(pages[0]) for n in ('jayson lamchek','van hau trieu'))
+ and all(re.match(r'\s*'+str(19+i)+r'\s+Risk Regulation',page) for i,page in enumerate(pages[1:-1]))
+ and re.search(r'(?m)^\s*6[.] Conclusion',x) and 'Attribution-Non-Commercial-NoDerivatives 4.0 International License' in pages[-2])
+assert (norm(row['title']) in first or delft_note or ro_note or tech_note) and len(x.split())>=500 and (refs or turf_notes or jus_notes or jcu_note or tech_note)
 rev_etj=(doc=='DOC-2409fe52f22886e3' and source.startswith('https://zenodo.org/records/18183977/') and label=='depósito público do autor'
  and context=='https://zenodo.org/records/18183977' and norm(row['authors'])=='herbert wanga'
  and m['author'][0].get('name')=='University of Iringa, Tanzania' and 'january 2026' in first and row['doi'].lower() in x.lower())
@@ -162,6 +172,10 @@ else:
  assert not old_found
 rights='Acesso público sem autenticação na fonte; licença de redistribuição não demonstrada; somente acervo privado'
 new=dict(arquivo=doc+'.pdf',sha256=hashlib.sha256(b).hexdigest(),titulo_conferido=row['title'],doi_conferido=row['doi'],autor_conferido=auth,anos_jats=yr,licenca=rights,versao='PDF integral oferecido pelo '+label+'; vínculo com relato Crossref por identidade; edição final a verificar na fonte quando não declarada',palavras_corpo=len(x.split()),alerta=flag,pagina_autorizada=context)
+if tech_note:
+ new.update(licenca='CC BY-NC-ND 4.0 declarada no PDF, página editorial e Crossref; somente acervo privado',versao='PDF integral da edição publicada, páginas 18–37',alerta='Título no PDF em forma alternativa. DOI, autores, paginação, notas e conclusão conferidos.',pagina_autorizada=tech_page)
+ context=tech_page
+ editor_receipt={'pagina':tech_page,'sha256_html':hashlib.sha256(tech_proof.read_bytes()).hexdigest()}
 if ulster_note:
  new['versao']='manuscrito aceito do autor, declarado no repositório Ulster University'
 if uwl_note:

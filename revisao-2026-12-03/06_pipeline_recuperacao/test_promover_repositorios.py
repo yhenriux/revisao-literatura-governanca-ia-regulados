@@ -29,6 +29,10 @@ class OpenRepositories(unittest.TestCase):
         self.assertFalse(accepts("https://proceedings.iclr.cc/paper_files/paper/2025/file/08dabd5345b37fffcbe335bd578b15a0-Paper-Conference.pdf?token=private"))
         self.assertTrue(accepts("https://doisrpska.nub.rs/index.php/ZJPF/article/download/12460/11951"))
         self.assertFalse(accepts("https://doisrpska.nub.rs/index.php/ZJPF/article/view/12460"))
+        self.assertTrue(accepts('https://www.ijcai.org/proceedings/2026/0832.pdf'))
+        self.assertFalse(accepts('https://www.ijcai.org/proceedings/2026/0832.pdf?token=private'))
+        self.assertTrue(accepts('https://hrcak.srce.hr/file/494749'))
+        self.assertFalse(accepts('https://hrcak.srce.hr/article/494749'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

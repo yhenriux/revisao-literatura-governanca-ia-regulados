@@ -175,9 +175,26 @@ for r in db:
                     ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
                     if {m.group(1).lower() for m in LICENSE.finditer(ann)}=={'licenses/by/4.0'}:
                         licensing='https://creativecommons.org/licenses/by/4.0/'
+            if r['doi']=='10.56294/ai2025436':
+                ep=proofdata.get('evidencia_licenca',{})
+                names=['Iyanu Emmanuel Olatunbosun','Abosede Rebecca Olatunbosun']
+                page='https://ai.ageditor.ar/index.php/ai/article/view/436'
+                src='https://ai.ageditor.ar/index.php/ai/article/download/436/210'
+                ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
+                front=' '.join(cover.split())
+                if (ep.get('sha256')==r['sha256'] and ep.get('pagina_sha256')=='10bd2ac8ef830064fb1e18d24456e84ee243c5f437e7341e2fe278c8666c69b4'
+                    and a['url_final']==src==proofdata.get('arquivo_pdf') and page==ep.get('fonte')==cr.get('resource',{}).get('primary',{}).get('URL')
+                    and cr.get('DOI','').lower()==r['doi'] and r['doi'] in front and all(n in front for n in names) and names==ep.get('autores')
+                    and 'distribuido bajo los términos de una licencia Creative Commons' in front
+                    and crosslic=={'licenses/by/4.0'}=={m.group(1).lower() for m in LICENSE.finditer(ann)}):
+                    licensing=ep['url']
+                else:
+                    licensing=''
             # Exact article-level license with no competing copyright/third-party notice.
             third=bool(CREDIT.search(full) or re.search(r'all rights reserved',cover,re.I))
             credits=' '.join(x.strip() for x in lines if re.search(r'(?i)^(?:copyright\s+)?©.{0,80}\b20[0-9]{2}\b',x.strip()))
+            if r['doi']=='10.56294/ai2025436' and licensing:
+                credits=ep['titular']
             if a['fonte']=='DROPS oficial confirmado pelo DataCite':
                 layout=subprocess.run(['pdftotext','-layout',str(f),'-'],capture_output=True,check=True,timeout=12).stdout.decode('utf-8','replace')
                 per_section=re.findall(r'(?im)^[ \t]*License[ \t]+([^\r\n]+)[ \t]*$',layout)
@@ -193,6 +210,8 @@ for r in db:
     if len(lic)!=1 or not lic.issubset(ALLOWED) or third or (crosslic and crosslic!=lic):
         reasons['licenca_mista_restrita_ou_a_conferir']+=1;continue
     auth='; '.join(jats_authors) if jats_authors and all(jats_authors) else r['authors']
+    if r['doi']=='10.56294/ai2025436' and licensing:
+        auth='; '.join(ep['autores'])
     if r['doi']=='10.24818/ea/2024/s18/1241' and a['url_final']=='https://www.amfiteatrueconomic.ro/temp/Article_3369.pdf':
         auth='Marcel Ioan Boloș; Ștefan Rusu; Claudia Diana Sabău-Popa; Dana Simona Gherai; Adrian Negrea; Mihai-Ioan Crișan'
     if r['doi']=='10.31243/jesse.uta.v2i1.2998.2026' and not auth and cr.get('DOI')==r['doi']:
