@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1933,
-    "recuperados_conferidos": 1049,
-    "tentativas_pendentes_ou_sem_validacao": 884,
-    "documentos_ainda_sem_tentativa": 2677,
+    "documentos_com_tentativas_registradas": 1941,
+    "recuperados_conferidos": 1052,
+    "tentativas_pendentes_ou_sem_validacao": 889,
+    "documentos_ainda_sem_tentativa": 2669,
     "formatos_ou_versoes": {
       "xml": 473,
-      "pdf": 425,
+      "pdf": 428,
       "html": 4,
       "preprint": 146,
       "zip": 1
@@ -24,15 +24,15 @@
     "respostas_por_tentativa": {
       "TimeoutError": 348,
       "URLError": 231,
-      "200": 2142,
-      "403": 246,
-      "301": 42,
+      "200": 2145,
+      "403": 247,
+      "301": 43,
       "400": 23,
       "303": 13,
       "202": 30,
       "404": 29,
-      "503": 49,
-      "302": 63,
+      "503": 50,
+      "302": 67,
       "500": 8,
       "429": 1,
       "307": 4,
@@ -73,14 +73,14 @@
       }
     },
     "identidade_crossref": {
-      "relatos_submetidos": 179,
+      "relatos_submetidos": 194,
       "respostas": {
-        "200": 177,
+        "200": 192,
         "URLError": 2
       },
       "resultados": {
-        "sem correspondência exata demonstrada": 175,
-        "DOI candidato exato; aplicar reconciliação antes de uso": 1,
+        "sem correspondência exata demonstrada": 189,
+        "DOI candidato exato; aplicar reconciliação antes de uso": 2,
         "conflito ou candidato já registrado": 3
       }
     },
@@ -94,10 +94,10 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 1448,
-      "destinos_canonicos_localizados": 1351,
+      "relatos_consultados": 1486,
+      "destinos_canonicos_localizados": 1387,
       "respostas": {
-        "302": 1411,
+        "302": 1449,
         "URLError": 37
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
@@ -122,24 +122,24 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-07T04:17:39.488514+00:00",
+    "auditado_utc": "2026-12-07T04:48:03.653651+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 3231,
-    "textos_hash_conferido": 1049,
+    "tentativas_verificadas": 3241,
+    "textos_hash_conferido": 1052,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 868,
-        "rota_oa_localizada_sem_recuperacao": 1362,
-        "tentativa_em_aberto": 800
+        "recuperado_conferido": 870,
+        "rota_oa_localizada_sem_recuperacao": 1355,
+        "tentativa_em_aberto": 805
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
-        "recuperado_conferido": 181,
-        "rota_oa_localizada_sem_recuperacao": 57,
+        "recuperado_conferido": 182,
+        "rota_oa_localizada_sem_recuperacao": 56,
         "tentativa_em_aberto": 84
       }
     }
