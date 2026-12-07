@@ -11,12 +11,12 @@
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
     "documentos_com_tentativas_registradas": 1973,
-    "recuperados_conferidos": 1120,
-    "tentativas_pendentes_ou_sem_validacao": 853,
+    "recuperados_conferidos": 1123,
+    "tentativas_pendentes_ou_sem_validacao": 850,
     "documentos_ainda_sem_tentativa": 2637,
     "formatos_ou_versoes": {
       "xml": 473,
-      "pdf": 486,
+      "pdf": 489,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -94,11 +94,11 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 1980,
-      "destinos_canonicos_localizados": 1854,
+      "relatos_consultados": 2031,
+      "destinos_canonicos_localizados": 1900,
       "respostas": {
-        "302": 1934,
-        "URLError": 46
+        "302": 1983,
+        "URLError": 48
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
     },
@@ -122,19 +122,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-07T13:16:16.741241+00:00",
+    "auditado_utc": "2026-12-07T13:46:25.990275+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
     "tentativas_verificadas": 3298,
-    "textos_hash_conferido": 1120,
+    "textos_hash_conferido": 1123,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 936,
+        "recuperado_conferido": 939,
         "rota_oa_localizada_sem_recuperacao": 1326,
-        "tentativa_em_aberto": 768
+        "tentativa_em_aberto": 765
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
