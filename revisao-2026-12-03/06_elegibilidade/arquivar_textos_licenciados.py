@@ -240,6 +240,21 @@ for r in db:
                     and notice in final and names==observed and all(n in ' '.join(cover.split()) for n in names)):
                     licensing='https://creativecommons.org/licenses/by/4.0/'
                 else:licensing=''
+            if r['doi']=='10.31181/jscda11202324':
+                page='http://jscda-journal.org/index.php/jscda/article/view/24'
+                src='https://jscda-journal.org/index.php/jscda/article/download/24/18'
+                names=['Abdullah Önden','Mohammed Alnour']
+                front=' '.join(cover.split())
+                ann=subprocess.run(['pdfinfo','-url',str(f)],capture_output=True,check=True,timeout=8).stdout.decode('utf-8','replace')
+                if (r['sha256']=='147d5d777dc92dfb1f7d1d3007deb598e9e907268cf3918ab345f825773051a9'
+                    and a['url_final']==src==proofdata.get('arquivo_pdf') and cr.get('DOI')==r['doi']
+                    and cr.get('resource',{}).get('primary',{}).get('URL')==page and r['doi'] in front
+                    and '© The Author(s) 2023| Creative Commons Attribution 4.0 International License' in front
+                    and all(n in front for n in names)
+                    and crosslic=={'licenses/by/4.0'}=={m.group(1).lower() for m in LICENSE.finditer(ann)}):
+                    licensing='https://creativecommons.org/licenses/by/4.0/'
+                else:
+                    licensing=''
             # Exact article-level license with no competing copyright/third-party notice.
             third=bool(CREDIT.search(full) or re.search(r'all rights reserved',cover,re.I))
             credits=' '.join(x.strip() for x in lines if re.search(r'(?i)^(?:copyright\s+)?©.{0,80}\b20[0-9]{2}\b',x.strip()))

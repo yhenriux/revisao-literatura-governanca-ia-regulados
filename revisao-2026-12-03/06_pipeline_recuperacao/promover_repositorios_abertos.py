@@ -3,6 +3,52 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'edurj.com':r'/index[.]php/edurj/article/download/[0-9]+/[0-9]+',
+'www.communitynursing.net':r'/archives/[0-9]{4}/vol[0-9]+issue[0-9]+/Part[A-Z]/[0-9-]+[.]pdf',
+'ijimsr.org':r'/admin/uploads/[0-9]+/[0-9]+_pdf[.]pdf',
+'www.ijsrcseit.com':r'/index[.]php/home/article/download/CSEIT[0-9]+/CSEIT[0-9]+',
+'jricst.com':r'/index[.]php/JRICST/article/download/[0-9]+/[0-9]+',
+'journalsiitmjp.com':r'/index[.]php/iitmjbs/article/download/[0-9]+/[0-9]+',
+'journals.editononline.com':r'/index[.]php/jll/article/download/[0-9]+/[0-9]+',
+'journal.sijss.com':r'/index[.]php/home/article/download/[0-9]+/[0-9]+',
+'ijsrst.com':r'/index[.]php/home/article/download/IJSRST[0-9]+/IJSRST[0-9]+',
+'ijritcc.org':r'/index[.]php/ijritcc/article/download/[0-9]+/[0-9]+',
+'ijctece.com':r'/index[.]php/IJCTEC/article/download/[0-9]+/[0-9]+',
+'iiast.iaic-publisher.org':r'/ijcitsm/index[.]php/IJCITSM/article/download/[0-9]+/[0-9]+',
+'bcsrj.com':r'/ojs/index[.]php/bcsrj/article/download/[0-9]+/[0-9]+',
+'maneko.sk':r'/pdf/articles/[A-Z0-9]+[.]pdf',
+'v-khsac.in.ua':r'/article/download/[0-9]+/[0-9]+',
+'risetpress.com':r'/index[.]php/jemls/article/download/[0-9]+/[0-9]+',
+'lorojournals.com':r'/index[.]php/emsj/article/download/[0-9]+/[0-9]+',
+'journalpsa.com.pk':r'/index[.]php/JPSA/article/download/[0-9]+/[0-9]+',
+'iprjb.org':r'/journals/IJTS/article/download/[0-9]+/[0-9]+',
+
+'culturehealth.org':r'/hogokz_knigi/Arhiv_DOI/aids/aids[.][0-9]{4}[.][0-9]+[.]pdf',
+'elder.yandypress.com':r'/index[.]php/3006-9599/article/download/[0-9]+/[0-9]+',
+'innovacademia.uanl.mx':r'/index[.]php/revista/article/download/[0-9]+/[0-9]+',
+'internationalsped.com':r'/index[.]php/ijse/article/download/[0-9]+/[0-9]+',
+'is.ijs.si':r'/wp-content/uploads/[0-9]{4}/[0-9]{2}/IS[0-9]{4}_[a-z0-9_-]+[.]pdf',
+'izv-tn.tti.sfedu.ru':r'/index[.]php/izv_tn/article/download/[0-9]+/[0-9]+',
+'jmcd-uok.com':r'/index[.]php/jmcd/article/download/[0-9]+/[0-9]+',
+'joge.scholasticahq.com':r'/article/[0-9]+[.]pdf',
+'journalajess.com':r'/index[.]php/AJESS/article/download/[0-9]+/[0-9]+',
+'journalajrcos.com':r'/index[.]php/AJRCOS/article/download/[0-9]+/[0-9]+',
+'journals.e-palli.com':r'/home/index[.]php/jeteli/article/download/[0-9]+/[0-9]+',
+'journals.sapienzaeditorial.com':r'/index[.]php/SIJIS/article/download/[0-9]+/[0-9]+',
+'jpmi.org.pk':r'/index[.]php/jpmi/article/download/[0-9]+/[0-9]+',
+'jscda-journal.org':r'/index[.]php/jscda/article/download/[0-9]+/[0-9]+',
+'jstc.journals.ekb.eg':r'/article_[0-9]+_[0-9a-f]{32}[.]pdf',
+'jsurgmed.com':r'/article/download/[0-9]+/[0-9]+',
+'jurolsurgery.org':r'/pdf/[a-f0-9-]{36}/articles/jus[.]galenos[.][0-9.-]+/[0-9.-]+[.]pdf',
+'ojs.revistadcs.com':r'/index[.]php/revista/article/download/[0-9]+/[0-9]+',
+'philart.kaznu.kz':r'/index[.]php/1-FIL/article/download/[0-9]+/[0-9]+',
+'psy-journal.hse.ru':r'/data/[0-9]{4}/[0-9]{2}/[0-9]{2}/[0-9]+/[0-9_]+[.]pdf',
+'ramss.spcrd.org':r'/index[.]php/ramss/article/download/[0-9]+/[0-9]+',
+'revistaeduca.com.br':r'/index[.]php/EDUCA/article/download/[0-9]+/[0-9]+',
+'revistalatam.redilat.org':r'/index[.]php/lt/article/download/[0-9]+/[0-9]+',
+'rhetoric.bg':r'/wp-content/uploads/[0-9]{4}/[0-9]{2}/[a-z0-9_-]+[.]pdf',
+'www.dietfactor.com.pk':r'/index[.]php/df/article/download/[0-9]+/[0-9]+',
+
 'deepscipub.com':r'/ijars/article/download/[0-9]+/[0-9]+',
 'ojs.acad-pub.com':r'/index[.]php/CAI/article/download/[0-9]+/[0-9]+',
 'pdf.hanspub.org':r'/csa_[0-9]+[.]pdf',
@@ -250,9 +296,13 @@ def main(root):
                AND d.truth!='texto_recuperado_conferido'""").fetchall()
         for k,d,u,h,doc in rows:
             m=json.loads(doc)
-            if not m['doi'] or not accepts(u) or re.search(r'jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon',m['title'],re.I):continue
-            if db.execute("SELECT 1 FROM attempt WHERE doc=? AND (url=? OR (url LIKE ? AND code IN ('401','403')))",
-                          (d,u,'https://'+h+'/%')).fetchone():continue
+            if not m['doi'] or not accepts(u) or re.search(r'jailbreak|exploit|offensive|malware|phishing|biosecurity|pathogen|weapon|ballistic|intrusion',m['title'],re.I):continue
+            canonical_host=h.removeprefix('www.')
+            if db.execute("SELECT 1 FROM attempt WHERE doc=? AND (url=? OR ((url LIKE ? OR url LIKE ?) AND code IN ('401','403')))",
+                          (d,u,'https://'+canonical_host+'/%','https://www.'+canonical_host+'/%')).fetchone():continue
+            alias='www.'+canonical_host if h==canonical_host else canonical_host
+            if db.execute("SELECT 1 FROM host WHERE name=? AND next_at>CAST(strftime('%s','now') AS INTEGER) AND reason!='200'",
+                          (alias,)).fetchone():continue
             out[h]+=db.execute("""UPDATE route SET state='pendente',allowed=1,source=source||' / fonte pública oficial'
                                WHERE id=? AND state='outra_estrategia' AND id NOT IN (SELECT route FROM lease_live)""",(k,)).rowcount
     print(json.dumps(dict(promovidas=sum(out.values()),dominios=dict(out)),ensure_ascii=False))

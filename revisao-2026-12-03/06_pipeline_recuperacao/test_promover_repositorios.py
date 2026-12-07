@@ -59,3 +59,55 @@ class OpenRepositories(unittest.TestCase):
                 self.assertFalse(accepts(url+'?token=private'))
                 self.assertFalse(accepts(url+'#session'))
         self.assertFalse(accepts('https://ijere.iaescore.com/index.php/IJERE/article/view/34428'))
+    def test_additional_public_journal_exact_paths(self):
+        for url in (
+            'https://innovacademia.uanl.mx/index.php/revista/article/download/88/52',
+            'https://jstc.journals.ekb.eg/article_361557_1a62f0e4ff1b0bfbb6df0bc9936cb6e4.pdf',
+            'https://joge.scholasticahq.com/article/158617.pdf',
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(accepts(url))
+                self.assertFalse(accepts(url+'?session=private'))
+                self.assertFalse(accepts(url.replace('https:','http:')))
+        self.assertFalse(accepts('https://innovacademia.uanl.mx/index.php/revista/article/view/88'))
+    def test_no_inferred_download_or_query(self):
+        a='https://www.ijsrcseit.com/index.php/home/article/download/CSEIT2511420/CSEIT2511420'
+        self.assertTrue(accepts(a))
+        self.assertFalse(accepts(a.replace('/download/','/view/')))
+        self.assertFalse(accepts(a+'?token=123'))
+    def test_no_retry_on_denied_or_cooling_www_alias(self):
+        import contextlib
+        import io
+        import json
+        import sqlite3
+        import tempfile
+        import time
+        from pathlib import Path
+        from promover_repositorios_abertos import main
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'privado').mkdir()
+            db=sqlite3.connect(root/'privado'/'06_operacao.sqlite')
+            with db:
+                db.executescript("""
+                CREATE TABLE doc(id TEXT, truth TEXT, payload TEXT);
+                CREATE TABLE route(id TEXT, doc TEXT, url TEXT, host TEXT, state TEXT,kind TEXT,version TEXT,source TEXT,allowed INTEGER);
+                CREATE TABLE attempt(doc TEXT,url TEXT,code TEXT);
+                CREATE TABLE host(name TEXT,next_at REAL,reason TEXT);
+                CREATE TABLE lease_live(route TEXT);
+                """)
+                for i in (1,2,3):
+                    z=str(i)
+                    db.execute('INSERT INTO doc VALUES (?,?,?)',(z,'a recuperar',json.dumps(dict(doi='10.1234/p'+z,title='Artigo sobre governança'))))
+                    db.execute('INSERT INTO route VALUES (?,?,?,?,?,?,?,?,?)',(z,z,
+                       f'https://www.ijsrcseit.com/index.php/home/article/download/CSEIT0000{z}/CSEIT0000{z}',
+                       'www.ijsrcseit.com','outra_estrategia','pdf_oa_indicado','publishedVersion','catálogo',0))
+                db.execute('INSERT INTO attempt VALUES (?,?,?)',('1','https://ijsrcseit.com/home/article/view/1','403'))
+                db.execute('INSERT INTO host VALUES (?,?,?)',('ijsrcseit.com',time.time()+180,'503'))
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(root)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM route WHERE allowed=1").fetchone()[0],0)
+            with db:db.execute('DELETE FROM host')
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(root)
+            self.assertEqual(db.execute("SELECT id FROM route WHERE allowed=1 ORDER BY id").fetchall(),[('2',),('3',)])
