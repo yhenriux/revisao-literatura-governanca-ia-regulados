@@ -33,6 +33,9 @@ class OpenRepositories(unittest.TestCase):
         self.assertFalse(accepts('https://www.ijcai.org/proceedings/2026/0832.pdf?token=private'))
         self.assertTrue(accepts('https://hrcak.srce.hr/file/494749'))
         self.assertFalse(accepts('https://hrcak.srce.hr/article/494749'))
+        self.assertTrue(accepts('https://www.dora.lib4ri.ch/eawag/dload/eawag:36969/PDF/view'))
+        self.assertFalse(accepts('https://www.dora.lib4ri.ch/eawag/dload/eawag:36969/'))
+        self.assertTrue(accepts('https://www.ije.ir/article_191729_3a0f1516da6656a58467ab6a55fdcbb9.pdf'))
         for u in ['https://digibug.ugr.es.invalid/bitstream/10481/10000/1/version.pdf',
                   'https://digibug.ugr.es/bitstream/10481/10000/1/version.pdf?token=private',
                   'https://digibug.ugr.es/signin/version.pdf',

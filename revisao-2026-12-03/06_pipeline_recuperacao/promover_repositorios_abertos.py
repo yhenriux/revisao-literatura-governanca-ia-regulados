@@ -3,6 +3,28 @@ import argparse,collections,json,re,sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 REPOS={
+'abjournals.org':r'/bjcnit/wp-content/uploads/sites/[0-9]+/journal/published_paper/volume-[0-9]+/issue-[0-9]+/[a-z0-9_]+[.]pdf',
+'rjpn.org':r'/[a-z0-9]+/papers/[a-z0-9]+[.]pdf',
+'rjwave.org':r'/[a-z0-9]+/papers/[a-z0-9]+[.]pdf',
+'www.computersciencejournals.com':r'/ijcai/archives/[0-9]{4}/vol[0-9]+issue[0-9]+/Part[A-Z]/[0-9-]+[.]pdf',
+'www.dora.lib4ri.ch':r'/eawag/dload/eawag:[0-9]+/PDF/view',
+'www.espublisher.com':r'/uploads/article_pdf/es[0-9]+[.]pdf',
+'www.futureengineeringjournal.com':r'/uploads/archives/[0-9]{14}_FEI-[0-9.-]+[.]pdf',
+'www.humanresourcejournal.com':r'/archives/[0-9]{4}/vol[0-9]+issue[0-9]+/Part[A-Z]/[0-9-]+[.]pdf',
+'www.icmie.ro':r'/index[.]php/icmie/article/download/[0-9]+/[0-9]+',
+'www.ijaidr.com':r'/papers/[0-9]{4}/[0-9]+/[0-9]+[.]pdf',
+'www.ije.ir':r'/article_[0-9]+_[a-f0-9]{32}[.]pdf',
+'www.ijirmps.org':r'/papers/[0-9]{4}/[0-9]+/[0-9]+[.]pdf',
+'www.ijitee.org':r'/wp-content/uploads/papers/v[0-9]+i[0-9]+/[A-Z0-9]+[.]pdf',
+'www.ijml.org':r'/vol[0-9]+/[0-9]+-[A-Z0-9]+[.]pdf',
+'www.ijrai.org':r'/index[.]php/ijrai/article/download/[0-9]+/[0-9]+',
+'www.ijstjournal.com':r'/wp-content/uploads/journal/published_paper/volume-[0-9]+/issue-[0-9]+/IJST[0-9]+[.]pdf',
+'www.journal-uamd.org':r'/index[.]php/IJRD/article/download/[0-9]+/[0-9]+',
+'www.mentalhealthjournal.org':r'/articles/[a-z0-9-]+[.]pdf',
+'www.revistaft.com':r'/ft/article/download/[0-9]+/[0-9]+',
+'www.sciencepubco.com':r'/index[.]php/JACST/article/download/[0-9]+/[0-9]+',
+'www.themanagementjournal.com':r'/uploads/archives/[0-9]{14}_MOR-[0-9.-]+[.]pdf',
+
 'erepo.uef.fi':r'/bitstreams/[0-9a-f-]{36}/download',
 'hrcak.srce.hr':r'/file/[0-9]+',
 'www.ajol.info':r'/index[.]php/[a-z0-9]+/article/download/[0-9]+/[0-9]+',
