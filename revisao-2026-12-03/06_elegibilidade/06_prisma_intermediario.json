@@ -10,21 +10,21 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 1961,
-    "recuperados_conferidos": 1106,
-    "tentativas_pendentes_ou_sem_validacao": 855,
-    "documentos_ainda_sem_tentativa": 2649,
+    "documentos_com_tentativas_registradas": 1972,
+    "recuperados_conferidos": 1120,
+    "tentativas_pendentes_ou_sem_validacao": 852,
+    "documentos_ainda_sem_tentativa": 2638,
     "formatos_ou_versoes": {
       "xml": 473,
-      "pdf": 481,
-      "html": 5,
+      "pdf": 486,
+      "html": 14,
       "preprint": 146,
       "zip": 1
     },
     "respostas_por_tentativa": {
       "TimeoutError": 348,
       "URLError": 231,
-      "200": 2172,
+      "200": 2189,
       "403": 253,
       "301": 43,
       "400": 23,
@@ -94,10 +94,10 @@
       "candidatos_com_arquivo_identificado": 0
     },
     "descoberta_editor_DOI": {
-      "relatos_consultados": 1953,
-      "destinos_canonicos_localizados": 1828,
+      "relatos_consultados": 1980,
+      "destinos_canonicos_localizados": 1854,
       "respostas": {
-        "302": 1907,
+        "302": 1934,
         "URLError": 46
       },
       "nota": "O destino do DOI é apenas identificação da página canônica, não verificação de acesso integral."
@@ -122,19 +122,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-07T12:47:16.329168+00:00",
+    "auditado_utc": "2026-12-07T12:49:06.400333+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 3280,
-    "textos_hash_conferido": 1106,
+    "tentativas_verificadas": 3297,
+    "textos_hash_conferido": 1120,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 922,
-        "rota_oa_localizada_sem_recuperacao": 1338,
-        "tentativa_em_aberto": 770
+        "recuperado_conferido": 936,
+        "rota_oa_localizada_sem_recuperacao": 1327,
+        "tentativa_em_aberto": 767
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
