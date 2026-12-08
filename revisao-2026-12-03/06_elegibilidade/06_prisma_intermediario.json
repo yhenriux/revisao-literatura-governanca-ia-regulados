@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2010,
-    "recuperados_conferidos": 1240,
-    "tentativas_pendentes_ou_sem_validacao": 770,
-    "documentos_ainda_sem_tentativa": 2600,
+    "documentos_com_tentativas_registradas": 2009,
+    "recuperados_conferidos": 1241,
+    "tentativas_pendentes_ou_sem_validacao": 768,
+    "documentos_ainda_sem_tentativa": 2601,
     "formatos_ou_versoes": {
       "xml": 473,
-      "pdf": 606,
+      "pdf": 607,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -25,23 +25,23 @@
       "TimeoutError": 350,
       "URLError": 232,
       "200": 2324,
-      "403": 272,
+      "403": 270,
       "301": 47,
       "406": 5,
       "400": 24,
       "303": 18,
       "202": 30,
-      "404": 31,
-      "503": 58,
+      "404": 32,
+      "503": 57,
       "302": 84,
       "500": 8,
       "405": 1,
       "429": 2,
-      "502": 2,
       "307": 4,
       "418": 1,
       "410": 2,
-      "0": 3
+      "0": 2,
+      "502": 1
     },
     "descoberta_complementar_Dois_consultados": 1190,
     "descoberta_complementar_respostas": {
@@ -127,19 +127,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-08T13:47:54.992546+00:00",
+    "auditado_utc": "2026-12-08T14:18:04.936664+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 3498,
-    "textos_hash_conferido": 1240,
+    "tentativas_verificadas": 3494,
+    "textos_hash_conferido": 1241,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 1052,
-        "rota_oa_localizada_sem_recuperacao": 1289,
-        "tentativa_em_aberto": 689
+        "recuperado_conferido": 1053,
+        "rota_oa_localizada_sem_recuperacao": 1290,
+        "tentativa_em_aberto": 687
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
@@ -148,5 +148,14 @@
         "tentativa_em_aberto": 81
       }
     }
+  },
+  "continuidade_do_log_de_tentativas": {
+    "instante_da_retomada_utc": "2026-12-08T14:16:13Z",
+    "corte_anterior_git": "689c7bb4c92c4770eac2c9193eda0602e59dbbdd",
+    "tentativas_no_corte_anterior": 3498,
+    "recibos_verificados_neste_corte": 3494,
+    "somar_os_cortes": false,
+    "copias_revalidadas_apos_retomada": 3,
+    "observacao": "Ambiente retomou de checkpoint anterior. Recibos não preservados não foram retrodatados nem inferidos."
   }
 }
