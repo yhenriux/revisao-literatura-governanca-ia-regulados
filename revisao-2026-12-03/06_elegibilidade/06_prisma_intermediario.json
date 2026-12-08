@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2009,
-    "recuperados_conferidos": 1241,
-    "tentativas_pendentes_ou_sem_validacao": 768,
-    "documentos_ainda_sem_tentativa": 2601,
+    "documentos_com_tentativas_registradas": 2010,
+    "recuperados_conferidos": 1243,
+    "tentativas_pendentes_ou_sem_validacao": 767,
+    "documentos_ainda_sem_tentativa": 2600,
     "formatos_ou_versoes": {
       "xml": 473,
-      "pdf": 607,
+      "pdf": 609,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,15 +24,15 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 2324,
+      "200": 2329,
       "403": 270,
-      "301": 47,
+      "301": 48,
       "406": 5,
       "400": 24,
       "303": 18,
       "202": 30,
       "404": 32,
-      "503": 57,
+      "503": 58,
       "302": 84,
       "500": 8,
       "405": 1,
@@ -127,19 +127,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-08T14:18:04.936664+00:00",
+    "auditado_utc": "2026-12-08T14:46:53.554179+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 3494,
-    "textos_hash_conferido": 1241,
+    "tentativas_verificadas": 3501,
+    "textos_hash_conferido": 1243,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1193,
-        "recuperado_conferido": 1053,
-        "rota_oa_localizada_sem_recuperacao": 1290,
-        "tentativa_em_aberto": 687
+        "recuperado_conferido": 1055,
+        "rota_oa_localizada_sem_recuperacao": 1289,
+        "tentativa_em_aberto": 686
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 65,
@@ -153,7 +153,8 @@
     "instante_da_retomada_utc": "2026-12-08T14:16:13Z",
     "corte_anterior_git": "689c7bb4c92c4770eac2c9193eda0602e59dbbdd",
     "tentativas_no_corte_anterior": 3498,
-    "recibos_verificados_neste_corte": 3494,
+    "primeiro_corte_pos_retomada_git": "ab660dc5930acca62c20a7ead7b81f0ac6aa834d",
+    "recibos_no_primeiro_corte_pos_retomada": 3494,
     "somar_os_cortes": false,
     "copias_revalidadas_apos_retomada": 3,
     "observacao": "Ambiente retomou de checkpoint anterior. Recibos não preservados não foram retrodatados nem inferidos."
