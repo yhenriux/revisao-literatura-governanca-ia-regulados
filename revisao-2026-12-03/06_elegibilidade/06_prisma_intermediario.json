@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2266,
-    "recuperados_conferidos": 1466,
-    "tentativas_pendentes_ou_sem_validacao": 800,
-    "documentos_ainda_sem_tentativa": 2344,
+    "documentos_com_tentativas_registradas": 2267,
+    "recuperados_conferidos": 1469,
+    "tentativas_pendentes_ou_sem_validacao": 798,
+    "documentos_ainda_sem_tentativa": 2343,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 821,
+      "pdf": 824,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,19 +24,19 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 2807,
-      "403": 318,
+      "200": 2822,
+      "403": 331,
       "301": 68,
       "406": 6,
       "202": 40,
       "400": 24,
       "303": 18,
       "404": 46,
-      "503": 71,
+      "503": 74,
       "302": 103,
       "500": 8,
       "405": 1,
-      "429": 2,
+      "429": 3,
       "307": 6,
       "418": 2,
       "410": 2,
@@ -129,19 +129,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-09T12:19:22.213883+00:00",
+    "auditado_utc": "2026-12-09T12:46:44.838212+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4112,
-    "textos_hash_conferido": 1466,
+    "tentativas_verificadas": 4144,
+    "textos_hash_conferido": 1469,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1185,
-        "recuperado_conferido": 1266,
-        "rota_oa_localizada_sem_recuperacao": 1065,
-        "tentativa_em_aberto": 707
+        "recuperado_conferido": 1269,
+        "rota_oa_localizada_sem_recuperacao": 1064,
+        "tentativa_em_aberto": 705
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 61,
