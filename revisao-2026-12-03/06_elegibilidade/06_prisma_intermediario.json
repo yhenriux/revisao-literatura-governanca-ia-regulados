@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2317,
-    "recuperados_conferidos": 1512,
+    "documentos_com_tentativas_registradas": 2322,
+    "recuperados_conferidos": 1517,
     "tentativas_pendentes_ou_sem_validacao": 805,
-    "documentos_ainda_sem_tentativa": 2293,
+    "documentos_ainda_sem_tentativa": 2288,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 867,
+      "pdf": 872,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,15 +24,15 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 2940,
-      "403": 375,
+      "200": 2953,
+      "403": 376,
       "301": 69,
       "406": 6,
-      "202": 42,
+      "202": 43,
       "400": 26,
       "303": 18,
       "404": 49,
-      "503": 79,
+      "503": 81,
       "302": 107,
       "500": 8,
       "429": 6,
@@ -43,7 +43,7 @@
       "307": 6,
       "410": 2,
       "timeout": 2,
-      "502": 1,
+      "502": 2,
       "308": 2
     },
     "descoberta_complementar_Dois_consultados": 1190,
@@ -130,18 +130,18 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-09T15:51:58.511757+00:00",
+    "auditado_utc": "2026-12-09T16:17:01.221616+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4332,
-    "textos_hash_conferido": 1512,
+    "tentativas_verificadas": 4350,
+    "textos_hash_conferido": 1517,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1185,
-        "recuperado_conferido": 1303,
-        "rota_oa_localizada_sem_recuperacao": 1023,
+        "recuperado_conferido": 1308,
+        "rota_oa_localizada_sem_recuperacao": 1018,
         "tentativa_em_aberto": 712
       },
       "potencialmente_elegivel": {
