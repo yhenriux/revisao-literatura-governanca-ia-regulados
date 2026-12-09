@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2176,
-    "recuperados_conferidos": 1350,
-    "tentativas_pendentes_ou_sem_validacao": 826,
-    "documentos_ainda_sem_tentativa": 2434,
+    "documentos_com_tentativas_registradas": 2182,
+    "recuperados_conferidos": 1355,
+    "tentativas_pendentes_ou_sem_validacao": 827,
+    "documentos_ainda_sem_tentativa": 2428,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 705,
+      "pdf": 710,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,15 +24,15 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 2603,
-      "403": 303,
+      "200": 2610,
+      "403": 304,
       "301": 62,
       "406": 5,
       "202": 40,
       "400": 24,
       "303": 18,
       "404": 41,
-      "503": 67,
+      "503": 68,
       "302": 97,
       "500": 8,
       "405": 1,
@@ -129,19 +129,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-09T06:18:55.927798+00:00",
+    "auditado_utc": "2026-12-09T06:47:07.536006+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 3871,
-    "textos_hash_conferido": 1350,
+    "tentativas_verificadas": 3880,
+    "textos_hash_conferido": 1355,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1185,
-        "recuperado_conferido": 1154,
-        "rota_oa_localizada_sem_recuperacao": 1154,
-        "tentativa_em_aberto": 730
+        "recuperado_conferido": 1159,
+        "rota_oa_localizada_sem_recuperacao": 1148,
+        "tentativa_em_aberto": 731
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 61,
