@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2549,
-    "recuperados_conferidos": 1612,
-    "tentativas_pendentes_ou_sem_validacao": 937,
-    "documentos_ainda_sem_tentativa": 2061,
+    "documentos_com_tentativas_registradas": 2551,
+    "recuperados_conferidos": 1613,
+    "tentativas_pendentes_ou_sem_validacao": 938,
+    "documentos_ainda_sem_tentativa": 2059,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 967,
+      "pdf": 968,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,7 +24,7 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3132,
+      "200": 3134,
       "403": 437,
       "301": 69,
       "418": 8,
@@ -45,7 +45,7 @@
       "307": 6,
       "410": 2,
       "timeout": 2,
-      "502": 4,
+      "502": 5,
       "401": 1,
       "308": 2
     },
@@ -133,19 +133,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-10T20:16:42.301403+00:00",
+    "auditado_utc": "2026-12-10T20:46:25.663129+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4645,
-    "textos_hash_conferido": 1612,
+    "tentativas_verificadas": 4648,
+    "textos_hash_conferido": 1613,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 1022,
-        "recuperado_conferido": 1402,
+        "fila_sem_rota_oa_confirmada": 1020,
+        "recuperado_conferido": 1403,
         "rota_oa_localizada_sem_recuperacao": 988,
-        "tentativa_em_aberto": 811
+        "tentativa_em_aberto": 812
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
