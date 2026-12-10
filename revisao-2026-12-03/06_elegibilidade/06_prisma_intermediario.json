@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2504,
-    "recuperados_conferidos": 1590,
-    "tentativas_pendentes_ou_sem_validacao": 914,
-    "documentos_ainda_sem_tentativa": 2106,
+    "documentos_com_tentativas_registradas": 2510,
+    "recuperados_conferidos": 1594,
+    "tentativas_pendentes_ou_sem_validacao": 916,
+    "documentos_ainda_sem_tentativa": 2100,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 945,
+      "pdf": 949,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,7 +24,7 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 3102,
+      "200": 3107,
       "403": 431,
       "301": 69,
       "418": 8,
@@ -33,7 +33,7 @@
       "400": 28,
       "303": 18,
       "404": 52,
-      "503": 91,
+      "503": 92,
       "302": 115,
       "500": 9,
       "429": 8,
@@ -132,19 +132,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-10T13:47:23.907358+00:00",
+    "auditado_utc": "2026-12-10T14:17:08.945285+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4596,
-    "textos_hash_conferido": 1590,
+    "tentativas_verificadas": 4602,
+    "textos_hash_conferido": 1594,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 1063,
-        "recuperado_conferido": 1380,
+        "fila_sem_rota_oa_confirmada": 1057,
+        "recuperado_conferido": 1384,
         "rota_oa_localizada_sem_recuperacao": 992,
-        "tentativa_em_aberto": 788
+        "tentativa_em_aberto": 790
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
