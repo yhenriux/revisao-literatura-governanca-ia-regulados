@@ -11,12 +11,12 @@
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
     "documentos_com_tentativas_registradas": 2541,
-    "recuperados_conferidos": 1609,
-    "tentativas_pendentes_ou_sem_validacao": 932,
+    "recuperados_conferidos": 1610,
+    "tentativas_pendentes_ou_sem_validacao": 931,
     "documentos_ainda_sem_tentativa": 2069,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 964,
+      "pdf": 965,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,8 +24,8 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 3129,
-      "403": 436,
+      "200": 3130,
+      "403": 435,
       "301": 69,
       "418": 8,
       "406": 6,
@@ -133,19 +133,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-10T19:15:40.662242+00:00",
+    "auditado_utc": "2026-12-10T19:47:02.766913+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
     "tentativas_verificadas": 4636,
-    "textos_hash_conferido": 1609,
+    "textos_hash_conferido": 1610,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1026,
-        "recuperado_conferido": 1399,
+        "recuperado_conferido": 1400,
         "rota_oa_localizada_sem_recuperacao": 992,
-        "tentativa_em_aberto": 806
+        "tentativa_em_aberto": 805
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -214,6 +214,14 @@
       "recibos_disponiveis": 4636,
       "somar_os_cortes": false,
       "observacao": "Os quatro eventos de restauração local não contam como novas consultas HTTP. A reposição da quinta cópia confirmou o SHA-256. Nenhuma decisão de elegibilidade."
+    },
+    "retomada_2026_12_10_1945": {
+      "corte_revalidado_utc": "2026-12-10T19:46:56.445791+00:00",
+      "copias_restauradas_localmente": 4,
+      "copias_repostas_por_fonte_publica": 2,
+      "novas_copias": 1,
+      "recibos_disponiveis": 4636,
+      "somar_os_cortes": false
     }
   }
 }
