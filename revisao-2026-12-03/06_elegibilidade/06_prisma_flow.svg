@@ -2,8 +2,8 @@
 <rect x="24" y="46" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="72" font-family="sans-serif" font-size="15">7.437 ocorrências (7.209 bases, 228 citações) → 5.301 relatos canônicos</text>
 <rect x="24" y="96" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="122" font-family="sans-serif" font-size="15">335 exclusões de triagem aprovadas em bloco; 356 em reserva/retriagem</text>
 <rect x="24" y="146" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="172" font-family="sans-serif" font-size="15">4.610 relatos na fila inicial de recuperação</text>
-<rect x="24" y="196" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="222" font-family="sans-serif" font-size="15">2527 com tentativa registrada; 1600 textos obtidos e conferidos</text>
-<rect x="24" y="246" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="272" font-family="sans-serif" font-size="15">927 tentativas sem obtenção validada, ainda em aberto</text>
-<rect x="24" y="296" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="322" font-family="sans-serif" font-size="15">2.083 sem tentativa registrada nesta etapa</text>
+<rect x="24" y="196" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="222" font-family="sans-serif" font-size="15">2534 com tentativa registrada; 1603 textos obtidos e conferidos</text>
+<rect x="24" y="246" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="272" font-family="sans-serif" font-size="15">931 tentativas sem obtenção validada, ainda em aberto</text>
+<rect x="24" y="296" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="322" font-family="sans-serif" font-size="15">2.076 sem tentativa registrada nesta etapa</text>
 <rect x="24" y="346" width="792" height="41" rx="6" fill="white" stroke="#94a3b8"/><text x="38" y="372" font-family="sans-serif" font-size="15">Elegibilidade e corpus ainda não adjudicados</text>
 </svg>
