@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2377,
-    "recuperados_conferidos": 1533,
-    "tentativas_pendentes_ou_sem_validacao": 844,
-    "documentos_ainda_sem_tentativa": 2233,
+    "documentos_com_tentativas_registradas": 2384,
+    "recuperados_conferidos": 1534,
+    "tentativas_pendentes_ou_sem_validacao": 850,
+    "documentos_ainda_sem_tentativa": 2226,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 888,
+      "pdf": 889,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,10 +24,10 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 3013,
-      "403": 400,
+      "200": 3019,
+      "403": 405,
       "301": 69,
-      "418": 7,
+      "418": 9,
       "406": 6,
       "202": 46,
       "400": 27,
@@ -132,13 +132,13 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-09T23:16:56.215591+00:00",
+    "auditado_utc": "2026-12-10T00:46:14.372138+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4454,
-    "textos_hash_conferido": 1533,
+    "tentativas_verificadas": 4467,
+    "textos_hash_conferido": 1534,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1178,
@@ -147,10 +147,10 @@
         "tentativa_em_aberto": 724
       },
       "potencialmente_elegivel": {
-        "fila_sem_rota_oa_confirmada": 36,
-        "recuperado_conferido": 209,
+        "fila_sem_rota_oa_confirmada": 29,
+        "recuperado_conferido": 210,
         "rota_oa_localizada_sem_recuperacao": 22,
-        "tentativa_em_aberto": 120
+        "tentativa_em_aberto": 126
       }
     }
   },
