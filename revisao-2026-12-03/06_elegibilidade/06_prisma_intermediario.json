@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2442,
-    "recuperados_conferidos": 1552,
-    "tentativas_pendentes_ou_sem_validacao": 890,
-    "documentos_ainda_sem_tentativa": 2168,
+    "documentos_com_tentativas_registradas": 2447,
+    "recuperados_conferidos": 1553,
+    "tentativas_pendentes_ou_sem_validacao": 894,
+    "documentos_ainda_sem_tentativa": 2163,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 907,
+      "pdf": 908,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,8 +24,8 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 232,
-      "200": 3054,
-      "403": 424,
+      "200": 3059,
+      "403": 426,
       "301": 69,
       "418": 8,
       "406": 6,
@@ -40,7 +40,7 @@
       "0": 7,
       "405": 2,
       "504": 1,
-      "203": 1,
+      "203": 3,
       "307": 6,
       "410": 2,
       "timeout": 2,
@@ -132,19 +132,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-10T08:48:23.704982+00:00",
+    "auditado_utc": "2026-12-10T09:18:36.312760+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4529,
-    "textos_hash_conferido": 1552,
+    "tentativas_verificadas": 4538,
+    "textos_hash_conferido": 1553,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 1122,
-        "recuperado_conferido": 1342,
-        "rota_oa_localizada_sem_recuperacao": 995,
-        "tentativa_em_aberto": 764
+        "fila_sem_rota_oa_confirmada": 1119,
+        "recuperado_conferido": 1343,
+        "rota_oa_localizada_sem_recuperacao": 993,
+        "tentativa_em_aberto": 768
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
