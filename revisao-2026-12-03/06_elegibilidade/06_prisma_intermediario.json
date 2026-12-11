@@ -10,10 +10,10 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2580,
+    "documentos_com_tentativas_registradas": 2582,
     "recuperados_conferidos": 1686,
-    "tentativas_pendentes_ou_sem_validacao": 894,
-    "documentos_ainda_sem_tentativa": 2030,
+    "tentativas_pendentes_ou_sem_validacao": 896,
+    "documentos_ainda_sem_tentativa": 2028,
     "formatos_ou_versoes": {
       "xml": 484,
       "pdf": 1041,
@@ -24,8 +24,8 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3162,
-      "403": 454,
+      "200": 3163,
+      "403": 452,
       "301": 69,
       "418": 8,
       "406": 6,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T12:47:10.464913+00:00",
+    "auditado_utc": "2026-12-11T13:16:59.396395+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4759,
+    "tentativas_verificadas": 4758,
     "textos_hash_conferido": 1686,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 994,
+        "fila_sem_rota_oa_confirmada": 992,
         "recuperado_conferido": 1471,
         "rota_oa_localizada_sem_recuperacao": 985,
-        "tentativa_em_aberto": 773
+        "tentativa_em_aberto": 775
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -259,6 +259,19 @@
       "recibos_disponiveis": 4686,
       "somar_os_cortes": false,
       "observacao": "Dez PDFs repostos sem rede e três PDFs já em quarentena conferidos contra fichas oficiais. Uma rota Zenodo voltou a receber redirecionamento sem texto validável; pausa aplicada somente ao domínio."
+    },
+    "retomada_2026_12_11_1315": {
+      "corte_anterior_utc": "2026-12-11T12:47:04.676275+00:00",
+      "corte_anterior_git": "e915d8cf9206811dc6b56700f81dbb940119e31e",
+      "recibos_no_corte_anterior": 4759,
+      "corte_local_retomado_utc": "2026-12-11T12:18:08.092593+00:00",
+      "recibos_antes": 4754,
+      "corte_revalidado_utc": "2026-12-11T13:16:53.413698+00:00",
+      "recibos_disponiveis": 4758,
+      "copias_repostas_por_fonte_publica": 1,
+      "novas_copias": 0,
+      "somar_os_cortes": false,
+      "observacao": "Uma cópia reposta com SHA-256 idêntico. Recibos originais ausentes não foram reconstruídos e os cortes não são aditivos."
     }
   }
 }

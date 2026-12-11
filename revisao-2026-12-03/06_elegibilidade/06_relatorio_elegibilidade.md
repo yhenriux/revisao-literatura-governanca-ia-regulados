@@ -6,10 +6,10 @@ A fila foi aberta com 4.610 relatos da triagem de títulos e resumos: 387 potenc
 |---|---:|
 | Relatos na fila inicial | 4.610 |
 | Relatos com ao menos uma rota OA indicada pelo catálogo | 3.347 |
-| Documentos com tentativa de obtenção acumulada | 2580 |
+| Documentos com tentativa de obtenção acumulada | 2582 |
 | Textos obtidos com identidade, versão e condições de acesso registradas | 1686 |
-| Relatos com tentativa, ainda sem cópia validada | 894 |
-| Documentos ainda sem tentativa de obtenção | 2.030 |
+| Relatos com tentativa, ainda sem cópia validada | 896 |
+| Documentos ainda sem tentativa de obtenção | 2.028 |
 | Inclusões confirmadas | 0 |
 
 As rodadas de recuperação combinaram [Europe PMC](https://europepmc.org/RestfulWebService), [serviços para desenvolvedores do PMC](https://pmc.ncbi.nlm.nih.gov/tools/developers/) e PDFs públicos, preprints com DOI próprio e páginas editoriais abertas indicadas pelos catálogos arquivados. Consultas complementares por DOI no OpenAlex agregam apenas links quando o título também coincide. Formatos/versões conferidos nesta fase: {'xml': 484, 'pdf': 1041, 'html': 14, 'preprint': 146, 'zip': 1}. Preprint recuperado nunca equivale a versão publicada ou a inclusão. Para preprints cuja licença de redistribuição não está demonstrada, uma cópia somente para o acervo de trabalho pode ser preservada quando a versão e a identidade bibliográfica são confirmadas na [API de metadados do arXiv](https://info.arxiv.org/help/api/index.html), o PDF é oferecido publicamente pelo próprio repositório e contém o texto integral. Essas cópias não entram automaticamente no depósito público. Os JATS foram confirmados por DOI, título, autoria, ano, corpo e licença declarada; a versão editorial permanece indicada como pendente quando a fonte não a demonstra. Para PDFs: cabeçalho válido, extração de texto, título, autoria, ano, DOI ou identificador de preprint correspondente, indicador de versão e condição de acesso registrada. Licença de redistribuição exige verificação adicional no documento ou na fonte que controla os direitos. Indícios de correção ou retratação são sinalizados para confirmação no editor, não causam exclusão automática. A análise de elegibilidade fica em pausa, por orientação do pesquisador, até ampliar a recuperação. Uma falha de rota não equivale a texto definitivamente indisponível. Não houve uso de credenciais institucionais, compra ou contorno de acesso. Uma rota marcada como aberta é pista de recuperação, não confirmação de disponibilidade, licença ou versão. Respostas sem validação ficam em aberto. O arquivo de contagens separa os 387 relatos prioritários dos incertos e registra a última conferência de integridade.
@@ -43,3 +43,5 @@ Em 11 de dezembro às 01h15 UTC, o ambiente retomou o corte local de 00h17 UTC, 
 Às 01h45 UTC de 11 de dezembro, a retomada voltou novamente ao corte local de 00h17 UTC. Oito cópias foram restauradas com SHA-256 idêntico ao do [corte de 01h16 UTC](https://github.com/yhenriux/revisao-literatura-governanca-ia-regulados/commit/a2406e59bdbeebbc91d69be5cfe399283818c05a), e outras duas foram verificadas pela primeira vez. As dez verificações usaram arquivos locais, sem novas consultas HTTP. Os 4.682 recibos auditados não se somam a cortes anteriores.
 
 Em 11/12. às 02h15 UTC. o computador voltou ao mesmo ponto de controle anterior. Dez cópias foram restauradas com SHA-256 idêntico e três novos textos foram confirmados a partir de PDFs já recebidos. confrontados com as fichas oficiais. Essas verificações não são novos downloads. O corte auditado contém 4.686 recibos; não some os cortes.
+
+Em 11/12 às 13h15 UTC, o ambiente voltou ao corte das 12h18 UTC (4.754 recibos), anterior ao corte das 12h47 UTC (4.759 recibos). Uma cópia foi recuperada novamente da mesma fonte pública e conferida pelo SHA-256 idêntico, sem aumento líquido da cobertura. Os recibos ausentes não foram retrodatados ou reconstruídos. Os totais de cortes não são aditivos.
