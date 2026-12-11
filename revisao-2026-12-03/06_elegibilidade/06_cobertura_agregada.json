@@ -2,9 +2,9 @@
   "fila": 4610,
   "situacao": {
     "descoberta_de_rota_pendente": 1036,
-    "texto_recuperado_conferido": 1676,
-    "ha_indicio_catalogado_nao_testado": 1662,
-    "sem_nova_rota_catalogada_auditoria_pendente": 157,
+    "texto_recuperado_conferido": 1680,
+    "ha_indicio_catalogado_nao_testado": 1659,
+    "sem_nova_rota_catalogada_auditoria_pendente": 156,
     "leitura_integral_publica_sem_copia": 79
   },
   "escopo": "Contagem de URLs catalogadas, não de cópias acessíveis. Não implica esgotamento ou exclusão."
