@@ -11,12 +11,12 @@
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
     "documentos_com_tentativas_registradas": 2560,
-    "recuperados_conferidos": 1637,
-    "tentativas_pendentes_ou_sem_validacao": 923,
+    "recuperados_conferidos": 1640,
+    "tentativas_pendentes_ou_sem_validacao": 920,
     "documentos_ainda_sem_tentativa": 2050,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 992,
+      "pdf": 995,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -40,9 +40,9 @@
       "0": 7,
       "405": 2,
       "504": 1,
-      "revalidacao_local_sem_http": 16,
+      "revalidacao_local_sem_http": 14,
       "203": 3,
-      "restauracao_local_sem_http": 4,
+      "restauracao_local_sem_http": 9,
       "307": 6,
       "410": 2,
       "timeout": 2,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T00:47:24.997133+00:00",
+    "auditado_utc": "2026-12-11T01:16:48.592871+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4677,
-    "textos_hash_conferido": 1637,
+    "tentativas_verificadas": 4680,
+    "textos_hash_conferido": 1640,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1012,
-        "recuperado_conferido": 1424,
+        "recuperado_conferido": 1427,
         "rota_oa_localizada_sem_recuperacao": 987,
-        "tentativa_em_aberto": 800
+        "tentativa_em_aberto": 797
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -223,6 +223,18 @@
       "novas_copias": 1,
       "recibos_disponiveis": 4636,
       "somar_os_cortes": false
+    },
+    "retomada_2026_12_11_0115": {
+      "corte_revalidado_utc": "2026-12-11T01:16:42.624089+00:00",
+      "corte_anterior_git": "a9d16f5eb1fb31d4bd3ef7237bd4d51dc7c78b2e",
+      "corte_local_retomado_utc": "2026-12-11T00:17:41.817389+00:00",
+      "copias_antes": 1632,
+      "recibos_antes": 4672,
+      "copias_restauradas_sha256_identico": 5,
+      "novas_copias_confirmadas": 3,
+      "recibos_disponiveis": 4680,
+      "somar_os_cortes": false,
+      "observacao": "As oito verificações usaram bytes locais de requisições anteriores. Não houve novo HTTP nem recontagem das cinco cópias restauradas; os recibos foram emitidos no horário da revalidação."
     }
   }
 }
