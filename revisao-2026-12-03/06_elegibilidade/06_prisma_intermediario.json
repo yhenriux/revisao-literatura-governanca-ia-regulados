@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2599,
-    "recuperados_conferidos": 1687,
-    "tentativas_pendentes_ou_sem_validacao": 912,
-    "documentos_ainda_sem_tentativa": 2011,
+    "documentos_com_tentativas_registradas": 2598,
+    "recuperados_conferidos": 1688,
+    "tentativas_pendentes_ou_sem_validacao": 910,
+    "documentos_ainda_sem_tentativa": 2012,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 1042,
+      "pdf": 1043,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -30,7 +30,7 @@
       "418": 9,
       "406": 6,
       "202": 48,
-      "400": 31,
+      "400": 30,
       "303": 18,
       "404": 53,
       "503": 94,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T21:48:12.081308+00:00",
+    "auditado_utc": "2026-12-11T22:20:10.157886+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4784,
-    "textos_hash_conferido": 1687,
+    "tentativas_verificadas": 4783,
+    "textos_hash_conferido": 1688,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 976,
-        "recuperado_conferido": 1472,
+        "fila_sem_rota_oa_confirmada": 977,
+        "recuperado_conferido": 1473,
         "rota_oa_localizada_sem_recuperacao": 984,
-        "tentativa_em_aberto": 791
+        "tentativa_em_aberto": 789
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -345,6 +345,18 @@
       "novas_copias": 0,
       "somar_os_cortes": false,
       "observacao": "Cópia reposta com hash idêntico. Três novas tentativas documentadas sem cópia verificável. Recibos originais ausentes não foram reconstruídos."
+    },
+    "retomada_2026_12_11_2215": {
+      "corte_anterior_git": "720929891ff235ad7b59a8fb9de87723705f757a",
+      "recibos_no_corte_anterior": 4784,
+      "corte_local_retomado_utc": "2026-12-11T18:48:25.606119+00:00",
+      "recibos_antes": 4780,
+      "corte_revalidado_utc": "2026-12-11T22:20:10.157886+00:00",
+      "recibos_disponiveis": 4783,
+      "copias_repostas_por_fonte_publica": 1,
+      "novas_copias": 1,
+      "somar_os_cortes": false,
+      "observacao": "Cópia reposta com hash idêntico e uma nova cópia editorial validada a partir de publicação pública da coautora autorizada pela editora. Recibos originais ausentes não reconstruídos."
     }
   }
 }
