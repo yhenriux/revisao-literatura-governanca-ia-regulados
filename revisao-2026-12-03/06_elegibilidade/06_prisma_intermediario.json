@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2560,
-    "recuperados_conferidos": 1642,
-    "tentativas_pendentes_ou_sem_validacao": 918,
-    "documentos_ainda_sem_tentativa": 2050,
+    "documentos_com_tentativas_registradas": 2561,
+    "recuperados_conferidos": 1645,
+    "tentativas_pendentes_ou_sem_validacao": 916,
+    "documentos_ainda_sem_tentativa": 2049,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 997,
+      "pdf": 1000,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -34,15 +34,15 @@
       "303": 18,
       "404": 53,
       "503": 94,
-      "302": 118,
+      "302": 119,
       "500": 10,
       "429": 8,
       "0": 7,
       "405": 2,
       "504": 1,
-      "revalidacao_local_sem_http": 13,
+      "revalidacao_local_sem_http": 14,
       "203": 3,
-      "restauracao_local_sem_http": 12,
+      "restauracao_local_sem_http": 14,
       "307": 6,
       "410": 2,
       "timeout": 2,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T01:47:07.004295+00:00",
+    "auditado_utc": "2026-12-11T02:17:18.681770+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4682,
-    "textos_hash_conferido": 1642,
+    "tentativas_verificadas": 4686,
+    "textos_hash_conferido": 1645,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 1012,
-        "recuperado_conferido": 1429,
-        "rota_oa_localizada_sem_recuperacao": 987,
-        "tentativa_em_aberto": 795
+        "recuperado_conferido": 1432,
+        "rota_oa_localizada_sem_recuperacao": 986,
+        "tentativa_em_aberto": 793
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -247,6 +247,18 @@
       "recibos_disponiveis": 4682,
       "somar_os_cortes": false,
       "observacao": "Verificações locais sem novo HTTP; reposições não são novos relatos verificados."
+    },
+    "retomada_2026_12_11_0215": {
+      "corte_revalidado_utc": "2026-12-11T02:17:12.833252+00:00",
+      "corte_anterior_git": "361da0e550ef82caa143830f33572e074fc89eb1",
+      "corte_local_retomado_utc": "2026-12-11T00:17:41.817389+00:00",
+      "copias_antes": 1632,
+      "recibos_antes": 4672,
+      "copias_restauradas_sha256_identico": 10,
+      "novas_copias_confirmadas": 3,
+      "recibos_disponiveis": 4686,
+      "somar_os_cortes": false,
+      "observacao": "Dez PDFs repostos sem rede e três PDFs já em quarentena conferidos contra fichas oficiais. Uma rota Zenodo voltou a receber redirecionamento sem texto validável; pausa aplicada somente ao domínio."
     }
   }
 }
