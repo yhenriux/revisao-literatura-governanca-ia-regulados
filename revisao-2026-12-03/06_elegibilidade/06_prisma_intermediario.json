@@ -10,10 +10,10 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2597,
+    "documentos_com_tentativas_registradas": 2599,
     "recuperados_conferidos": 1687,
-    "tentativas_pendentes_ou_sem_validacao": 910,
-    "documentos_ainda_sem_tentativa": 2013,
+    "tentativas_pendentes_ou_sem_validacao": 912,
+    "documentos_ainda_sem_tentativa": 2011,
     "formatos_ou_versoes": {
       "xml": 484,
       "pdf": 1042,
@@ -25,7 +25,7 @@
       "TimeoutError": 350,
       "URLError": 233,
       "200": 3170,
-      "403": 463,
+      "403": 464,
       "301": 69,
       "418": 9,
       "406": 6,
@@ -34,7 +34,7 @@
       "303": 18,
       "404": 53,
       "503": 94,
-      "302": 121,
+      "302": 122,
       "500": 10,
       "429": 8,
       "0": 7,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T19:48:12.721760+00:00",
+    "auditado_utc": "2026-12-11T20:17:28.178966+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4781,
+    "tentativas_verificadas": 4783,
     "textos_hash_conferido": 1687,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 978,
+        "fila_sem_rota_oa_confirmada": 977,
         "recuperado_conferido": 1472,
-        "rota_oa_localizada_sem_recuperacao": 984,
-        "tentativa_em_aberto": 789
+        "rota_oa_localizada_sem_recuperacao": 983,
+        "tentativa_em_aberto": 791
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -309,6 +309,18 @@
       "novas_copias": 0,
       "somar_os_cortes": false,
       "observacao": "Após retrocesso do ambiente, a cópia foi reposta a partir da fonte editorial pública com mesmo SHA-256. O corte anterior permanece consultável e não foram reconstruídos recibos ausentes."
+    },
+    "retomada_2026_12_11_2015": {
+      "corte_anterior_git": "5913e5c649399f4eb8cbe5adb45c3b238e85bb7c",
+      "recibos_no_corte_anterior": 4781,
+      "corte_local_retomado_utc": "2026-12-11T18:48:25.606119+00:00",
+      "recibos_antes": 4780,
+      "corte_revalidado_utc": "2026-12-11T20:17:28.178966+00:00",
+      "recibos_disponiveis": 4783,
+      "copias_repostas_por_fonte_publica": 1,
+      "novas_copias": 0,
+      "somar_os_cortes": false,
+      "observacao": "O ambiente retomou de um corte anterior. Cópia restabelecida com SHA-256 idêntico ao anterior. Zenodo redirecionou sem fornecer texto verificável após o fim da espera. Recibos ausentes não foram reconstruídos."
     }
   }
 }
