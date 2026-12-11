@@ -25,7 +25,7 @@
       "TimeoutError": 350,
       "URLError": 233,
       "200": 3170,
-      "403": 464,
+      "403": 465,
       "301": 69,
       "418": 9,
       "406": 6,
@@ -34,7 +34,7 @@
       "303": 18,
       "404": 53,
       "503": 94,
-      "302": 122,
+      "302": 121,
       "500": 10,
       "429": 8,
       "0": 7,
@@ -134,7 +134,7 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T20:17:28.178966+00:00",
+    "auditado_utc": "2026-12-11T21:16:31.271225+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
@@ -143,9 +143,9 @@
     "textos_hash_conferido": 1687,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 977,
+        "fila_sem_rota_oa_confirmada": 976,
         "recuperado_conferido": 1472,
-        "rota_oa_localizada_sem_recuperacao": 983,
+        "rota_oa_localizada_sem_recuperacao": 984,
         "tentativa_em_aberto": 791
       },
       "potencialmente_elegivel": {
@@ -321,6 +321,18 @@
       "novas_copias": 0,
       "somar_os_cortes": false,
       "observacao": "O ambiente retomou de um corte anterior. Cópia restabelecida com SHA-256 idêntico ao anterior. Zenodo redirecionou sem fornecer texto verificável após o fim da espera. Recibos ausentes não foram reconstruídos."
+    },
+    "retomada_2026_12_11_2115": {
+      "corte_anterior_git": "fe2c478ab19059a07b15380c208d6b4220575fa0",
+      "recibos_no_corte_anterior": 4783,
+      "corte_local_retomado_utc": "2026-12-11T18:48:25.606119+00:00",
+      "recibos_antes": 4780,
+      "corte_revalidado_utc": "2026-12-11T21:16:31.271225+00:00",
+      "recibos_disponiveis": 4783,
+      "copias_repostas_por_fonte_publica": 1,
+      "novas_copias": 0,
+      "somar_os_cortes": false,
+      "observacao": "Cópia reposta com o mesmo SHA-256. Duas consultas editoriais novas retornaram HTTP 403. A mesma contagem de recibos do corte público anterior não significa recibos idênticos; os originais ausentes não foram reconstruídos."
     }
   }
 }

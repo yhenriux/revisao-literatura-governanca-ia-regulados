@@ -53,3 +53,5 @@ Em 11/12 às 14h16 UTC, o ambiente voltou novamente ao ponto das 12h18 UTC. A me
 - 11/12, corte revalidado às 19h48 UTC: o ambiente retomou os 4.780 recibos de 18h48, ante 4.782 no corte público anterior. A nova consulta à fonte editorial repôs a mesma cópia, com SHA-256 idêntico e sem recontagem. O corte atual tem 4.781 recibos; os ausentes não foram inferidos.
 
 - 11/12. retomada das 20h15 UTC: uma cópia foi reposta com o mesmo SHA-256. sem aumento de cobertura. Uma nova tentativa no Zenodo. após a espera. redirecionou sem texto verificável. O corte revalidado contém 4.783 recibos. Recibos originais ausentes não foram reconstruídos; não some os cortes.
+
+- 11/12, retomada da janela das 21h15 UTC: o ambiente retomou os 4.780 recibos de 18h48. Uma cópia foi reposta com o mesmo SHA-256 e duas rotas editoriais retornaram HTTP 403. O corte seguinte tem 4.783 recibos, mas não é idêntico ao corte público anterior: os recibos originais ausentes não foram recriados. A cobertura não aumentou e os cortes não são aditivos.
