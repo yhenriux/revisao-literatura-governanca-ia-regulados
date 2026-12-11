@@ -24,8 +24,8 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3161,
-      "403": 453,
+      "200": 3162,
+      "403": 451,
       "301": 69,
       "418": 8,
       "406": 6,
@@ -34,11 +34,12 @@
       "303": 18,
       "404": 53,
       "503": 94,
-      "302": 120,
+      "302": 121,
       "500": 10,
       "429": 8,
       "0": 7,
       "revalidacao_local_sem_http": 48,
+      "401": 2,
       "restauracao_local_sem_http": 18,
       "405": 2,
       "504": 1,
@@ -47,7 +48,6 @@
       "410": 2,
       "timeout": 2,
       "502": 5,
-      "401": 1,
       "308": 2
     },
     "descoberta_complementar_Dois_consultados": 1190,
@@ -134,18 +134,18 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T13:48:07.086110+00:00",
+    "auditado_utc": "2026-12-11T14:18:33.813642+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4757,
+    "tentativas_verificadas": 4758,
     "textos_hash_conferido": 1686,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 993,
+        "fila_sem_rota_oa_confirmada": 994,
         "recuperado_conferido": 1471,
-        "rota_oa_localizada_sem_recuperacao": 985,
+        "rota_oa_localizada_sem_recuperacao": 984,
         "tentativa_em_aberto": 774
       },
       "potencialmente_elegivel": {
@@ -285,6 +285,18 @@
       "novas_copias": 0,
       "somar_os_cortes": false,
       "observacao": "Nova reposição do mesmo relato, com SHA-256 idêntico. Sem inferência de recibos ausentes."
+    },
+    "retomada_2026_12_11_1415": {
+      "corte_anterior_git": "5491afbd52bb40dffa71869b0d2e9ff4736a6a8d",
+      "recibos_no_corte_anterior": 4757,
+      "corte_local_retomado_utc": "2026-12-11T12:18:08.092593+00:00",
+      "recibos_antes": 4754,
+      "corte_revalidado_utc": "2026-12-11T14:18:27.815117+00:00",
+      "recibos_disponiveis": 4758,
+      "copias_repostas_por_fonte_publica": 1,
+      "novas_copias": 0,
+      "somar_os_cortes": false,
+      "observacao": "Cópia reposta com SHA-256 idêntico. A nova consulta ao Zenodo foi feita após o fim do intervalo de espera; novo redirecionamento sem texto verificado. Os recibos ausentes não foram inferidos."
     }
   }
 }

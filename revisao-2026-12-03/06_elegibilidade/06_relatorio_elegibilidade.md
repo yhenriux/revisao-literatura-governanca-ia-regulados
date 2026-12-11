@@ -47,3 +47,5 @@ Em 11/12. às 02h15 UTC. o computador voltou ao mesmo ponto de controle anterior
 Em 11/12 às 13h15 UTC, o ambiente voltou ao corte das 12h18 UTC (4.754 recibos), anterior ao corte das 12h47 UTC (4.759 recibos). Uma cópia foi recuperada novamente da mesma fonte pública e conferida pelo SHA-256 idêntico, sem aumento líquido da cobertura. Os recibos ausentes não foram retrodatados ou reconstruídos. Os totais de cortes não são aditivos.
 
 Em 11/12 às 13h45 UTC houve novo retorno ao corte das 12h18 UTC. A mesma cópia foi reposta e validada, sem aumentar a cobertura. O corte publicado às 13h16 UTC preserva a contagem anteriormente auditada. As contagens atuais consideram somente os recibos disponíveis, sem retrodatação nem soma entre cortes.
+
+Em 11/12 às 14h16 UTC, o ambiente voltou novamente ao ponto das 12h18 UTC. A mesma cópia foi reposta sem aumento líquido. O Zenodo foi consultado após o fim da espera anterior e voltou a redirecionar sem oferecer conteúdo verificável, iniciando nova espera só para essa fonte.
