@@ -10,10 +10,10 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2598,
+    "documentos_com_tentativas_registradas": 2597,
     "recuperados_conferidos": 1687,
-    "tentativas_pendentes_ou_sem_validacao": 911,
-    "documentos_ainda_sem_tentativa": 2012,
+    "tentativas_pendentes_ou_sem_validacao": 910,
+    "documentos_ainda_sem_tentativa": 2013,
     "formatos_ou_versoes": {
       "xml": 484,
       "pdf": 1042,
@@ -24,7 +24,7 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3171,
+      "200": 3170,
       "403": 463,
       "301": 69,
       "418": 9,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T19:20:33.307600+00:00",
+    "auditado_utc": "2026-12-11T19:48:12.721760+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4782,
+    "tentativas_verificadas": 4781,
     "textos_hash_conferido": 1687,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 977,
+        "fila_sem_rota_oa_confirmada": 978,
         "recuperado_conferido": 1472,
         "rota_oa_localizada_sem_recuperacao": 984,
-        "tentativa_em_aberto": 790
+        "tentativa_em_aberto": 789
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -297,6 +297,18 @@
       "novas_copias": 0,
       "somar_os_cortes": false,
       "observacao": "Cópia reposta com SHA-256 idêntico. A nova consulta ao Zenodo foi feita após o fim do intervalo de espera; novo redirecionamento sem texto verificado. Os recibos ausentes não foram inferidos."
+    },
+    "retomada_2026_12_11_1945": {
+      "corte_anterior_git": "6a73ffb4f8290740769f5eeaf49b42b20d9cfd97",
+      "recibos_no_corte_anterior": 4782,
+      "corte_local_retomado_utc": "2026-12-11T18:48:25.606119+00:00",
+      "recibos_antes": 4780,
+      "corte_revalidado_utc": "2026-12-11T19:48:06.562504+00:00",
+      "recibos_disponiveis": 4781,
+      "copias_repostas_por_fonte_publica": 1,
+      "novas_copias": 0,
+      "somar_os_cortes": false,
+      "observacao": "Após retrocesso do ambiente, a cópia foi reposta a partir da fonte editorial pública com mesmo SHA-256. O corte anterior permanece consultável e não foram reconstruídos recibos ausentes."
     }
   }
 }
