@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2601,
-    "recuperados_conferidos": 1689,
-    "tentativas_pendentes_ou_sem_validacao": 912,
-    "documentos_ainda_sem_tentativa": 2009,
+    "documentos_com_tentativas_registradas": 2600,
+    "recuperados_conferidos": 1690,
+    "tentativas_pendentes_ou_sem_validacao": 910,
+    "documentos_ainda_sem_tentativa": 2010,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 1044,
+      "pdf": 1045,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,15 +24,15 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3172,
-      "403": 466,
+      "200": 3173,
+      "403": 463,
       "301": 69,
       "418": 9,
       "406": 6,
       "202": 48,
       "400": 30,
       "303": 18,
-      "404": 53,
+      "404": 55,
       "503": 94,
       "302": 121,
       "500": 10,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-11T23:49:13.480741+00:00",
+    "auditado_utc": "2026-12-12T00:17:55.811274+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
     "tentativas_verificadas": 4786,
-    "textos_hash_conferido": 1689,
+    "textos_hash_conferido": 1690,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 974,
-        "recuperado_conferido": 1474,
+        "fila_sem_rota_oa_confirmada": 975,
+        "recuperado_conferido": 1475,
         "rota_oa_localizada_sem_recuperacao": 984,
-        "tentativa_em_aberto": 791
+        "tentativa_em_aberto": 789
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -363,6 +363,15 @@
       "recibos_no_corte_local_retomado": 4780,
       "corte_publico_anterior_git": "5a1b1f4697e76ed71d61b33bb3b248968e6665f4",
       "reposicoes_mesmo_sha256": 2,
+      "novas_copias_confirmadas": 1,
+      "recibos_no_corte_auditado": 4786,
+      "cortes_aditivos": false
+    },
+    "retomada_2026_12_12_0015": {
+      "corte_publico_anterior_git": "459177dc74df67841d2366e1c4cedc61129d7ddd",
+      "corte_local_retomado_utc": "2026-12-11T18:48:25.606119+00:00",
+      "recibos_no_corte_local_retomado": 4780,
+      "reposicoes_mesmo_sha256": 3,
       "novas_copias_confirmadas": 1,
       "recibos_no_corte_auditado": 4786,
       "cortes_aditivos": false
