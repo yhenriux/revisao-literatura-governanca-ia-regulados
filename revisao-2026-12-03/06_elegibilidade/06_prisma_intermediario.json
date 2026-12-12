@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2674,
-    "recuperados_conferidos": 1719,
+    "documentos_com_tentativas_registradas": 2677,
+    "recuperados_conferidos": 1722,
     "tentativas_pendentes_ou_sem_validacao": 955,
-    "documentos_ainda_sem_tentativa": 1936,
+    "documentos_ainda_sem_tentativa": 1933,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 1074,
+      "pdf": 1077,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,7 +24,7 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3224,
+      "200": 3227,
       "403": 488,
       "301": 69,
       "418": 11,
@@ -134,18 +134,18 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-12T22:49:12.451913+00:00",
+    "auditado_utc": "2026-12-12T23:20:33.927207+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4869,
-    "textos_hash_conferido": 1719,
+    "tentativas_verificadas": 4872,
+    "textos_hash_conferido": 1722,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 915,
-        "recuperado_conferido": 1504,
-        "rota_oa_localizada_sem_recuperacao": 970,
+        "recuperado_conferido": 1507,
+        "rota_oa_localizada_sem_recuperacao": 967,
         "tentativa_em_aberto": 834
       },
       "potencialmente_elegivel": {
@@ -502,6 +502,15 @@
       "recibos_no_corte_local_retomado": 4854,
       "recibos_no_corte_auditado": 4869,
       "copias_restauradas_sem_recontagem": 12,
+      "novas_copias_confirmadas": 3,
+      "cortes_aditivos": false
+    },
+    "retomada_2026_12_12_2315": {
+      "corte_publico_anterior_git": "303e7035d6778417fc69032905b61ae9d6f8a1ad",
+      "recibos_no_corte_anterior_publicado": 4869,
+      "recibos_no_corte_local_retomado": 4854,
+      "recibos_no_corte_auditado": 4872,
+      "copias_restauradas_sem_recontagem": 15,
       "novas_copias_confirmadas": 3,
       "cortes_aditivos": false
     }
