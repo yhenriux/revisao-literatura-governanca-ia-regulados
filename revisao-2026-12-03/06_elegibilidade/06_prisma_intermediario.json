@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2663,
-    "recuperados_conferidos": 1704,
-    "tentativas_pendentes_ou_sem_validacao": 959,
-    "documentos_ainda_sem_tentativa": 1947,
+    "documentos_com_tentativas_registradas": 2669,
+    "recuperados_conferidos": 1707,
+    "tentativas_pendentes_ou_sem_validacao": 962,
+    "documentos_ainda_sem_tentativa": 1941,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 1059,
+      "pdf": 1062,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,17 +24,17 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3209,
-      "403": 488,
+      "200": 3212,
+      "403": 489,
       "301": 69,
-      "418": 11,
+      "418": 12,
       "406": 6,
       "202": 50,
       "400": 30,
       "303": 18,
       "404": 53,
       "503": 95,
-      "302": 125,
+      "302": 126,
       "500": 10,
       "429": 8,
       "0": 7,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-12T18:47:21.664752+00:00",
+    "auditado_utc": "2026-12-12T20:16:13.855694+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4854,
-    "textos_hash_conferido": 1704,
+    "tentativas_verificadas": 4860,
+    "textos_hash_conferido": 1707,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 915,
-        "recuperado_conferido": 1489,
-        "rota_oa_localizada_sem_recuperacao": 981,
-        "tentativa_em_aberto": 838
+        "fila_sem_rota_oa_confirmada": 912,
+        "recuperado_conferido": 1492,
+        "rota_oa_localizada_sem_recuperacao": 978,
+        "tentativa_em_aberto": 841
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -451,6 +451,14 @@
       "novas_copias_confirmadas": 1,
       "recibos_no_corte_auditado": 4823,
       "cortes_aditivos": false
+    },
+    "retomada_2026_12_12_2015": {
+      "corte_publico_anterior_git": "e0db4a5f48c818cb33c69042cc6666a986f69770",
+      "corte_local_retomado_utc": "2026-12-12T18:48:08.513637+00:00",
+      "recibos_no_corte_local_retomado": 4854,
+      "novas_copias_confirmadas": 3,
+      "cortes_aditivos": false,
+      "observacao": "Retomadas intermediárias preservaram a cobertura, mas seus recibos de tentativas sem texto não integraram o ponto restaurado. Recibos históricos ausentes não foram reconstruídos."
     }
   }
 }
