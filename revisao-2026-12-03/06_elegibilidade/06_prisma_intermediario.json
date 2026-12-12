@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2634,
-    "recuperados_conferidos": 1700,
+    "documentos_com_tentativas_registradas": 2635,
+    "recuperados_conferidos": 1701,
     "tentativas_pendentes_ou_sem_validacao": 934,
-    "documentos_ainda_sem_tentativa": 1976,
+    "documentos_ainda_sem_tentativa": 1975,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 1055,
+      "pdf": 1056,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,7 +24,7 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3196,
+      "200": 3197,
       "403": 473,
       "301": 69,
       "418": 9,
@@ -134,17 +134,17 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-12T09:45:07.847831+00:00",
+    "auditado_utc": "2026-12-12T10:17:08.769815+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4822,
-    "textos_hash_conferido": 1700,
+    "tentativas_verificadas": 4823,
+    "textos_hash_conferido": 1701,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 943,
-        "recuperado_conferido": 1485,
+        "fila_sem_rota_oa_confirmada": 942,
+        "recuperado_conferido": 1486,
         "rota_oa_localizada_sem_recuperacao": 982,
         "tentativa_em_aberto": 813
       },
@@ -444,6 +444,12 @@
       "corte_publico_anterior_git": "ef41841d5da8e6a1eec3408efb1139f7131f51b4",
       "novas_copias_confirmadas": 1,
       "recibos_no_corte_auditado": 4822,
+      "cortes_aditivos": false
+    },
+    "retomada_2026_12_12_1015": {
+      "corte_publico_anterior_git": "b3a249067d49271d1d5cd2632adfe9b8c0e64ffe",
+      "novas_copias_confirmadas": 1,
+      "recibos_no_corte_auditado": 4823,
       "cortes_aditivos": false
     }
   }
