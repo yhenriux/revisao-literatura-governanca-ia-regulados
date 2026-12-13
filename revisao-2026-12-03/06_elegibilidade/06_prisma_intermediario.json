@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2684,
-    "recuperados_conferidos": 1732,
-    "tentativas_pendentes_ou_sem_validacao": 952,
-    "documentos_ainda_sem_tentativa": 1926,
+    "documentos_com_tentativas_registradas": 2686,
+    "recuperados_conferidos": 1733,
+    "tentativas_pendentes_ou_sem_validacao": 953,
+    "documentos_ainda_sem_tentativa": 1924,
     "formatos_ou_versoes": {
       "xml": 484,
-      "pdf": 1087,
+      "pdf": 1088,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -24,8 +24,8 @@
     "respostas_por_tentativa": {
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3240,
-      "403": 495,
+      "200": 3241,
+      "403": 497,
       "301": 69,
       "418": 12,
       "406": 6,
@@ -134,19 +134,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-13T04:16:55.899636+00:00",
+    "auditado_utc": "2026-12-13T04:45:53.388223+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4898,
-    "textos_hash_conferido": 1732,
+    "tentativas_verificadas": 4901,
+    "textos_hash_conferido": 1733,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 915,
-        "recuperado_conferido": 1516,
-        "rota_oa_localizada_sem_recuperacao": 960,
-        "tentativa_em_aberto": 832
+        "fila_sem_rota_oa_confirmada": 914,
+        "recuperado_conferido": 1517,
+        "rota_oa_localizada_sem_recuperacao": 959,
+        "tentativa_em_aberto": 833
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 29,
@@ -610,6 +610,16 @@
       "recibos_no_corte_auditado": 4898,
       "copias_restauradas_sem_recontagem": 0,
       "novas_copias_confirmadas": 0,
+      "novas_tentativas_sem_validacao": 2,
+      "cortes_aditivos": false
+    },
+    "retomada_2026_12_13_0445": {
+      "corte_publico_anterior_git": "983b4efa6822db29f645ce5720f464563d068967",
+      "recibos_no_corte_anterior_publicado": 4898,
+      "recibos_no_corte_local_retomado": 4898,
+      "recibos_no_corte_auditado": 4901,
+      "copias_restauradas_sem_recontagem": 0,
+      "novas_copias_confirmadas": 1,
       "novas_tentativas_sem_validacao": 2,
       "cortes_aditivos": false
     }
