@@ -1,8 +1,8 @@
 {
   "fila": 4610,
   "situacao": {
-    "sem_nova_rota_catalogada_auditoria_pendente": 233,
-    "texto_recuperado_conferido": 1764,
+    "sem_nova_rota_catalogada_auditoria_pendente": 232,
+    "texto_recuperado_conferido": 1765,
     "descoberta_de_rota_pendente": 936,
     "ha_indicio_catalogado_nao_testado": 1596,
     "leitura_integral_publica_sem_copia": 81
