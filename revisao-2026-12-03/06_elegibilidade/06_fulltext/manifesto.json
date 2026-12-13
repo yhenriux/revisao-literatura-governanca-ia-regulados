@@ -1,6 +1,6 @@
 {
-  "publicados": 402,
-  "mantidos_no_acervo_de_trabalho": 1723,
+  "publicados": 403,
+  "mantidos_no_acervo_de_trabalho": 1724,
   "sem_deposito_publico": 1321,
   "pacotes": [
     {
@@ -800,6 +800,12 @@
       "quantidade": 1,
       "bytes": 227336,
       "sha256": "60965083a0672cd0445cc0d96cc4aeeeeee727009b31bf80718ab296db2669dd"
+    },
+    {
+      "pacote": "textos-licenciados-44ecc3114c18.zip",
+      "quantidade": 1,
+      "bytes": 2217267,
+      "sha256": "0de275ea574aa18be53965e357dea1ce9fd4f3bf6a24b9c24628b7579268e288"
     }
   ]
 }
