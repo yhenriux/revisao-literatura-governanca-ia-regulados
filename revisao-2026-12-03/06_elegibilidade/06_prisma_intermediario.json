@@ -25,14 +25,14 @@
       "TimeoutError": 350,
       "URLError": 233,
       "200": 3240,
-      "403": 494,
+      "403": 495,
       "301": 69,
       "418": 12,
       "406": 6,
       "202": 50,
       "400": 30,
       "303": 18,
-      "404": 53,
+      "404": 54,
       "503": 97,
       "302": 126,
       "500": 10,
@@ -134,12 +134,12 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-13T03:46:54.182937+00:00",
+    "auditado_utc": "2026-12-13T04:16:55.899636+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4896,
+    "tentativas_verificadas": 4898,
     "textos_hash_conferido": 1732,
     "situacao_por_grupo": {
       "incerto": {
@@ -598,6 +598,16 @@
       "recibos_no_corte_anterior_publicado": 4894,
       "recibos_no_corte_local_retomado": 4894,
       "recibos_no_corte_auditado": 4896,
+      "copias_restauradas_sem_recontagem": 0,
+      "novas_copias_confirmadas": 0,
+      "novas_tentativas_sem_validacao": 2,
+      "cortes_aditivos": false
+    },
+    "retomada_2026_12_13_0415": {
+      "corte_publico_anterior_git": "32e6649a795d7cc32de52319bea89824bd875c79",
+      "recibos_no_corte_anterior_publicado": 4896,
+      "recibos_no_corte_local_retomado": 4896,
+      "recibos_no_corte_auditado": 4898,
       "copias_restauradas_sem_recontagem": 0,
       "novas_copias_confirmadas": 0,
       "novas_tentativas_sem_validacao": 2,
