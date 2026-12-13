@@ -117,3 +117,5 @@ No corte auditado de 2026-12-13T02:18:33.765992+00:00, a retomada preservou os 4
 No corte auditado de 2026-12-13T02:49:12.439389+00:00, os 4.890 recibos anteriores foram preservados. Foram adicionados três recibos: uma cópia integral verificada e duas tentativas sem texto confirmado. Total: 4.893 recibos, 1.731 cópias e 81 leituras integrais sem cópia. Os cortes não são aditivos. A recuperação não implica inclusão.
 
 No corte auditado de 2026-12-13T03:17:01.037742+00:00, os 4.893 recibos anteriores foram preservados. Foi confirmada uma nova cópia integral, mantida no acervo de trabalho sem depósito público por falta de licença de redistribuição demonstrada. Total: 4.894 recibos, 1.732 cópias e 81 leituras integrais sem cópia. Os cortes não são aditivos. A recuperação não implica inclusão.
+
+No corte auditado de 2026-12-13T03:46:48.411614+00:00, os 4.894 recibos anteriores foram preservados. Duas rotas adicionais não forneceram texto: uma exigia autodeclaração profissional e a outra indicava embargo. Total: 4.896 recibos. Mantiveram-se 1.732 cópias e 81 leituras sem cópia. Restrições de uma rota não encerram a busca nem implicam exclusão.
