@@ -225,3 +225,5 @@ No corte auditado de 2026-12-14T04:16:02.291988+00:00, foram retidos 4.984 dos 4
 **14/12/2026, 06h17 UTC:** a retomada preservou 4.984 recibos e restaurou seis originais pelo SHA-256 anterior. Uma nova cópia editorial em CC BY 4.0 foi conferida e depositada sem alteração, com crédito e licença. O corte contém 1.794 cópias, 93 leituras sem cópia e 4.991 recibos, sem decisão de elegibilidade.
 
 **14/12/2026, 06h45 UTC:** a retomada preservou 4.984 recibos e restaurou sete originais com SHA-256 idêntico. Uma nova cópia editorial, em CC BY 4.0, foi conferida no PMC e depositada sem alterações. O corte contém 1.795 cópias, 93 leituras sem cópia e 4.992 recibos, sem decisão de elegibilidade.
+
+**14/12/2026, 07h16 UTC:** a retomada preservou 4.984 recibos e restaurou sete originais pelo SHA-256 anterior. Um PDF privado não foi restaurado após redirecionamento para autenticação, mas o texto segue disponível no HTML público do editor. Um novo PDF em CC BY 4.0 foi conferido no PMC e depositado sem alterações. O corte contém 1.795 cópias, 94 leituras sem cópia e 4.993 recibos, sem decisão de elegibilidade.
