@@ -269,3 +269,5 @@ Em 14/12, às 16:47 UTC, foram preservados 4.984 recibos e revalidadas nove cóp
 No corte de 14/12 às 17h16 UTC, a retomada preservou 4.984 recibos e revalidou nove cópias por SHA-256, totalizando 4.993 recibos de arquivo. Um recibo histórico do Zenodo permanece apenas na base operacional. Foram conferidos mais cinco textos integrais em HTML público, sem novos depósitos nem decisões de elegibilidade.
 
 Em 14/12, no corte de 18:16 UTC, a auditoria manteve 4.993 recibos de arquivo após a restauração de nove cópias conferidas por SHA-256. Duas novas leituras integrais públicas foram conferidas em páginas editoriais, sem cópia em PDF validada. O acesso integral confirmado passou a 1.962 documentos, sem decisão de elegibilidade ou novo depósito de arquivo.
+
+Em 14/12 às 18h47 UTC, 4.984 recibos da base foram preservados e nove cópias foram restauradas por SHA-256, totalizando 4.993 recibos auditáveis. Dois textos integrais adicionais foram verificados em páginas editoriais abertas, sem cópia validada, depósito ou decisão de elegibilidade.
