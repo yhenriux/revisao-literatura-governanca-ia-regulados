@@ -265,3 +265,5 @@ Em 14/12, às 15:46 UTC, a retomada preservou 4.984 recibos e revalidou oito có
 Em 14/12, às 16:17 UTC, o corte reconciliou 4.984 recibos preservados, oito cópias originais revalidadas por SHA-256 e uma nova cópia verificada, totalizando 4.993 recibos auditáveis por arquivo. A nova cópia tem licença CC BY-NC-ND 4.0 e permaneceu no acervo de trabalho. Três outros documentos foram localizados em HTML editorial aberto. O registro anterior do Zenodo permanece na base operacional, fora da contagem por arquivo. Nenhuma decisão de elegibilidade.
 
 Em 14/12, às 16:47 UTC, foram preservados 4.984 recibos e revalidadas nove cópias por SHA-256. O conjunto auditável contém 4.993 recibos. Quatro acessos integrais foram acrescentados ao total, por HTML editorial. A pausa do Zenodo foi mantida, sem nova decisão de elegibilidade.
+
+No corte de 14/12 às 17h16 UTC, a retomada preservou 4.984 recibos e revalidou nove cópias por SHA-256, totalizando 4.993 recibos de arquivo. Um recibo histórico do Zenodo permanece apenas na base operacional. Foram conferidos mais cinco textos integrais em HTML público, sem novos depósitos nem decisões de elegibilidade.
