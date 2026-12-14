@@ -253,3 +253,5 @@ Em 14/12 às 12:45 UTC, foram preservados 4.984 recibos e restauradas oito cópi
 Em 14/12, no corte das 13:18 UTC, foram preservados 4.984 recibos da base retomada e revalidadas por SHA-256 oito cópias já conhecidas, totalizando 4.992 recibos. Foram confirmados seis acessos integrais adicionais em HTML editorial público, sem cópia nem decisão de elegibilidade. A janela de espera da fonte temporariamente indisponível foi respeitada.
 
 Em 14/12, às 13:46 UTC, o ambiente foi retomado com 4.984 recibos preservados. Oito cópias conhecidas foram revalidadas por SHA-256, totalizando 4.992 recibos no corte. Foram confirmados seis novos acessos integrais em HTML aberto, sem novo depósito nem decisão de elegibilidade.
+
+Em 14/12, às 14:16 UTC, oito cópias já conhecidas foram revalidadas por SHA-256 após a retomada, com 4.984 recibos preservados e 4.992 reconciliados no corte. Seis acessos integrais foram adicionados em HTML aberto. Não houve depósito novo nem decisão de elegibilidade.
