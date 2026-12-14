@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2720,
-    "recuperados_conferidos": 1797,
-    "tentativas_pendentes_ou_sem_validacao": 923,
-    "documentos_ainda_sem_tentativa": 1890,
+    "documentos_com_tentativas_registradas": 2721,
+    "recuperados_conferidos": 1799,
+    "tentativas_pendentes_ou_sem_validacao": 922,
+    "documentos_ainda_sem_tentativa": 1889,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1147,
+      "pdf": 1149,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -25,7 +25,7 @@
       "202": 51,
       "TimeoutError": 350,
       "URLError": 233,
-      "200": 3318,
+      "200": 3320,
       "403": 500,
       "301": 69,
       "418": 12,
@@ -135,19 +135,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-14T19:47:09.791859+00:00",
+    "auditado_utc": "2026-12-14T20:47:43.740360+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 4994,
-    "textos_hash_conferido": 1797,
+    "tentativas_verificadas": 4996,
+    "textos_hash_conferido": 1799,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 914,
-        "recuperado_conferido": 1579,
-        "rota_oa_localizada_sem_recuperacao": 927,
-        "tentativa_em_aberto": 803
+        "recuperado_conferido": 1581,
+        "rota_oa_localizada_sem_recuperacao": 926,
+        "tentativa_em_aberto": 802
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 27,
@@ -1431,6 +1431,18 @@
       "registros_restaurados_apenas_na_base_operacional": 1,
       "recibos_corte_atual": 4994,
       "copias_corte_atual": 1797,
+      "leituras_sem_copia": 168
+    },
+    "retomada_2026_12_14_2045": {
+      "recibos_corte_anterior": 4994,
+      "recibos_retidos_apos_retomada": 4984,
+      "copias_restauradas_por_sha256": 10,
+      "copias_novas_conferidas": 2,
+      "novas_tentativas_sem_validacao": 0,
+      "recibos_negativos_anteriores_nao_restaurados": 0,
+      "registros_restaurados_apenas_na_base_operacional": 1,
+      "recibos_corte_atual": 4996,
+      "copias_corte_atual": 1799,
       "leituras_sem_copia": 168
     }
   }
