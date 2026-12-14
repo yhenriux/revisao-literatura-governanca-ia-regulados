@@ -237,3 +237,5 @@ No corte auditado de 2026-12-14T04:16:02.291988+00:00, foram retidos 4.984 dos 4
 Em 14/12 às 09:15 UTC, após nova retomada do ambiente, 4.984 recibos permaneceram na base. Oito cópias foram restauradas com conferência por SHA-256 e uma nova tentativa não validou um texto. Quatro recibos negativos do corte anterior não estavam disponíveis na retomada e não foram recriados. O corte atual totaliza 4.993 recibos, 1.795 cópias e 100 leituras integrais públicas sem cópia.
 
 Em 14/12 às 09:47 UTC, após nova retomada, foram preservados 4.984 recibos e restauradas oito cópias por SHA-256. Um recibo negativo do corte anterior não estava disponível localmente e não foi recriado; não houve nova tentativa pela fila durante este corte. O total auditado é de 4.992 recibos, 1.795 cópias e 102 leituras integrais públicas sem cópia.
+
+Em 14/12 às 10:17 UTC, foram preservados 4.984 recibos e restauradas oito cópias por SHA-256, sem perda adicional de recibos negativos em relação ao corte anterior. O total auditado é de 4.992 recibos, 1.795 cópias e 104 leituras integrais públicas sem cópia.
