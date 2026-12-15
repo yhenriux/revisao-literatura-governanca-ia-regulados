@@ -1,0 +1,118 @@
+{
+  "status": "Arquivos depositados e conferidos; consolidação do índice e das contagens aguarda restauração integral do corte anterior.",
+  "pacotes": [
+    {
+      "pacote": "textos-licenciados-42f2012ff6d9.zip",
+      "quantidade": 3,
+      "bytes": 5840958,
+      "sha256": "937f3932ea4a7618f8d1037b56375efe51522bbfe5f8ccf3bf9be9832ca7a51b"
+    },
+    {
+      "pacote": "textos-licenciados-82ba02420de9.zip",
+      "quantidade": 4,
+      "bytes": 5655019,
+      "sha256": "659d44d66c3d07f323dc9c164aefb60aaa37bf0f26533c244d46e373f3248ee7"
+    }
+  ],
+  "atribuicoes": [
+    {
+      "pacote": "textos-licenciados-42f2012ff6d9.zip",
+      "arquivo": "3a175f9004bd0a3e45ef.pdf",
+      "titulo": "Assessing Interaction Quality in Human–AI Dialogue: An Integrative Review and Multi-Layer Framework for Conversational Agents",
+      "autores": "Luca Marconi; Luca Longo; Federico Cabitza",
+      "ano": "2026",
+      "doi": "10.3390/make8020028",
+      "fonte": "https://mdpi-res.com/d_attachment/make/make-08-00028/article_deploy/make-08-00028.pdf",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2026 pelos autores. Publicado pela MDPI.",
+      "versao": "Versão editorial MDPI (revisão integrativa)",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "6a440b1e2d5a2592adc90c15f47b391ee6773ddb7b76bdcce7df9e409469b37a"
+    },
+    {
+      "pacote": "textos-licenciados-42f2012ff6d9.zip",
+      "arquivo": "5b4518f94f7de9246e2c.pdf",
+      "titulo": "Keeping the Human in the Loop: Failure Points of Generative AI in Small-Business Accounting and Tax Compliance",
+      "autores": "Edson Teles Victor",
+      "ano": "2026",
+      "doi": "10.37497/opsbrazil.51",
+      "fonte": "https://cienciaabertabrasil.emnuvens.com.br/revista/preprint/download/51/62",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2026 Open Science Brazil. Licença declarada em https://cienciaabertabrasil.emnuvens.com.br/revista/preprint/view/51",
+      "versao": "Preprint Open Science Brazil; não presumir revisão por pares",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "d6f6faae2d65a2cb4e6f8fe6e990105fb9a4f74704ea91529f41aab4bd0ba970"
+    },
+    {
+      "pacote": "textos-licenciados-42f2012ff6d9.zip",
+      "arquivo": "a1e894135cd049202606.pdf",
+      "titulo": "Can an AI Chatbot Reliably Assess the Reporting Quality of Health-Related Qualitative Research? A Pilot Study",
+      "autores": "Shan Jin; Abhinand Thaivalappil; Ian Young; Melissa MacKay",
+      "ano": "2026",
+      "doi": "10.3390/knowledge6030024",
+      "fonte": "https://mdpi-res.com/d_attachment/knowledge/knowledge-06-00024/article_deploy/knowledge-06-00024.pdf",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2026 pelos autores. Publicado pela MDPI.",
+      "versao": "Versão editorial MDPI (estudo piloto)",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "a77a9a4db2d6e921029555103c0b0fcd56ec59f373d9d7bfbf491159ba5b4699"
+    },
+    {
+      "pacote": "textos-licenciados-82ba02420de9.zip",
+      "arquivo": "3a1c64fcf7d77b1262fa.pdf",
+      "titulo": "Conversational Artificial Intelligence in Pediatric Occupational Therapy: A Comprehensive Narrative Review of Emerging Applications, Transferable Evidence, and Future Directions",
+      "autores": "Pantelis Pergantis; Nikolaos Bardis; Charalabos Skianis; Athanasios Drigas",
+      "ano": "2026",
+      "doi": "10.3390/ime5030093",
+      "fonte": "https://mdpi-res.com/d_attachment/ime/ime-05-00093/article_deploy/ime-05-00093.pdf",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2026 pelos autores. Publicado pela MDPI.",
+      "versao": "Versão editorial MDPI (revisão narrativa)",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "3f9e9ce0b18d87ddb6af37362377361deca11775540bc257ec96c324dc5b8fdb"
+    },
+    {
+      "pacote": "textos-licenciados-82ba02420de9.zip",
+      "arquivo": "5b26ddef497ce7a6d485.pdf",
+      "titulo": "AI-Enabled ESG Integration in Banking Decision-Making: Governance Implications in European and Emerging Financial Systems",
+      "autores": "Fisnik Morina",
+      "ano": "2026",
+      "doi": "10.18690/um.epf.7.2026.50",
+      "fonte": "https://press.um.si/index.php/ump/sl/catalog/download/1126/1770/6542",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2026 University of Maribor, University of Maribor Press. Licença declarada em https://press.um.si/index.php/ump/en/catalog/book/1126/chapter/1335",
+      "versao": "Capítulo editorial University of Maribor Press",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "a295532390fbc3f12c910b17bd1174ff77e907289a636de4eaf901e967f77a5e"
+    },
+    {
+      "pacote": "textos-licenciados-82ba02420de9.zip",
+      "arquivo": "a192250a254ea7fdefe2.pdf",
+      "titulo": "Assessing ChatGPT’s Proficiency in Quantitative Risk Management",
+      "autores": "Marius Hofert",
+      "ano": "2023",
+      "doi": "10.3390/risks11090166",
+      "fonte": "https://mdpi-res.com/d_attachment/risks/risks-11-00166/article_deploy/risks-11-00166.pdf",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2023 pelos autores. Publicado pela MDPI.",
+      "versao": "Versão editorial MDPI (artigo)",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "ed4fb03f65a09355bfed55311081edc7144e3079fff4e29ee7a64882ba304ae0"
+    },
+    {
+      "pacote": "textos-licenciados-82ba02420de9.zip",
+      "arquivo": "db9040e2f057d36177fc.pdf",
+      "titulo": "Exploring a Multimodal Conversational Agent for Construction Site Safety: A Low-Code Approach to Hazard Detection and Compliance Assessment",
+      "autores": "Giancarlo De Marco; Elias Niederwieser; Dietmar Siegele",
+      "ano": "2025",
+      "doi": "10.3390/buildings15183352",
+      "fonte": "https://mdpi-res.com/d_attachment/buildings/buildings-15-03352/article_deploy/buildings-15-03352.pdf",
+      "licenca": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "credito_original": "© 2025 pelos autores. Publicado pela MDPI.",
+      "versao": "Versão editorial MDPI (artigo)",
+      "alteracoes": "Nenhuma; bytes originais preservados",
+      "sha256": "4151c144420e70d05f0f5a2e1942b9cccb8f239afafd3fcbcd846002e31a9d42"
+    }
+  ],
+  "criterios": "DOI, autoria, texto integral, SHA-256 e licença CC BY 4.0 conferidos. Não são decisões de elegibilidade."
+}
