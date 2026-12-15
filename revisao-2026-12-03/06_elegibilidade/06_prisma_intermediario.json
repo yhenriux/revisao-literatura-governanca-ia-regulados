@@ -10,10 +10,10 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2772,
+    "documentos_com_tentativas_registradas": 2773,
     "recuperados_conferidos": 1883,
-    "tentativas_pendentes_ou_sem_validacao": 889,
-    "documentos_ainda_sem_tentativa": 1838,
+    "tentativas_pendentes_ou_sem_validacao": 890,
+    "documentos_ainda_sem_tentativa": 1837,
     "formatos_ou_versoes": {
       "xml": 489,
       "pdf": 1233,
@@ -25,8 +25,8 @@
       "202": 55,
       "TimeoutError": 351,
       "URLError": 233,
-      "200": 3434,
-      "403": 528,
+      "200": 3435,
+      "403": 530,
       "301": 69,
       "418": 12,
       "406": 7,
@@ -137,12 +137,12 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-15T15:50:13.879816+00:00",
+    "auditado_utc": "2026-12-15T16:20:16.034756+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5167,
+    "tentativas_verificadas": 5170,
     "textos_hash_conferido": 1883,
     "situacao_por_grupo": {
       "incerto": {
@@ -154,8 +154,8 @@
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 27,
         "recuperado_conferido": 239,
-        "rota_oa_localizada_sem_recuperacao": 16,
-        "tentativa_em_aberto": 105
+        "rota_oa_localizada_sem_recuperacao": 15,
+        "tentativa_em_aberto": 106
       }
     }
   },
@@ -1861,6 +1861,15 @@
       "recibos_corte_anterior": 5163,
       "recibos_corte_atual": 5167,
       "novas_tentativas_sem_validacao": 4,
+      "copias_corte_atual": 1883,
+      "leituras_sem_copia": 143,
+      "acessos_novos": 0,
+      "depositos_licenciados": 0
+    },
+    "retomada_2026_12_15_1615": {
+      "recibos_corte_anterior": 5167,
+      "recibos_corte_atual": 5170,
+      "novas_tentativas_sem_validacao": 3,
       "copias_corte_atual": 1883,
       "leituras_sem_copia": 143,
       "acessos_novos": 0,
