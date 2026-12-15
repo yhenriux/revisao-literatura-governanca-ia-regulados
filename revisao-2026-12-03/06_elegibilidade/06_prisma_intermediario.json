@@ -72,10 +72,10 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 315,
+      "relatos_checados": 319,
       "relatos_em_aberto": 53,
       "relatos_com_copia_conferida": 90,
-      "relatos_com_leitura_publica_sem_copia": 172
+      "relatos_com_leitura_publica_sem_copia": 176
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -135,7 +135,7 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-15T04:16:52.050701+00:00",
+    "auditado_utc": "2026-12-15T04:49:16.852595+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
@@ -1590,6 +1590,19 @@
       "recibos_corte_atual": 5023,
       "copias_corte_atual": 1824,
       "leituras_sem_copia": 172,
+      "recibos_negativos_restaurados_e_ja_contabilizados": 2
+    },
+    "retomada_2026_12_15_0445": {
+      "recibos_corte_anterior": 5023,
+      "recibos_retidos_apos_retomada": 4984,
+      "copias_restauradas_por_sha256": 37,
+      "copias_novas_conferidas": 0,
+      "novas_tentativas_sem_validacao": 0,
+      "recibos_negativos_anteriores_nao_restaurados": 0,
+      "registros_restaurados_apenas_na_base_operacional": 1,
+      "recibos_corte_atual": 5023,
+      "copias_corte_atual": 1824,
+      "leituras_sem_copia": 176,
       "recibos_negativos_restaurados_e_ja_contabilizados": 2
     }
   }
