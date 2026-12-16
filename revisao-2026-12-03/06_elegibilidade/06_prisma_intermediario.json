@@ -25,15 +25,15 @@
       "202": 56,
       "TimeoutError": 351,
       "URLError": 233,
-      "200": 3451,
-      "403": 538,
+      "200": 3456,
+      "403": 539,
       "301": 69,
       "418": 12,
       "406": 7,
       "400": 30,
       "303": 18,
       "404": 61,
-      "503": 105,
+      "503": 106,
       "302": 136,
       "500": 10,
       "203": 7,
@@ -74,10 +74,10 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 322,
+      "relatos_checados": 323,
       "relatos_em_aberto": 51,
       "relatos_com_copia_conferida": 134,
-      "relatos_com_leitura_publica_sem_copia": 137
+      "relatos_com_leitura_publica_sem_copia": 138
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -137,25 +137,25 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-15T23:51:23.852563+00:00",
+    "auditado_utc": "2026-12-16T02:22:02.704054+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5199,
+    "tentativas_verificadas": 5206,
     "textos_hash_conferido": 1899,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 906,
-        "recuperado_conferido": 1660,
+        "recuperado_conferido": 1661,
         "rota_oa_localizada_sem_recuperacao": 874,
-        "tentativa_em_aberto": 783
+        "tentativa_em_aberto": 782
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 26,
-        "recuperado_conferido": 239,
+        "recuperado_conferido": 238,
         "rota_oa_localizada_sem_recuperacao": 15,
-        "tentativa_em_aberto": 107
+        "tentativa_em_aberto": 108
       }
     }
   },
@@ -1993,6 +1993,14 @@
       "tentativas": 5199,
       "leitura": 137,
       "observacao": "A validação da ficha oficial e do PDF dos anais confirmou mais um relato. A cópia permanece no acervo de trabalho, pois a permissão de redistribuição não foi comprovada. Restaurações com hash idêntico não foram somadas como novos acessos."
+    },
+    "retomada_2026_12_16_0215": {
+      "corte_utc": "2026-12-16T02:21:57.704767+00:00",
+      "checado_utc": "2026-12-16T02:22:02.704054+00:00",
+      "copias": 1899,
+      "tentativas": 5206,
+      "leitura": 138,
+      "observacao": "Novo acesso integral confirmado em capítulo editorial e cópia privada conferida. A revalidação do inventário deixou um acesso anteriormente confirmado sem cópia verificável neste corte. Restaurações não são novas recuperações. Nenhuma decisão de elegibilidade."
     }
   }
 }
