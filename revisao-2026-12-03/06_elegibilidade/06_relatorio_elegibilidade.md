@@ -381,3 +381,5 @@ Corte de 16/12/2026 às 18:53 UTC: 5.242 recibos e 2.039 acessos integrais confi
 Corte auditado de 16/12/2026 às 21:20 UTC: 2.040 acessos integrais confirmados (1.899 cópias e 141 leituras sem cópia disponível), 2.570 pendentes e 5.252 recibos. Uma nova cópia privada desde o último corte público; os 522 arquivos licenciados publicados permanecem inalterados. Nenhuma decisão de elegibilidade. Os cortes não devem ser somados.
 
 Corte auditado de 16/12/2026 às 22:20 UTC: 2.041 acessos integrais confirmados (1.899 cópias e 142 leituras sem cópia disponível), 2.569 pendentes e 5.256 recibos. Uma nova leitura integral desde o último corte público, sem depósito de PDF. Nenhuma decisão de elegibilidade. Os cortes não devem ser somados.
+
+Corte auditado de 16/12/2026 às 22:50 UTC: 2.042 acessos integrais confirmados (1.899 cópias e 143 leituras sem cópia disponível), 2.568 pendentes e 5.257 recibos. Uma nova leitura integral desde o último corte público, sem depósito de PDF. Nenhuma decisão de elegibilidade. Os cortes não devem ser somados.
