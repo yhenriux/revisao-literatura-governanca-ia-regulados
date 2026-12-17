@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2823,
-    "recuperados_conferidos": 1905,
+    "documentos_com_tentativas_registradas": 2824,
+    "recuperados_conferidos": 1906,
     "tentativas_pendentes_ou_sem_validacao": 918,
-    "documentos_ainda_sem_tentativa": 1787,
+    "documentos_ainda_sem_tentativa": 1786,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1255,
+      "pdf": 1256,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -25,7 +25,7 @@
       "202": 59,
       "TimeoutError": 351,
       "URLError": 233,
-      "200": 3478,
+      "200": 3479,
       "403": 570,
       "301": 69,
       "418": 12,
@@ -74,10 +74,10 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 332,
+      "relatos_checados": 333,
       "relatos_em_aberto": 51,
       "relatos_com_copia_conferida": 135,
-      "relatos_com_leitura_publica_sem_copia": 146
+      "relatos_com_leitura_publica_sem_copia": 147
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -137,18 +137,18 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-17T03:52:40.171820+00:00",
+    "auditado_utc": "2026-12-17T04:21:26.417987+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5272,
-    "textos_hash_conferido": 1905,
+    "tentativas_verificadas": 5273,
+    "textos_hash_conferido": 1906,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 888,
-        "recuperado_conferido": 1666,
-        "rota_oa_localizada_sem_recuperacao": 859,
+        "recuperado_conferido": 1667,
+        "rota_oa_localizada_sem_recuperacao": 858,
         "tentativa_em_aberto": 810
       },
       "potencialmente_elegivel": {
@@ -2118,6 +2118,16 @@
       "pendentes": 2559,
       "somar_os_cortes": false,
       "observacao": "Uma nova cópia privada. Uma cópia histórica não foi reconstituída neste corte, mas seu acesso continua registrado. Nenhuma decisão de elegibilidade nem depósito público."
+    },
+    "retomada_2026_12_17_0415": {
+      "corte_utc": "2026-12-17T04:21:21.416426+00:00",
+      "recibos_no_corte": 5273,
+      "copias_verificadas": 1906,
+      "leituras_integrais_sem_copia": 147,
+      "acessos_integrais": 2053,
+      "pendentes": 2557,
+      "somar_os_cortes": false,
+      "observacao": "Duas novas cópias privadas. Uma cópia histórica não foi reconstituída neste corte, mas seu acesso continua registrado. Nenhuma decisão de elegibilidade nem depósito público."
     }
   }
 }
