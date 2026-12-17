@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2830,
-    "recuperados_conferidos": 1913,
-    "tentativas_pendentes_ou_sem_validacao": 917,
-    "documentos_ainda_sem_tentativa": 1780,
+    "documentos_com_tentativas_registradas": 2832,
+    "recuperados_conferidos": 1914,
+    "tentativas_pendentes_ou_sem_validacao": 918,
+    "documentos_ainda_sem_tentativa": 1778,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1263,
+      "pdf": 1264,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -25,16 +25,16 @@
       "202": 59,
       "TimeoutError": 351,
       "URLError": 233,
-      "200": 3491,
-      "403": 582,
+      "200": 3494,
+      "403": 583,
       "301": 69,
       "418": 12,
       "406": 7,
       "400": 30,
       "303": 18,
-      "404": 65,
+      "404": 66,
       "503": 108,
-      "302": 141,
+      "302": 142,
       "500": 12,
       "203": 10,
       "429": 8,
@@ -74,9 +74,9 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 336,
+      "relatos_checados": 337,
       "relatos_em_aberto": 48,
-      "relatos_com_copia_conferida": 136,
+      "relatos_com_copia_conferida": 137,
       "relatos_com_leitura_publica_sem_copia": 152
     },
     "descoberta_semantic_scholar": {
@@ -137,19 +137,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-17T08:53:08.113540+00:00",
+    "auditado_utc": "2026-12-17T09:53:18.335734+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5304,
-    "textos_hash_conferido": 1913,
+    "tentativas_verificadas": 5310,
+    "textos_hash_conferido": 1914,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 888,
-        "recuperado_conferido": 1674,
-        "rota_oa_localizada_sem_recuperacao": 852,
-        "tentativa_em_aberto": 809
+        "recuperado_conferido": 1675,
+        "rota_oa_localizada_sem_recuperacao": 850,
+        "tentativa_em_aberto": 810
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 25,
@@ -2218,6 +2218,16 @@
       "pendentes": 2545,
       "somar_os_cortes": false,
       "observacao": "Duas novas leituras integrais foram confirmadas em páginas públicas do PubMed Central. As quatro tentativas diretas de PDF retornaram HTTP 403, sem contorno ou depósito público. Nenhuma decisão de elegibilidade. 1 cópia(s) histórica(s) sem arquivo reconstruído mantiveram a leitura integral registrada."
+    },
+    "retomada_2026_12_17_0945": {
+      "corte_utc": "2026-12-17T09:53:13.437454+00:00",
+      "recibos_no_corte": 5310,
+      "copias_verificadas": 1914,
+      "leituras_integrais_sem_copia": 152,
+      "acessos_integrais": 2066,
+      "pendentes": 2544,
+      "somar_os_cortes": false,
+      "observacao": "Novos acessos confirmados: 1 (0 com cópia e 1 com leitura integral sem cópia). Nenhum depósito público ou decisão de elegibilidade."
     }
   }
 }
