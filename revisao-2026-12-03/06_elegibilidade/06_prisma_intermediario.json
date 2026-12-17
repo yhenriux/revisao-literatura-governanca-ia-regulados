@@ -74,10 +74,10 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 331,
+      "relatos_checados": 332,
       "relatos_em_aberto": 51,
       "relatos_com_copia_conferida": 135,
-      "relatos_com_leitura_publica_sem_copia": 145
+      "relatos_com_leitura_publica_sem_copia": 146
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -137,7 +137,7 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-17T03:21:08.062840+00:00",
+    "auditado_utc": "2026-12-17T03:52:40.171820+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
@@ -2108,6 +2108,16 @@
       "pendentes": 2560,
       "somar_os_cortes": false,
       "observacao": "Uma nova cópia integral no acervo de trabalho sem licença específica de redistribuição. Nenhum depósito público ou decisão de elegibilidade."
+    },
+    "retomada_2026_12_17_0345": {
+      "corte_utc": "2026-12-17T03:52:35.134009+00:00",
+      "recibos_no_corte": 5272,
+      "copias_verificadas": 1905,
+      "leituras_integrais_sem_copia": 146,
+      "acessos_integrais": 2051,
+      "pendentes": 2559,
+      "somar_os_cortes": false,
+      "observacao": "Uma nova cópia privada. Uma cópia histórica não foi reconstituída neste corte, mas seu acesso continua registrado. Nenhuma decisão de elegibilidade nem depósito público."
     }
   }
 }
