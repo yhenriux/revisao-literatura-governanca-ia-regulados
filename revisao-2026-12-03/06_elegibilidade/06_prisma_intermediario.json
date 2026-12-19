@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2905,
-    "recuperados_conferidos": 1921,
-    "tentativas_pendentes_ou_sem_validacao": 984,
-    "documentos_ainda_sem_tentativa": 1705,
+    "documentos_com_tentativas_registradas": 2907,
+    "recuperados_conferidos": 1922,
+    "tentativas_pendentes_ou_sem_validacao": 985,
+    "documentos_ainda_sem_tentativa": 1703,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1271,
+      "pdf": 1272,
       "html": 14,
       "preprint": 146,
       "zip": 1
@@ -25,7 +25,7 @@
       "202": 59,
       "TimeoutError": 351,
       "URLError": 234,
-      "200": 3599,
+      "200": 3602,
       "403": 617,
       "301": 69,
       "418": 16,
@@ -137,19 +137,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-19T04:23:11.440097+00:00",
+    "auditado_utc": "2026-12-19T04:52:18.221917+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5495,
-    "textos_hash_conferido": 1921,
+    "tentativas_verificadas": 5498,
+    "textos_hash_conferido": 1922,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 835,
-        "recuperado_conferido": 1682,
+        "fila_sem_rota_oa_confirmada": 833,
+        "recuperado_conferido": 1683,
         "rota_oa_localizada_sem_recuperacao": 834,
-        "tentativa_em_aberto": 872
+        "tentativa_em_aberto": 873
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 22,
@@ -2358,6 +2358,16 @@
       "pendentes": 2529,
       "somar_os_cortes": false,
       "observacao": "1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade."
+    },
+    "retomada_2026_12_19_0445": {
+      "corte_utc": "2026-12-19T04:52:13.216037+00:00",
+      "recibos_no_corte": 5498,
+      "copias_verificadas": 1922,
+      "leituras_integrais_sem_copia": 160,
+      "acessos_integrais": 2082,
+      "pendentes": 2528,
+      "somar_os_cortes": false,
+      "observacao": "1 novo(s) acesso(s) confirmados. Um PDF CEUR verificado sob CC BY 4.0, depositado inalterado com atribuição. Nenhuma decisão de elegibilidade."
     }
   }
 }
