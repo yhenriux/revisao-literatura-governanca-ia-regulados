@@ -10,39 +10,39 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2947,
-    "recuperados_conferidos": 1926,
-    "tentativas_pendentes_ou_sem_validacao": 1021,
-    "documentos_ainda_sem_tentativa": 1663,
+    "documentos_com_tentativas_registradas": 2953,
+    "recuperados_conferidos": 1927,
+    "tentativas_pendentes_ou_sem_validacao": 1026,
+    "documentos_ainda_sem_tentativa": 1657,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1276,
+      "pdf": 1277,
       "html": 14,
       "preprint": 146,
       "zip": 1
     },
     "respostas_por_tentativa": {
-      "202": 65,
+      "202": 66,
       "TimeoutError": 351,
       "URLError": 234,
-      "200": 3625,
+      "200": 3629,
       "403": 639,
       "301": 69,
       "418": 16,
       "406": 7,
       "400": 33,
-      "303": 18,
+      "303": 19,
       "0": 22,
       "404": 72,
       "503": 117,
-      "302": 159,
+      "302": 160,
       "500": 13,
       "203": 10,
       "429": 10,
       "revalidacao_local_sem_http": 48,
       "401": 5,
       "restauracao_local_sem_http": 18,
-      "405": 5,
+      "405": 6,
       "504": 1,
       "timeout": 3,
       "502": 6,
@@ -137,19 +137,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-19T18:54:37.353167+00:00",
+    "auditado_utc": "2026-12-19T20:54:33.829107+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5567,
-    "textos_hash_conferido": 1926,
+    "tentativas_verificadas": 5575,
+    "textos_hash_conferido": 1927,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 795,
-        "recuperado_conferido": 1687,
+        "fila_sem_rota_oa_confirmada": 789,
+        "recuperado_conferido": 1688,
         "rota_oa_localizada_sem_recuperacao": 832,
-        "tentativa_em_aberto": 909
+        "tentativa_em_aberto": 914
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 22,
@@ -2396,6 +2396,16 @@
       "leituras_integrais_sem_copia": 160,
       "acessos_integrais": 2086,
       "pendentes": 2524,
+      "somar_os_cortes": false,
+      "observacao": "1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade."
+    },
+    "retomada_2026_12_19_2045": {
+      "corte_utc": "2026-12-19T20:54:28.175096+00:00",
+      "recibos_no_corte": 5575,
+      "copias_verificadas": 1927,
+      "leituras_integrais_sem_copia": 160,
+      "acessos_integrais": 2087,
+      "pendentes": 2523,
       "somar_os_cortes": false,
       "observacao": "1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade."
     }
