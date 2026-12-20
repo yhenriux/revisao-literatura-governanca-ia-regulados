@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 2987,
-    "recuperados_conferidos": 1945,
-    "tentativas_pendentes_ou_sem_validacao": 1042,
-    "documentos_ainda_sem_tentativa": 1623,
+    "documentos_com_tentativas_registradas": 2993,
+    "recuperados_conferidos": 1947,
+    "tentativas_pendentes_ou_sem_validacao": 1046,
+    "documentos_ainda_sem_tentativa": 1617,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1294,
+      "pdf": 1296,
       "html": 14,
       "preprint": 146,
       "docx": 1,
@@ -26,7 +26,7 @@
       "202": 66,
       "TimeoutError": 351,
       "URLError": 234,
-      "200": 3653,
+      "200": 3659,
       "403": 644,
       "301": 69,
       "418": 16,
@@ -36,8 +36,8 @@
       "0": 24,
       "404": 74,
       "503": 120,
-      "302": 162,
-      "500": 13,
+      "302": 163,
+      "500": 14,
       "203": 10,
       "429": 10,
       "revalidacao_local_sem_http": 48,
@@ -139,19 +139,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-20T08:25:58.647673+00:00",
+    "auditado_utc": "2026-12-20T09:26:02.612597+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5615,
-    "textos_hash_conferido": 1945,
+    "tentativas_verificadas": 5623,
+    "textos_hash_conferido": 1947,
     "situacao_por_grupo": {
       "incerto": {
-        "fila_sem_rota_oa_confirmada": 757,
-        "recuperado_conferido": 1706,
-        "rota_oa_localizada_sem_recuperacao": 830,
-        "tentativa_em_aberto": 930
+        "fila_sem_rota_oa_confirmada": 752,
+        "recuperado_conferido": 1708,
+        "rota_oa_localizada_sem_recuperacao": 829,
+        "tentativa_em_aberto": 934
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 22,
@@ -2598,6 +2598,16 @@
       "leituras_integrais_sem_copia": 165,
       "acessos_integrais": 2110,
       "pendentes": 2500,
+      "somar_os_cortes": false,
+      "observacao": "2 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade."
+    },
+    "retomada_2026_12_20_0915": {
+      "corte_utc": "2026-12-20T09:25:57.394661+00:00",
+      "recibos_no_corte": 5623,
+      "copias_verificadas": 1947,
+      "leituras_integrais_sem_copia": 165,
+      "acessos_integrais": 2112,
+      "pendentes": 2498,
       "somar_os_cortes": false,
       "observacao": "2 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade."
     }
