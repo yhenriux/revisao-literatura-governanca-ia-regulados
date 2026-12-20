@@ -6,10 +6,10 @@ A fila foi aberta com 4.610 relatos da triagem de títulos e resumos: 387 potenc
 |---|---:|
 | Relatos na fila inicial | 4.610 |
 | Relatos com ao menos uma rota OA indicada pelo catálogo | 3.347 |
-| Documentos com tentativa de obtenção acumulada | 3001 |
+| Documentos com tentativa de obtenção acumulada | 3007 |
 | Textos obtidos com identidade, versão e condições de acesso registradas | 1948 |
-| Relatos com tentativa, ainda sem cópia validada | 1053 |
-| Documentos ainda sem tentativa de obtenção | 1.609 |
+| Relatos com tentativa, ainda sem cópia validada | 1059 |
+| Documentos ainda sem tentativa de obtenção | 1.603 |
 | Inclusões confirmadas | 0 |
 
 As rodadas de recuperação combinaram [Europe PMC](https://europepmc.org/RestfulWebService), [serviços para desenvolvedores do PMC](https://pmc.ncbi.nlm.nih.gov/tools/developers/) e PDFs públicos, preprints com DOI próprio e páginas editoriais abertas indicadas pelos catálogos arquivados. Consultas complementares por DOI no OpenAlex agregam apenas links quando o título também coincide. Formatos/versões conferidos nesta fase: {'xml': 489, 'pdf': 1297, 'html': 14, 'preprint': 146, 'docx': 1, 'zip': 1}. Preprint recuperado nunca equivale a versão publicada ou a inclusão. Para preprints cuja licença de redistribuição não está demonstrada, uma cópia somente para o acervo de trabalho pode ser preservada quando a versão e a identidade bibliográfica são confirmadas na [API de metadados do arXiv](https://info.arxiv.org/help/api/index.html), o PDF é oferecido publicamente pelo próprio repositório e contém o texto integral. Essas cópias não entram automaticamente no depósito público. Os JATS foram confirmados por DOI, título, autoria, ano, corpo e licença declarada; a versão editorial permanece indicada como pendente quando a fonte não a demonstra. Para PDFs: cabeçalho válido, extração de texto, título, autoria, ano, DOI ou identificador de preprint correspondente, indicador de versão e condição de acesso registrada. Licença de redistribuição exige verificação adicional no documento ou na fonte que controla os direitos. Indícios de correção ou retratação são sinalizados para confirmação no editor, não causam exclusão automática. A análise de elegibilidade fica em pausa, por orientação do pesquisador, até ampliar a recuperação. Uma falha de rota não equivale a texto definitivamente indisponível. Não houve uso de credenciais institucionais, compra ou contorno de acesso. Uma rota marcada como aberta é pista de recuperação, não confirmação de disponibilidade, licença ou versão. Respostas sem validação ficam em aberto. O arquivo de contagens separa os 387 relatos prioritários dos incertos e registra a última conferência de integridade.
@@ -499,3 +499,5 @@ Corte auditado de 20/12/2026 às 09:25 UTC: 2112 acessos integrais, 1947 cópias
 Corte auditado de 20/12/2026 às 09:55 UTC: 2113 acessos integrais, 1947 cópias, 166 leituras sem cópia, 2497 pendentes e 5627 recibos. 1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. Os cortes não devem ser somados.
 
 Corte auditado de 20/12/2026 às 11:56 UTC: 2114 acessos integrais, 1948 cópias, 166 leituras sem cópia, 2496 pendentes e 5637 recibos. 1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. Os cortes não devem ser somados.
+
+Corte auditado de 20/12/2026 às 13:24 UTC: 2115 acessos integrais, 1948 cópias, 167 leituras sem cópia, 2495 pendentes e 5645 recibos. 1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. Os cortes não devem ser somados.
