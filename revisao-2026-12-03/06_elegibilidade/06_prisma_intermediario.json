@@ -10,13 +10,13 @@
   "em_retriagem": 8,
   "recuperacao_em_andamento": {
     "rotas_oa_indicadas": 3347,
-    "documentos_com_tentativas_registradas": 3100,
-    "recuperados_conferidos": 1972,
-    "tentativas_pendentes_ou_sem_validacao": 1128,
-    "documentos_ainda_sem_tentativa": 1510,
+    "documentos_com_tentativas_registradas": 3101,
+    "recuperados_conferidos": 1974,
+    "tentativas_pendentes_ou_sem_validacao": 1127,
+    "documentos_ainda_sem_tentativa": 1509,
     "formatos_ou_versoes": {
       "xml": 489,
-      "pdf": 1321,
+      "pdf": 1323,
       "html": 14,
       "preprint": 146,
       "docx": 1,
@@ -26,7 +26,7 @@
       "202": 71,
       "TimeoutError": 353,
       "URLError": 240,
-      "200": 3715,
+      "200": 3717,
       "403": 664,
       "301": 69,
       "418": 17,
@@ -78,8 +78,8 @@
     "busca_dirigida": {
       "relatos_checados": 358,
       "relatos_em_aberto": 47,
-      "relatos_com_copia_conferida": 136,
-      "relatos_com_leitura_publica_sem_copia": 175
+      "relatos_com_copia_conferida": 137,
+      "relatos_com_leitura_publica_sem_copia": 174
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -139,19 +139,19 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-21T17:27:09.369353+00:00",
+    "auditado_utc": "2026-12-21T17:56:27.513180+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5762,
-    "textos_hash_conferido": 1972,
+    "tentativas_verificadas": 5764,
+    "textos_hash_conferido": 1974,
     "situacao_por_grupo": {
       "incerto": {
         "fila_sem_rota_oa_confirmada": 676,
-        "recuperado_conferido": 1733,
-        "rota_oa_localizada_sem_recuperacao": 798,
-        "tentativa_em_aberto": 1016
+        "recuperado_conferido": 1735,
+        "rota_oa_localizada_sem_recuperacao": 797,
+        "tentativa_em_aberto": 1015
       },
       "potencialmente_elegivel": {
         "fila_sem_rota_oa_confirmada": 22,
@@ -1258,6 +1258,16 @@
       "pendentes": 2463,
       "somar_os_cortes": false,
       "observacao": "1 novo(s) acesso(s) confirmados. Um PDF com licença CC BY 4.0 publicado sem alteração; nenhuma decisão de elegibilidade. 3 cópia(s) histórica(s) restauradas, sem novo acesso."
+    },
+    "retomada_2026_12_21_1745": {
+      "corte_utc": "2026-12-21T17:56:21.673369+00:00",
+      "recibos_no_corte": 5764,
+      "copias_verificadas": 1974,
+      "leituras_integrais_sem_copia": 174,
+      "acessos_integrais": 2148,
+      "pendentes": 2462,
+      "somar_os_cortes": false,
+      "observacao": "1 novo(s) acesso(s) confirmados. Um PDF original com licença CC BY 4.0 depositado, sem decisão de elegibilidade. 1 cópia(s) histórica(s) restauradas, sem novo acesso."
     }
   }
 }
