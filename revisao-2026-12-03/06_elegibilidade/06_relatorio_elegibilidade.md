@@ -205,3 +205,5 @@ Corte auditado de 20/12/2026 às 23:26 UTC: 2122 acessos integrais, 1952 cópias
 Corte auditado de 20/12/2026 às 23:53 UTC: 2123 acessos integrais, 1953 cópias, 170 leituras sem cópia, 2487 pendentes e 5688 recibos. 1 novo(s) acesso(s) confirmados. Um PDF com licença CC BY 4.0 foi depositado com atribuição; nenhuma decisão de elegibilidade. Os cortes não devem ser somados.
 
 Corte auditado de 21/12/2026 às 00:26 UTC: 2124 acessos integrais, 1954 cópias, 170 leituras sem cópia, 2486 pendentes e 5689 recibos. 1 novo(s) acesso(s) confirmados. Um PDF com licença CC BY 4.0 foi depositado com atribuição; nenhuma decisão de elegibilidade. Os cortes não devem ser somados.
+
+Corte auditado de 21/12/2026 às 00:54 UTC: 2125 acessos integrais, 1954 cópias, 171 leituras sem cópia, 2485 pendentes e 5688 recibos. 1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. 1 cópia(s) histórica(s) não foram restauradas; leitura integral preservada. Os cortes não devem ser somados.
