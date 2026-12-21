@@ -26,16 +26,16 @@
       "202": 71,
       "TimeoutError": 353,
       "URLError": 240,
-      "200": 3717,
-      "403": 664,
+      "200": 3719,
+      "403": 665,
       "301": 69,
       "418": 17,
       "406": 7,
       "400": 34,
-      "303": 19,
+      "303": 20,
       "0": 25,
       "404": 76,
-      "503": 129,
+      "503": 131,
       "302": 179,
       "500": 19,
       "203": 10,
@@ -78,8 +78,8 @@
     "busca_dirigida": {
       "relatos_checados": 358,
       "relatos_em_aberto": 47,
-      "relatos_com_copia_conferida": 137,
-      "relatos_com_leitura_publica_sem_copia": 174
+      "relatos_com_copia_conferida": 136,
+      "relatos_com_leitura_publica_sem_copia": 175
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -139,12 +139,12 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-21T17:56:27.513180+00:00",
+    "auditado_utc": "2026-12-21T19:26:33.000814+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5764,
+    "tentativas_verificadas": 5770,
     "textos_hash_conferido": 1974,
     "situacao_por_grupo": {
       "incerto": {
@@ -1268,6 +1268,16 @@
       "pendentes": 2462,
       "somar_os_cortes": false,
       "observacao": "1 novo(s) acesso(s) confirmados. Um PDF original com licença CC BY 4.0 depositado, sem decisão de elegibilidade. 1 cópia(s) histórica(s) restauradas, sem novo acesso."
+    },
+    "retomada_2026_12_21_1915": {
+      "corte_utc": "2026-12-21T19:26:26.793332+00:00",
+      "recibos_no_corte": 5770,
+      "copias_verificadas": 1974,
+      "leituras_integrais_sem_copia": 175,
+      "acessos_integrais": 2149,
+      "pendentes": 2461,
+      "somar_os_cortes": false,
+      "observacao": "1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. 1 cópia(s) histórica(s) não foram restauradas; leitura integral preservada."
     }
   }
 }
