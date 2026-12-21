@@ -3,8 +3,8 @@
   "situacao": {
     "sem_nova_rota_catalogada_auditoria_pendente": 401,
     "texto_recuperado_conferido": 1970,
-    "ha_indicio_catalogado_nao_testado": 1370,
-    "leitura_integral_publica_sem_copia": 174,
+    "ha_indicio_catalogado_nao_testado": 1369,
+    "leitura_integral_publica_sem_copia": 175,
     "descoberta_de_rota_pendente": 695
   },
   "escopo": "Contagem de URLs catalogadas, não de cópias acessíveis. Não implica esgotamento ou exclusão."

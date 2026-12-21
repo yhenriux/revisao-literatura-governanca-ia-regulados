@@ -31,7 +31,7 @@
       "301": 69,
       "418": 17,
       "406": 7,
-      "400": 33,
+      "400": 34,
       "303": 19,
       "0": 25,
       "404": 75,
@@ -76,10 +76,10 @@
       "lotes_possivelmente_truncados": 0
     },
     "busca_dirigida": {
-      "relatos_checados": 357,
+      "relatos_checados": 358,
       "relatos_em_aberto": 47,
       "relatos_com_copia_conferida": 136,
-      "relatos_com_leitura_publica_sem_copia": 174
+      "relatos_com_leitura_publica_sem_copia": 175
     },
     "descoberta_semantic_scholar": {
       "dois_submetidos": 3478,
@@ -139,12 +139,12 @@
     "DOI_coincide_titulo_nao_exato": 6
   },
   "auditoria_recuperacao": {
-    "auditado_utc": "2026-12-21T15:57:49.103467+00:00",
+    "auditado_utc": "2026-12-21T16:28:23.350052+00:00",
     "consistencia_validada": true,
     "metodo": "unicidade, reconciliação por ID, recibos, identidade DOI, licença, versões registradas e hashes dos textos; não avalia elegibilidade",
     "matriz_sha256": "b54fd6ad99049cf2ed98cb9de4964428bcb640273d8233eed5973b71df7fd4ae",
     "total_verificado": 4610,
-    "tentativas_verificadas": 5755,
+    "tentativas_verificadas": 5756,
     "textos_hash_conferido": 1970,
     "situacao_por_grupo": {
       "incerto": {
@@ -1228,6 +1228,16 @@
       "pendentes": 2466,
       "somar_os_cortes": false,
       "observacao": "1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. 1 cópia(s) histórica(s) não foram restauradas; leitura integral preservada. 1 cópia(s) histórica(s) restauradas, sem novo acesso."
+    },
+    "retomada_2026_12_21_1615": {
+      "corte_utc": "2026-12-21T16:28:17.103742+00:00",
+      "recibos_no_corte": 5756,
+      "copias_verificadas": 1970,
+      "leituras_integrais_sem_copia": 175,
+      "acessos_integrais": 2145,
+      "pendentes": 2465,
+      "somar_os_cortes": false,
+      "observacao": "1 novo(s) acesso(s) confirmados. Nenhum depósito público nem decisão de elegibilidade. 2 cópia(s) histórica(s) não foram restauradas; leitura integral preservada. 1 cópia(s) histórica(s) restauradas, sem novo acesso."
     }
   }
 }
